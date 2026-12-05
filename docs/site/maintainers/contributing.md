@@ -63,6 +63,16 @@ python3 examples/latex-parity/check_public_input_validation.py
 
 For page-layout changes, compile a longer real example and inspect the PDF. Check the page breaks, headings, page numbers, headers, and links affected by the change. Do not commit generated PDFs.
 
+## Before every push
+
+Run the full [Typst release workflow's checks](https://github.com/kylekahraman/satz/blob/main/.github/workflows/typst-checks.yml)
+locally on the exact commit you intend to push. Use the workflow's pinned Typst
+and Python versions and set `TYPST_PACKAGE_PATH` to an empty temporary
+directory so a developer's local Satz installation cannot affect the result.
+Check the required fonts, stage the package, compile the published baseline,
+and run every PDF and API regression listed in the workflow. Push only after
+all checks pass, including for documentation-only changes.
+
 ## Keep the public contract aligned
 
 Update the API or configuration reference in the same change as the implementation. Mark candidate-only features clearly so readers do not copy them into documents using a published version that lacks them. If a change breaks existing source, document the migration and compatibility decision; do not quietly rename a public argument.
