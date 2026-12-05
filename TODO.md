@@ -7,8 +7,6 @@ development checkout. See the [changelog](CHANGELOG.md),
 
 ## 0.2.1 release checklist
 
-- [ ] Investigate the pre-existing heading spacing difference before a display
-  equation in the [typography comparison](examples/latex-parity/check_typography.py).
 - [ ] Compile the eight starters from the exact release commit with the
   [staged package check](examples/latex-parity/check_staged_package.py) and
   verify the minimum supported Typst version, 0.15.0.

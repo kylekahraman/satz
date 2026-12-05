@@ -15,8 +15,12 @@
   show heading.where(level: 2): set block(below: 1em)
   show heading.where(level: 3): set block(below: 0.9em)
   show heading.where(level: 4): set block(below: 0.75em)
-  set list(tight: false, spacing: 0.9em)
-  body
+  context {
+    // Match the specimen's 6pt leading plus half a body baseline per list item.
+    let cap-height = measure(text(top-edge: "cap-height", bottom-edge: "baseline")[H]).height
+    set list(tight: false, spacing: 6pt + (cap-height + 6pt) / 2)
+    body
+  }
 }
 
 #let template = if sys.inputs.at("mode", default: "report") == "native" {
