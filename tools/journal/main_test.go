@@ -200,12 +200,50 @@ func TestManageJournalPromptExpandsHomePath(t *testing.T) {
 	t.Setenv("JOURNAL_CONFIG_DIR", filepath.Join(root, "config"))
 	var output bytes.Buffer
 	want := filepath.Join(home, "Created")
-	got, err := chooseJournalMode(bufio.NewReader(strings.NewReader("c\n~/Created\n")), &output, true)
+	got, err := chooseJournalMode(bufio.NewReader(strings.NewReader("c\n~\nCreated\n")), &output, true)
 	if err != nil || got != want {
 		t.Fatalf("create from home path = %q, %v; want %q", got, err, want)
 	}
 	if _, err := os.Stat(filepath.Join(want, "main.typ")); err != nil {
 		t.Fatalf("journal was not created at expanded path: %v", err)
+	}
+}
+
+func TestCreateJournalUsesCurrentFolderAndName(t *testing.T) {
+	root := t.TempDir()
+	t.Setenv("JOURNAL_CONFIG_DIR", filepath.Join(root, "config"))
+	work := filepath.Join(root, "work")
+	if err := os.MkdirAll(work, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	t.Chdir(work)
+	var output bytes.Buffer
+	got, err := chooseJournalMode(bufio.NewReader(strings.NewReader("c\n\nMy Thesis\n")), &output, true)
+	want := filepath.Join(work, "My Thesis")
+	if err != nil || got != want {
+		t.Fatalf("create with default folder = %q, %v; want %q", got, err, want)
+	}
+	config, err := os.ReadFile(filepath.Join(want, "config.typ"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(string(config), `title: "My Thesis"`) {
+		t.Fatalf("journal title not set:\n%s", config)
+	}
+	registry, err := loadRegistry()
+	if err != nil || len(registry.Journals) != 1 || registry.Journals[0].Name != "My Thesis" {
+		t.Fatalf("registry = %+v, %v", registry, err)
+	}
+}
+
+func TestCreateJournalRejectsPathInName(t *testing.T) {
+	root := t.TempDir()
+	t.Setenv("JOURNAL_CONFIG_DIR", filepath.Join(root, "config"))
+	var output bytes.Buffer
+	got, err := chooseJournalMode(bufio.NewReader(strings.NewReader("c\n"+root+"\nbad/name\nGood Name\n")), &output, true)
+	want := filepath.Join(root, "Good Name")
+	if err != nil || got != want {
+		t.Fatalf("create after invalid name = %q, %v; want %q", got, err, want)
 	}
 }
 
@@ -358,15 +396,6 @@ func TestPromptEOFDoesNotChooseDefaults(t *testing.T) {
 	_, err := ask(bufio.NewReader(strings.NewReader("")), "")
 	if !errors.Is(err, errCancelled) {
 		t.Fatalf("EOF should cancel: %v", err)
-	}
-}
-
-func TestEditablePromptMovesCursorAndPreservesUnicode(t *testing.T) {
-	var output bytes.Buffer
-	input := bufio.NewReader(strings.NewReader("Mthod\x1b[D\x1b[D\x1b[D\x1b[Dé\r"))
-	got, err := readEditedLine(input, &output)
-	if err != nil || got != "Méthod" {
-		t.Fatalf("edited line = %q, %v", got, err)
 	}
 }
 
@@ -1287,7 +1316,7 @@ func TestManageSingleJournalOffersCreate(t *testing.T) {
 	}
 	var output bytes.Buffer
 	second := filepath.Join(root, "Second")
-	got, err := chooseJournalMode(bufio.NewReader(strings.NewReader("c\n"+second+"\n")), &output, true)
+	got, err := chooseJournalMode(bufio.NewReader(strings.NewReader("c\n"+root+"\nSecond\n")), &output, true)
 	if err != nil || got != second {
 		t.Fatalf("create from management = %q, %v", got, err)
 	}

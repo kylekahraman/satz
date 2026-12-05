@@ -14,6 +14,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"regexp"
 	"runtime"
 	"sort"
 	"strconv"
@@ -72,7 +73,11 @@ func run(args []string) error {
 		if len(args) != 2 {
 			return errors.New("usage: journal init PATH")
 		}
-		path, err := initProject(args[1])
+		destination, err := normalizeInputPath(args[1])
+		if err != nil {
+			return err
+		}
+		path, err := initProjectNamed(destination, filepath.Base(destination))
 		if err != nil {
 			return err
 		}
@@ -389,6 +394,12 @@ func normalizeInputPath(path string) (string, error) {
 }
 
 func initProject(input string) (string, error) {
+	return initProjectNamed(input, "")
+}
+
+// initProjectNamed creates a journal and writes title into config.typ when
+// title is not empty.
+func initProjectNamed(input, title string) (string, error) {
 	destination, err := normalizeInputPath(input)
 	if err != nil {
 		return "", err
@@ -463,7 +474,32 @@ To keep the complete journal in the preview while editing another file, open ` +
 	if err := copyEmbeddedDir("runtime", filepath.Join(destination, "_satz")); err != nil {
 		return "", err
 	}
+	if title != "" {
+		if err := setJournalTitle(destination, title); err != nil {
+			return "", err
+		}
+	}
 	return destination, nil
+}
+
+var journalTitleLine = regexp.MustCompile(`(?m)^([ \t]*title:[ \t]*)"[^"\n]*"`)
+
+// setJournalTitle replaces the title value in the journal's config.typ.
+func setJournalTitle(project, title string) error {
+	path := filepath.Join(project, "config.typ")
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return err
+	}
+	match := journalTitleLine.FindSubmatchIndex(data)
+	if match == nil {
+		return fmt.Errorf("cannot set journal title: no title line in %s", path)
+	}
+	updated := make([]byte, 0, len(data)+len(title))
+	updated = append(updated, data[:match[3]]...)
+	updated = append(updated, typstString(title)...)
+	updated = append(updated, data[match[1]:]...)
+	return os.WriteFile(path, updated, 0o644)
 }
 
 func copyAsset(source, destination string) error {
@@ -1044,9 +1080,10 @@ func newEntry(path, editor string) error {
 				}
 				project, err := chooseJournalWithChoice(reader, os.Stdout, true, false, initial)
 				if err != nil {
-					if !errors.Is(err, errCancelled) {
-						fmt.Println("  ", err)
+					if errors.Is(err, errCancelled) {
+						return errCancelled
 					}
+					fmt.Println("  ", err)
 					continue
 				}
 				fmt.Println("  Current journal:", project)
@@ -1138,6 +1175,9 @@ func readHomeChoice(reader *bufio.Reader) (string, error) {
 	for {
 		key, err := reader.ReadByte()
 		if err != nil {
+			if errors.Is(err, io.EOF) {
+				return "quit", nil
+			}
 			return "", err
 		}
 		switch key {
@@ -1318,12 +1358,18 @@ func chooseJournalWithChoice(reader *bufio.Reader, out io.Writer, manage, detail
 				return "", err
 			}
 			return path, nil
-		case "c", "a":
-			if strings.EqualFold(choice, "c") {
-				fmt.Fprint(out, "  Full path for the NEW journal folder (e.g. ~/Documents/My-Journal; q to cancel): ")
-			} else {
-				fmt.Fprint(out, "  Existing journal folder (q to cancel): ")
+		case "c":
+			path, err := promptNewJournal(reader, out)
+			if err != nil {
+				return "", err
 			}
+			if err := rememberProject(path); err != nil {
+				return "", err
+			}
+			fmt.Fprintf(out, "  Journal created: %s\n  Open the folder, edit config.typ if needed, then preview main.typ.\n", path)
+			return path, nil
+		case "a":
+			fmt.Fprint(out, "  Existing journal folder (q to cancel): ")
 			input, inputErr := readPromptLine(reader)
 			if cancelledInput(input) {
 				return "", errCancelled
@@ -1340,22 +1386,13 @@ func chooseJournalWithChoice(reader *bufio.Reader, out io.Writer, manage, detail
 			if err != nil {
 				return "", err
 			}
-			if strings.EqualFold(choice, "c") {
-				path, err = initProject(path)
-				if err != nil {
-					return "", err
-				}
-			} else if _, err := registrationPath(path); err != nil {
+			if _, err := registrationPath(path); err != nil {
 				return "", fmt.Errorf("cannot connect journal: %w\n  Existing journals need main.typ, entries/, journal-style.typ, and an entry-list marker. See the journal starter guide for compatible projects", err)
 			}
 			if err := rememberProject(path); err != nil {
 				return "", err
 			}
-			if strings.EqualFold(choice, "c") {
-				fmt.Fprintf(out, "  Journal created with starter files: %s\n  Choose Open journal, edit config.typ for your name and title, then preview main.typ.\n", path)
-			} else {
-				fmt.Fprintf(out, "  Journal connected: %s\n", path)
-			}
+			fmt.Fprintf(out, "  Journal connected: %s\n", path)
 			return path, nil
 		default:
 			if choice == "" && len(registry.Journals) > 0 {
@@ -1381,6 +1418,70 @@ func chooseJournalWithChoice(reader *bufio.Reader, out io.Writer, manage, detail
 			return item.Path, nil
 		}
 	}
+}
+
+// promptNewJournal asks for a parent folder and a journal name, then creates
+// <parent>/<name> with the name as the journal title.
+func promptNewJournal(reader *bufio.Reader, out io.Writer) (string, error) {
+	cwd, err := os.Getwd()
+	if err != nil {
+		return "", err
+	}
+	fmt.Fprintln(out, "\n  The journal is created in a new folder inside the parent folder.")
+	fmt.Fprintf(out, "  Parent folder [%s]: ", shortenHome(cwd))
+	parent, readErr := readPromptLine(reader)
+	if cancelledInput(parent) {
+		return "", errCancelled
+	}
+	parent = strings.TrimSpace(parent)
+	if parent == "" {
+		if readErr != nil && !errors.Is(readErr, io.EOF) {
+			return "", readErr
+		}
+		parent = cwd
+	}
+	parentPath, err := normalizeInputPath(parent)
+	if err != nil {
+		return "", err
+	}
+	for {
+		fmt.Fprint(out, "  Journal name: ")
+		name, nameErr := readPromptLine(reader)
+		if cancelledInput(name) {
+			return "", errCancelled
+		}
+		name = strings.TrimSpace(name)
+		if name == "" {
+			if nameErr != nil {
+				return "", errCancelled
+			}
+			fmt.Fprintln(out, "  Enter a journal name, or q to cancel.")
+			continue
+		}
+		if !validJournalFolderName(name) {
+			fmt.Fprintln(out, `  Use a plain folder name without / or \.`)
+			continue
+		}
+		return initProjectNamed(filepath.Join(parentPath, name), name)
+	}
+}
+
+func validJournalFolderName(name string) bool {
+	return name != "." && name != ".." && !strings.ContainsAny(name, `/\`)
+}
+
+func shortenHome(path string) string {
+	home, err := os.UserHomeDir()
+	if err != nil || home == "" {
+		return path
+	}
+	if path == home {
+		return "~"
+	}
+	if strings.HasPrefix(path, home+string(filepath.Separator)) {
+		return "~" + path[len(home):]
+	}
+	return path
 }
 
 // journalChoice keeps line-based input for pipes and terminals that cannot use
@@ -1575,37 +1676,10 @@ func writeShortcut(output, executable, platform string) error {
 	return nil
 }
 
-// promptStream reads one byte at a time so the line editor cannot consume
-// input intended for a subsequent prompt.
-type promptStream struct {
-	reader *bufio.Reader
-	writer io.Writer
-}
-
-func (s promptStream) Read(p []byte) (int, error)  { return s.reader.Read(p[:1]) }
-func (s promptStream) Write(p []byte) (int, error) { return s.writer.Write(p) }
-
-func readEditedLine(reader *bufio.Reader, out io.Writer) (string, error) {
-	return term.NewTerminal(promptStream{reader, out}, "").ReadLine()
-}
-
+// readPromptLine leaves the terminal in cooked mode so the operating system
+// handles Delete, line editing, and Ctrl+C.
 func readPromptLine(reader *bufio.Reader) (string, error) {
-	if !interactiveTerminal(os.Stdout) {
-		return reader.ReadString('\n')
-	}
-	state, err := term.MakeRaw(int(os.Stdin.Fd()))
-	if err != nil {
-		return "", err
-	}
-	line, readErr := readEditedLine(reader, os.Stdout)
-	restoreErr := term.Restore(int(os.Stdin.Fd()), state)
-	if readErr != nil {
-		return "", readErr
-	}
-	if restoreErr != nil {
-		return "", restoreErr
-	}
-	return line + "\n", nil
+	return reader.ReadString('\n')
 }
 
 func ask(reader *bufio.Reader, prompt string) (string, error) {
@@ -1901,18 +1975,14 @@ func compileTemplateCheck(typst, project, source, output string) ([]byte, error)
 }
 
 func scaffold(kind string) string {
-	switch kind {
-	case "meeting":
-		return "== Agenda\n- Add agenda items here.\n\n" +
-			"== What we talked about\n\n== Outcomes\n\n== Rationale\n\n" +
-			"== Action Items\n- [ ] Add an action item\n\n== Questions\n"
-	case "session":
-		return "== Goal\nDescribe the goal for this session.\n\n" +
-			"== Log\n\n== Outcomes\n\n== Rationale\n\n" +
-			"== Next Steps\n- [ ] Add the next step\n\n== Questions\n"
-	default:
-		return "== Notes\nAdd your notes here.\n"
+	if !validKind(kind) {
+		kind = "notes"
 	}
+	data, err := fs.ReadFile(assets, "templates/"+kind+".typ")
+	if err != nil {
+		return ""
+	}
+	return string(data)
 }
 
 func writeDefaultTemplate(project, kind string) (string, error) {
