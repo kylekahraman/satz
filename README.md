@@ -528,13 +528,12 @@ For indented prose with a smaller paragraph gap:
 )))
 ```
 
-`first-line-indent: true` indents the first line of every paragraph by one em,
-which equals the current body font size (11pt when `size: 11pt`). This includes
-the first paragraph after a heading. It does not set vertical line spacing.
-`paragraph-spacing` still controls the vertical gap between paragraphs; it is
-independent, so set it to `0pt` or another chosen value when you prefer
-indentation to provide the paragraph break cue. The same config works in
-journal entries. See
+`first-line-indent: true` adds a one-em indent to consecutive paragraphs
+(`11pt` at an `11pt` text size). The opening paragraph and paragraphs
+immediately after a heading or another block start flush left.
+`paragraph-spacing` controls the vertical gap independently. Set it at least
+as large as the leading if paragraph baselines should be as far apart as
+lines within a paragraph. The same config works in journal entries. See
 the [native/KOMA typography comparison](https://github.com/kylekahraman/satz/blob/28f0595/examples/latex-parity/README.md) for the
 specimen and checks.
 

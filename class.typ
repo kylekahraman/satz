@@ -184,7 +184,8 @@
     leading: c.typography.leading,
     spacing: c.typography.paragraph-spacing,
     first-line-indent: if c.typography.first-line-indent {
-      (amount: 1em, all: true)
+      // KOMA indents subsequent paragraphs, not the first one after a heading.
+      (amount: 1em, all: false)
     } else {
       0pt
     },
@@ -498,13 +499,13 @@
 ///   no extra gap. The baseline follows `line-spacing` when set, or the
 ///   selected font metrics and `leading` otherwise.
 /// - `paragraph-spacing` (length; `1.2em`): vertical gap between paragraphs.
-/// - `first-line-indent` (bool; `false`): whether to indent the first line of
-///   every paragraph. `true` uses one em (the current body font size, so 11pt
-///   at an 11pt text size), including the first paragraph in a
-///   document/container and paragraphs immediately after blocks such as
-///   headings; `false` uses no indent. This horizontal measure is independent
-///   of vertical `line-spacing` and `paragraph-spacing` and does not change
-///   either setting.
+///   Set it at least as large as the leading if paragraph baselines should be
+///   as far apart as lines within a paragraph. With `line-spacing` set, the
+///   leading is the requested baseline distance minus the font's cap height.
+/// - `first-line-indent` (bool; `false`): use a one-em indent in consecutive
+///   paragraphs (`11pt` at an `11pt` text size). The first paragraph and
+///   paragraphs directly after headings or other blocks start flush left.
+///   The indent leaves line and paragraph spacing unchanged.
 /// - `hyphenate` (bool; `false`): automatic word hyphenation in body text.
 /// - `justify` (bool; `true`): justify body paragraphs where supported.
 ///

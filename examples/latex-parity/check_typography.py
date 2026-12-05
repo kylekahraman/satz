@@ -73,7 +73,7 @@ def main():
             with fitz.open(compile_source(f"edge-{level}-{height}", source)) as document:
                 assert locate(document, "EDGEHEADING")[0] == locate(document, "FOLLOWINGBODY")[0]
 
-    # Paragraph spacing is independent, and the boolean indent includes paragraphs after headings.
+    # Paragraph spacing is independent, and only consecutive paragraphs are indented.
     baselines = []
     for spacing in (8, 16):
         source = '#import "/lib.typ": report\n#show: report.with(config: (toc: (depth: 0), typography: ('
@@ -85,8 +85,8 @@ def main():
             after = locate(document, "AFTERHEADING")[1][0]
             if abs(second.x0 - first.x0 - 11) > 0.05:
                 failures.append("Configured first-line indentation did not reach the paragraph")
-            if abs(after.x0 - first.x0 - 11) > 0.05:
-                failures.append("First-line indentation did not apply after the heading")
+            if abs(after.x0 - first.x0) > 0.05:
+                failures.append("The paragraph after the heading should start flush left")
             baselines.append(second.y0 - first.y0)
     if abs(baselines[1] - baselines[0] - 8) > 0.05:
         failures.append("Configured paragraph spacing did not change the gap by 8pt")

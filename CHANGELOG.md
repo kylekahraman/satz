@@ -7,6 +7,10 @@
   `body:` replaces the former classic slot cover. `research-cover` and
   `minimal-cover` are removed.
 
+- Center the article abstract heading above the abstract.
+- Apply the optional one-em first-line indent to consecutive paragraphs.
+  Opening paragraphs and paragraphs immediately after a heading start flush left.
+
 ## 0.2.0 — published
 
 Not a claim of complete LaTeX/KOMA-Script parity.

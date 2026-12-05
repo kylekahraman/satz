@@ -19,15 +19,20 @@ def main():
     measurements = []
     for spacing in (0.52, 0.7, 1.45):
         path = OUTPUT / f'paragraph-rhythm-{spacing}.typ'
-        source = '#import "/lib.typ": report\n#show: report.with(config: (toc: (depth: 0), typography: ('
+        source = '#import "/lib.typ": report\n#show: report.with(config: (toc: (depth: 0), typography: (first-line-indent: true, '
         source += f'font: "STIX Two Text", size: 11pt, leading: 0.75em, paragraph-spacing: {spacing}em)))\n'
-        source += 'FIRSTLINE\\\nSECONDLINE\n\nNEXTPAR\n'
+        source += 'FIRSTLINE\\\nSECONDLINE\n\nNEXTPAR\n\n== A heading\nAFTERHEADING\n'
         path.write_text(source)
         subprocess.run(['typst', 'compile', '--root', str(ROOT), str(path), str(path.with_suffix('.pdf'))], check=True)
         with fitz.open(path.with_suffix('.pdf')) as document:
             page = document[0]
             line_gap = baseline(page, 'SECONDLINE') - baseline(page, 'FIRSTLINE')
             paragraph_gap = baseline(page, 'NEXTPAR') - baseline(page, 'SECONDLINE')
+            first = page.search_for('FIRSTLINE')[0]
+            second = page.search_for('NEXTPAR')[0]
+            after = page.search_for('AFTERHEADING')[0]
+            assert abs(second.x0 - first.x0 - 11) < .05
+            assert abs(after.x0 - first.x0) < .05
             measurements.append((line_gap, paragraph_gap))
     assert measurements[0][1] < measurements[0][0]
     assert measurements[1][1] < measurements[1][0]

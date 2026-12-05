@@ -1,6 +1,6 @@
 // Example: Scientific protocol using the report template.
 // Shows config overrides, sections, figures, tables, math, and citations.
-// Its first-line-indent setting also indents the first paragraph after headings.
+// Its first-line-indent setting indents consecutive paragraphs.
 // Compile with the local 0.2.0 candidate: typst compile --root . report/example.typ
 
 #import "@local/satz:0.2.1": report

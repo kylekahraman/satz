@@ -32,7 +32,8 @@ def main():
         assert 'An example footnote in the article.' in text
         assert 'Figure 1 and Figure 2' in text
         assert 'Contents' not in text
-        assert document[0].search_for('Abstract')[0].x0 < document[0].rect.width / 2
+        abstract = document[0].search_for('Abstract')[0]
+        assert abs((abstract.x0 + abstract.x1) / 2 - document[0].rect.width / 2) < .1
         for index, page in enumerate(document):
             footer = page.get_text(clip=fitz.Rect(0, page.rect.height - 60, page.rect.width, page.rect.height)).strip()
             assert footer == str(index + 1), footer

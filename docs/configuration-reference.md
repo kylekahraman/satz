@@ -37,7 +37,7 @@ Typst color values. `auto` delegates a choice or policy to the template;
 | `typography.leading` | length | `0.65em` | Distance between line bounds, not a multiplier. |
 | `typography.list-spacing` | non-negative number | `0.5` | Additional list-item gap as a fraction of the calculated body baseline distance. Follows `typography.line-spacing`, or font metrics and `typography.leading`; `0` adds no extra gap. |
 | `typography.paragraph-spacing` | length | `1.2em` | Vertical gap between paragraphs. It is independent of line spacing. If paragraphs are identified by indentation, reduce this gap separately; Satz does not change it when indentation is enabled. |
-| `typography.first-line-indent` | boolean | `false` | `true` indents the first line of every paragraph by one em (the current body font size, e.g. 11pt at 11pt text size), including the first paragraph in a document/container and paragraphs after headings; `false` uses no indent. The horizontal indent is independent of vertical line and paragraph spacing. |
+| `typography.first-line-indent` | boolean | `false` | `true` indents paragraphs by one em (the current body font size, e.g. 11pt at 11pt text size). The first paragraph in a document/container and paragraphs directly after headings or other block-level elements stay unindented, matching KOMA-Script; `false` uses no indent. The horizontal indent is independent of vertical line and paragraph spacing. |
 | `typography.hyphenate` | boolean | `false` | Enables automatic word hyphenation. |
 | `typography.justify` | boolean | `true` | Justifies body paragraphs when supported. |
 | `headings.numbering` | Typst numbering pattern/function or `none` | `"1.1"` | Heading numbering passed to the native heading system. |
