@@ -7,7 +7,7 @@ The site uses Astro Starlight. With Node.js 24 installed, run:
 ```sh
 npm ci
 npm run build
-python3 tools/docs/check.py
+python3 tools/docs/check.py  # Python 3.11 or newer
 ```
 
 Run `python3 tools/docs/config_hover.py` after changing shared config descriptions or template defaults, and `python3 tools/docs/config_hover.py --check` to check generated hovers. Shared descriptions live in `defaults.typ`; template-specific defaults are drawn from `docs/configuration-reference.md`, and scope notes are maintained in the generator.

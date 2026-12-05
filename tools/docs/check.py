@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Compile complete published examples and check a built documentation site.
+"""Compile complete documentation examples and check a built documentation site.
 
-The documentation tutorials compile against the current local 0.2.0 source.
+The documentation tutorials compile against the local version declared in typst.toml.
 Build the site with npm run build first.
 """
 import argparse
@@ -11,6 +11,7 @@ import re
 import struct
 import subprocess
 import tempfile
+import tomllib
 from urllib.parse import unquote, urlsplit
 import zlib
 
@@ -41,15 +42,22 @@ class Page(HTMLParser):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.parse_args()
+    package = tomllib.loads((ROOT / 'typst.toml').read_text())['package']
+    name, version = package['name'], package['version']
+    package_prefix = f'#import "@local/{name}:'
+    current_import = f'{package_prefix}{version}"'
     count = 0
     with tempfile.TemporaryDirectory(prefix='satz-docs-') as temporary:
         package_path = Path(temporary) / 'packages'
-        local_package = package_path / 'local' / 'satz' / '0.2.0'
+        local_package = package_path / 'local' / name / version
         local_package.parent.mkdir(parents=True)
         local_package.symlink_to(ROOT, target_is_directory=True)
         for source in sorted((ROOT / 'docs/site').rglob('*.md')):
             for number, code in enumerate(re.findall(r'```typst\n(.*?)```', source.read_text(), re.S)):
-                if '#import "@local/satz:0.2.0"' not in code or len(code.splitlines()) <= 3:
+                if package_prefix not in code:
+                    continue
+                assert current_import in code, f'{source}: expected {current_import}'
+                if len(code.splitlines()) <= 3:
                     continue
                 path = Path(temporary) / f'{source.stem}-{number}.typ'
                 path.write_text(code)
@@ -86,6 +94,7 @@ def main():
                 command = ['typst', 'compile', '--package-path', str(package_path)]
                 subprocess.run(command + [str(path), str(path.with_suffix('.pdf'))], check=True)
                 count += 1
+    assert count, f'No complete examples for {name} {version} found.'
     site = ROOT / 'site'
     pages = {path.resolve(): Page(path) for path in site.rglob('*.html')}
     assert pages, 'Build the documentation site first.'

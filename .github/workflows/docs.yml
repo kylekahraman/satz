@@ -6,6 +6,7 @@ on:
     paths:
       - "docs/site/**"
       - "docs/configuration-reference.md"
+      - "typst.toml"
       - "**/*.typ"
       - "astro.config.mjs"
       - "package.json"
@@ -19,6 +20,7 @@ on:
     paths:
       - "docs/site/**"
       - "docs/configuration-reference.md"
+      - "typst.toml"
       - "**/*.typ"
       - "astro.config.mjs"
       - "package.json"
@@ -45,6 +47,9 @@ jobs:
         with:
           node-version: "24"
           cache: npm
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
       - name: Check generated config hover documentation
         run: python3 tools/docs/config_hover.py --check
       - run: npm ci

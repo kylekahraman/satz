@@ -52,6 +52,6 @@ The import loads the letter template; the show rule places the sender, recipient
 
 ## Which version am I using?
 
-Every tutorial on this site targets **Satz 0.2.0**. The package is being usability-tested from a local checkout, so the examples import `@local/satz:0.2.1`. After 0.2.0 is published, change `@local` to `@preview`; the version stays `0.2.0`.
+The tutorials use the Satz 0.2.1 development version from a local checkout. After 0.2.1 is published, change `@local` to `@preview` and keep the version at `0.2.1`.
 
 Have a question or a confusing example? [Open an issue on GitHub](https://github.com/kylekahraman/satz/issues). Describe what you wanted to do and include a small example without private information.

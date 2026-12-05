@@ -7,7 +7,6 @@ import tomllib
 
 
 ROOT = Path(__file__).resolve().parents[2]
-CANDIDATE_VERSION = "0.2.0"
 
 
 def included(path, patterns):
@@ -25,8 +24,7 @@ def included(path, patterns):
 
 def main():
     manifest = tomllib.loads((ROOT / "typst.toml").read_text())["package"]
-    source_version = manifest["version"]
-    version = CANDIDATE_VERSION
+    version = manifest["version"]
     patterns = manifest.get("exclude", [])
     files = subprocess.run(
         ["git", "ls-files", "-co", "--exclude-standard", "-z"],
@@ -49,15 +47,7 @@ def main():
             if source.is_file():
                 destination = package_dir / relative
                 destination.parent.mkdir(parents=True, exist_ok=True)
-                if relative == "typst.toml":
-                    package_manifest = source.read_text().replace(
-                        f'version = "{source_version}"',
-                        f'version = "{version}"',
-                        1,
-                    )
-                    destination.write_text(package_manifest)
-                else:
-                    shutil.copy2(source, destination)
+                shutil.copy2(source, destination)
 
         project = stage / "project"
         project.mkdir()
@@ -121,9 +111,9 @@ Proposal body.
             text=True,
             capture_output=True,
         )
-        assert result.returncode != 0, "personal unexpectedly remains in the 0.2.0 public API"
+        assert result.returncode != 0, f"personal unexpectedly remains in the {version} public API"
 
-    print(f"Passed: staged {len(files)} files from source manifest {source_version} as isolated Satz {version}; report, article, journal, letter, invoice, cover, proposal, and configuration starters compile.")
+    print(f"Passed: staged {len(files)} files as isolated Satz {version}; report, article, journal, letter, invoice, cover, proposal, and configuration starters compile.")
 
 
 if __name__ == "__main__":
