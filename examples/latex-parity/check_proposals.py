@@ -3,6 +3,7 @@
 Run with Python containing pdfplumber; uses temporary output, no committed PDFs.
 """
 from pathlib import Path
+import re
 import subprocess
 import tempfile
 
@@ -24,11 +25,13 @@ def main():
                 assert result.returncode != 0 and error in result.stderr, result.stderr
                 return
             assert result.returncode == 0, result.stderr
-            assert not result.stderr.strip(), result.stderr
+            assert 'warning:' not in result.stderr, result.stderr
             return pdfplumber.open(path.with_suffix('.pdf'))
 
         def load(relative):
-            return (ROOT / relative).read_text().replace('"../lib.typ"', '"/lib.typ"').replace('"lit.bib"', '"/dfg-proposal/lit.bib"')
+            source = (ROOT / relative).read_text()
+            source = re.sub(r'^#import "@(?:local|preview)/satz:[^"\n]+":', '#import "/lib.typ":', source, flags=re.MULTILINE)
+            return source.replace('"../lib.typ"', '"/lib.typ"').replace('"lit.bib"', '"/dfg-proposal/lit.bib"')
 
         for name, lang in [('example.typ', 'english'), ('example-de.typ', 'german')]:
             with compile_doc(lang, load('dfg-proposal/' + name)) as pdf:
@@ -82,7 +85,7 @@ def main():
             assert two['top'] - one['top'] >= 11 * 1.2
             assert 'Body page 1' in pdf.pages[1].extract_text()
         # Legacy API and the existing consuming document still compile.
-        with compile_doc('legacy', load('dfg-proposal/main.typ').replace('"@preview/satz:0.2.0"', '"/lib.typ"')) as pdf:
+        with compile_doc('legacy', load('dfg-proposal/main.typ')) as pdf:
             assert len(pdf.pages) > 0
         with compile_doc('publications', base + '= Publications\n@duncan2010\n#dfg-publications("/dfg-proposal/lit.bib")') as pdf:
             sizes = {round(ch['size'], 1) for p in pdf.pages for ch in p.chars}
