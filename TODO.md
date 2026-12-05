@@ -59,7 +59,7 @@ See [the quality and usability assessment](docs/document-quality.md) for current
 - [ ] **Release package verification** — 0.2.0 was published; the manifest now identifies 0.2.1; `tools/**` and local workbook conversions are excluded, and eight starters compile from an isolated staged package. All focused API/PDF regressions pass locally. Bounded visual checks of the article and journal examples passed; the 69-page report review and accepted float differences are recorded in `docs/report-parity-audit.md`. The isolated published-0.1.1 compatibility check passed again on 5 November 2026. Typst 0.15.0 is declared and tested as the minimum; direct dependencies are pinned, the MIT license is present, and tracked examples use placeholders. Repeat the staged package check against the exact release commit before submission.
 
 - [ ] **Basic document entry point** — provide a simple, unnumbered, no-TOC starting point for ordinary documents such as notes, lists, and link collections
-- [ ] **Book entry point and educational components** — develop an easy KOMA-inspired `book(...)` path with adjustable cover, binding, heading rhythm, appendices, exercises, and answer grids. The first local API and RSA workbook conversion are under review; see `docs/book-api.md` and the ignored local `workbook-conversion/` directory.
+- [ ] **Book entry point and educational components** — develop an easy KOMA-inspired `book(...)` path with adjustable cover, binding, heading rhythm, appendices, exercises, and answer grids. The first local API and RSA workbook conversion are under review; see `docs/book-api.md`. The workbook specimen lives next to its source book, outside this repository.
 - [x] **Article entry point and native columns** — full-width title/authors/affiliations/abstract, two-column body, one-column option, inline contents, and ordinary page numbering; report front matter stays single-column. See `examples/article.typ` and `examples/latex-parity/check_article.py`.
 - [x] **Native heading rhythm** — remove nested heading blocks and the forced h1 gap, increase default space below headings, expose paragraph spacing/indentation, and verify native flow plus page-edge cases in `examples/latex-parity/check_typography.py`
 - [x] **Inline config quick start** — README explains optional `config.typ`, inline overrides, and a complete one-file letter using the existing public API
@@ -108,7 +108,7 @@ See [the quality and usability assessment](docs/document-quality.md) for current
 
 ## 📦 Publishing
 
-- [ ] Push to GitHub (`git push --force origin main`)
+- [ ] Push the verified release commit to GitHub
 - [ ] Submit to Typst Universe (`satz` package name confirmed available)
 
 

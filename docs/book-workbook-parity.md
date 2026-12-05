@@ -7,8 +7,8 @@ be combined.
 
 The private RSA maths workbook is the real-document specimen for satz's
 experimental `book(...)` entry point. Its LaTeX source and PDF stay outside the
-package. The rebuildable Typst source and generated PDF are in the ignored
-local `workbook-conversion/` directory; the placeholder example is
+package. The rebuildable Typst source and generated PDF live next to the source
+book, outside this repository; the placeholder example is
 [`examples/book.typ`](../examples/book.typ).
 
 ## Source design measured from the PDF and preamble

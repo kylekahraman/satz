@@ -620,9 +620,9 @@ page numbering through back matter, an optional EPUB cover image, and a fresh
 two-column index via `book-index`. See [the complete example](examples/book.typ) and
 [the API and layout guide](docs/book-api.md). Its source-PDF measurements and
 remaining parity gaps are in [the workbook comparison](docs/book-workbook-parity.md).
-The RSA workbook specimen and rebuild instructions are saved in the ignored local
-`workbook-conversion/` directory; its source PDF and personal details are not
-included in the package.
+The RSA workbook specimen and rebuild instructions live next to its source book,
+outside this repository; its source PDF and personal details are not included
+in the package.
 
 ### Placeholder figures
 

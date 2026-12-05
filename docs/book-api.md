@@ -12,7 +12,7 @@ KOMA-Script-like entry point: choose the title, typeface, and accent once, then
 write with normal Typst headings and content blocks.
 
 The API is experimental in the current local development version. The RSA
-workbook conversion in the ignored `workbook-conversion/` directory is its
+workbook conversion, kept with its source book outside this repository, is its
 large, real-document specimen; `examples/book.typ` is the privacy-safe public
 example.
 
