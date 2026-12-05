@@ -36,7 +36,7 @@ This page documents every public name exported by `lib.typ`. Use the jump list b
 
 Known shared configuration groups (page, typography, headings, journal, decorative, page-footer, line-numbers, links, tables, figures, callouts, captions, toc/lof/lot, bibliography, and colors) validate their direct keys and require dictionary values. Page margins also accept inside/outside/x/y. DFG adds page.header-ascent and decorative.list-indent/list-body-indent/list-spacing/list-block-spacing; book adds headings.h1-number-size. Unknown top-level groups remain open for template-specific settings and caller extensions. This catches common misspellings such as typography.leadng without rejecting custom extension groups. Postal templates additionally validate their closed appearance groups. Satz-specific enums and record shapes are checked at public entry points, while forwarded native Typst options use Typst validation.
 
-The staged check compiles the quick-start and representative template examples against 0.2.1 source. The published-package check separately compiles stable examples against 0.2.0. The contracts above were compared with exported signatures and implementation checks.
+The staged check compiles the quick-start and representative template examples against 0.2.1 source. The published-package check separately compiles legacy examples against 0.1.1. The contracts above were compared with exported signatures and implementation checks.
 
 ## Browse functions
 

@@ -2,7 +2,7 @@
 title: "Configuration reference"
 ---
 
-This is the 0.2.0 reference for the shared styling interface; custom documents use `custom(config:)`.
+This is the 0.2.1 reference for the shared styling interface; custom documents use `custom(config:)`.
 It documents the executable baseline in `defaults.typ`; it does not claim that
 every template consumes every key. `report`, `article`, `book`, `journal`,
 `cover-page`, `letter`, `invoice`, and proposal templates add or override

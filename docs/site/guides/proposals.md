@@ -2,7 +2,7 @@
 title: "Choose and build a research proposal"
 ---
 
-Start by matching the template to the call you are preparing. Satz supplies layout structures and planning components; it cannot decide which scheme applies or verify that a proposal meets every funder instruction. These tutorials use the Satz 0.2.0 local package; set it up using [the local package guide](/satz/getting-started/setup/).
+Start by matching the template to the call you are preparing. Satz supplies layout structures and planning components; it cannot decide which scheme applies or verify that a proposal meets every funder instruction. These tutorials use the Satz 0.2.1 local package; set it up using [the local package guide](/satz/getting-started/setup/).
 
 ## Choose a template
 

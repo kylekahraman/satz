@@ -111,4 +111,4 @@ contents page; use `config: (toc: (depth: none))` to add one.
 
 Compile with `typst compile --package-path packages main.typ`. Check that the title, author, and other details fit without awkward line breaks and that the first report page follows the cover. You can also write a separate Typst page without using the Satz cover component; the [`cover-page` API entry](/satz/reference/api/#cover-page) documents the available slots and theme names.
 
-This tutorial uses Satz 0.2.0 during usability testing. After publication, change `@local` to `@preview` in the import and keep version `0.2.0`.
+This tutorial uses Satz 0.2.1 during usability testing. After publication, change `@local` to `@preview` in the import and keep version `0.2.1`.

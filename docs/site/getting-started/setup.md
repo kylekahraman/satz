@@ -6,12 +6,12 @@ Every tutorial targets Satz 0.2.1, which is not published yet. Compile against a
 
 ## Make the local package available
 
-1. Install the [Typst CLI](https://github.com/typst/typst#installation) and clone or locate the Satz repository. The checkout's `typst.toml` identifies it as version `0.2.0`.
+1. Install the [Typst CLI](https://github.com/typst/typst#installation) and clone or locate the Satz repository. The checkout's `typst.toml` identifies it as version `0.2.1`.
 2. Create a document project folder and a local package directory inside it:
 
    ```sh
    mkdir -p packages/local/satz
-   ln -s /absolute/path/to/satz packages/local/satz/0.2.0
+   ln -s /absolute/path/to/satz packages/local/satz/0.2.1
    ```
 
    Replace `/absolute/path/to/satz` with the path to the repository checkout. On Windows, create a directory symlink to the checkout with the equivalent command for your shell.

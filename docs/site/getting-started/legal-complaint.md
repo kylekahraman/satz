@@ -53,4 +53,4 @@ List each exhibit in `exhibits` using the label you use in the document, for exa
 
 Run `typst compile --package-path packages klage.typ`. Inspect the court and party details, every claim and exhibit label, page numbering, and all page breaks. The template uses a wider right margin for court-file binding. It cannot check filing deadlines, jurisdiction, required statements, service rules, or the legal sufficiency of the draft.
 
-This tutorial targets Satz 0.2.0 during usability testing. After publication, change `@local` to `@preview` in the import and keep version `0.2.0`.
+This tutorial targets Satz 0.2.1 during usability testing. After publication, change `@local` to `@preview` in the import and keep version `0.2.1`.

@@ -1,6 +1,6 @@
 # Satz configuration reference — 0.2.1
 
-This is the 0.2.0 reference for the shared styling interface, exposed for custom documents as `custom(theme:, config:)`.
+This is the 0.2.1 reference for the shared styling interface, exposed for custom documents as `custom(theme:, config:)`.
 It documents the executable baseline in `defaults.typ`; it does not claim that
 every template consumes every key. `report`, `article`, `book`, `journal`,
 `cover-page`, `letter`, `invoice`, and proposal templates add or override
@@ -216,7 +216,7 @@ The following public entry points are re-exported by lib.typ. Content means ordi
 
 Known shared configuration groups (page, typography, headings, journal, decorative, page-footer, line-numbers, links, tables, figures, callouts, captions, toc/lof/lot, bibliography, and colors) validate their direct keys and require dictionary values. Page margins also accept inside/outside/x/y. DFG adds page.header-ascent and decorative.list-indent/list-body-indent/list-spacing/list-block-spacing; book adds headings.h1-number-size. Unknown top-level groups remain open for template-specific settings and caller extensions. This catches common misspellings such as typography.leadng without rejecting custom extension groups. Postal templates additionally validate their closed appearance groups. Satz-specific enums and record shapes are checked at public entry points, while forwarded native Typst options use Typst validation.
 
-The staged check compiles the quick-start and representative template examples against 0.2.1 source. The published-package check separately compiles stable examples against 0.2.0. The contracts above were compared with exported signatures and implementation checks.
+The staged check compiles the quick-start and representative template examples against 0.2.1 source. The published-package check separately compiles legacy examples against 0.1.1. The contracts above were compared with exported signatures and implementation checks.
 
 ## Exact signatures
 These signatures are taken from the current source; they show every optional argument and default. Aliases share the signature of their target: `invoice` / `rechnung`, `complaint` / `klageschrift`, and `guest-contract` / `gastspielvertrag`. `project-proposal` is `research-proposal`. `defaults`, `cover-themes`, and `document-themes` are exported dictionaries; `merge(base, overrides)` recursively merges dictionaries and otherwise replaces values.

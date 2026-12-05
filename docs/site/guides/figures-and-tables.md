@@ -100,7 +100,7 @@ The column tuple gives the first column flexible width and lets the second fit i
 
 ## Add a captioned table with the development helper
 
-`scientific-table` and the `scientific-tables` show rule provide extra scientific-table conventions in Satz 0.2.0. See the [API reference](/satz/reference/api/#scientific-table) for their arguments and the source [scientific tables guide](https://github.com/kylekahraman/satz/blob/main/docs/scientific-tables.md) for complete examples.
+`scientific-table` and the `scientific-tables` show rule provide extra scientific-table conventions in Satz 0.2.1. See the [API reference](/satz/reference/api/#scientific-table) for their arguments and the source [scientific tables guide](https://github.com/kylekahraman/satz/blob/main/docs/scientific-tables.md) for complete examples.
 
 ## Troubleshoot figure placement
 

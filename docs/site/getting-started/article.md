@@ -3,7 +3,7 @@ title: "Write a research article"
 description: "Create a two-column research article with a title, authors, affiliations, abstract, and ordinary Typst body content."
 ---
 
-Use `article()` when you need a compact research-paper structure with author information and an abstract above a two-column body. The article generates its title block, but no separate cover page. Add your own cover or an optional [Satz cover](/satz/getting-started/cover-page/) before the article show rule if you need one. This tutorial uses the Satz 0.2.0 local package and fictional research content.
+Use `article()` when you need a compact research-paper structure with author information and an abstract above a two-column body. The article generates its title block, but no separate cover page. Add your own cover or an optional [Satz cover](/satz/getting-started/cover-page/) before the article show rule if you need one. This tutorial uses the Satz 0.2.1 local package and fictional research content.
 
 ## 1. Create the article file
 
@@ -79,7 +79,7 @@ This only changes the page column count; the other article defaults remain in pl
 
 ## 4. Compile and inspect
 
-Compile with the local 0.2.0 package:
+Compile with the local 0.2.1 package:
 
 ```sh
 typst compile --package-path packages article.typ
@@ -87,4 +87,4 @@ typst compile --package-path packages article.typ
 
 Check that the title, superscript affiliation markers, abstract, and section order are correct. In two columns, review figures and tables for width and placement. A figure intended to span both columns needs a suitable placement and scope; see [Figures and tables](/satz/guides/figures-and-tables/).
 
-This tutorial targets Satz 0.2.0 during usability testing. After publication, change `@local` to `@preview` and keep the version number unchanged.
+This tutorial targets Satz 0.2.1 during usability testing. After publication, change `@local` to `@preview` and keep the version number unchanged.

@@ -1,16 +1,16 @@
 ---
 title: "Typeset a thesis or book"
-description: "Choose a thesis-style report or a book structure, then build the contents and chapters with Satz 0.2.0."
+description: "Choose a thesis-style report or a book structure, then build the contents and chapters with Satz 0.2.1."
 ---
 
-After trying a letter, report, and research journal, use this guide for a longer work. A thesis and a book both need deliberate front matter, contents, page numbering, and chapters, but they start from different Satz entry points. These examples use the Satz 0.2.0 local package.
+After trying a letter, report, and research journal, use this guide for a longer work. A thesis and a book both need deliberate front matter, contents, page numbering, and chapters, but they start from different Satz entry points. These examples use the Satz 0.2.1 local package.
 
 ## Choose the starting point
 
 - Use `custom(kind: "thesis")` when you want your own thesis structure with Satz's shared page setup, heading rules, contents, and bibliography behavior.
 - Use `book()` when you want the experimental book layout with a title page, contents, front matter, main matter, appendices, and back matter.
 
-The book API is experimental in 0.2.0. Compile a short sample and inspect its page breaks before moving a complete manuscript into it.
+The book API is experimental in 0.2.1. Compile a short sample and inspect its page breaks before moving a complete manuscript into it.
 
 ## Option A: start a thesis with your own structure
 
@@ -127,4 +127,4 @@ typst compile --package-path packages thesis.typ
 
 Use `book.typ` instead when compiling the book example. Read the PDF from front to back. Check that contents entries point to the right pages, chapter starts and page numbers follow your institution's requirements, long headings fit, and figures and tables stay near their discussion. The [configuration reference](/satz/reference/configuration/) describes every shared setting if you need to adjust a specific value; the examples above compile without opening that reference first.
 
-This page targets Satz 0.2.0 while it is under usability review. After it is published, change `@local` to `@preview` in the imports and keep the version at `0.2.0`.
+This page targets Satz 0.2.1 while it is under usability review. After it is published, change `@local` to `@preview` in the imports and keep the version at `0.2.1`.

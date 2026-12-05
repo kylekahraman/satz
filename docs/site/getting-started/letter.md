@@ -7,7 +7,7 @@ This is the first tutorial to try when you need a letter. You will fill in the s
 
 ## 1. Create a file and paste this letter
 
-Create a blank Typst file named `main.typ`. Make sure your Typst setup can find the local Satz 0.2.0 package as described in [Set up the local 0.2.0 package](/satz/getting-started/setup/). Copy the complete example below. The names and addresses are fictional; replace them with your own.
+Create a blank Typst file named `main.typ`. Make sure your Typst setup can find the local Satz 0.2.1 package as described in [Set up the local 0.2.1 package](/satz/getting-started/setup/). Copy the complete example below. The names and addresses are fictional; replace them with your own.
 
 ```typst
 #import "@local/satz:0.2.1": letter
@@ -89,6 +89,6 @@ Copy only these three settings into the existing `letter.with(...)` call; do not
 
 `language: "de"` selects German template labels and `language: "en"` selects English labels. This setting does not translate the message you write. Use English option and address field names for either output language.
 
-All examples on this site use the Satz 0.2.0 API. While 0.2.0 is under usability review, import it from the local package as shown. After the release is published to Typst Universe, change only the package namespace from `@local` to `@preview`; keep version `0.2.0`.
+All examples on this site use the Satz 0.2.1 API. While 0.2.1 is under usability review, import it from the local package as shown. After 0.2.1 is published to Typst Universe, switch the namespace to `@preview` and keep version `0.2.1`.
 
 You can write this letter without opening the [configuration reference](/satz/reference/configuration/). For an assignment or research report, continue with [Write your first report](/satz/getting-started/report/). For a dated research diary, follow [Keep a research journal](/satz/guides/journals/). For a longer thesis or book, see [Typeset a thesis or book](/satz/getting-started/thesis-book/).

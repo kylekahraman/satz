@@ -8,11 +8,10 @@ Satz is a package, not a LaTeX-style class. Inside it, a collection of optional 
 
 ## Quick start: a report
 
-Create `main.typ`, import Satz, and start writing. You do not need to copy a
-template file or create a separate configuration file:
+Follow the [local package setup](https://kylekahraman.github.io/satz/getting-started/setup/), then create `main.typ` with the following content.
 
 ```typst
-#import "@preview/satz:0.2.1": report
+#import "@local/satz:0.2.1": report
 #show: report.with()
 
 = Introduction
@@ -24,8 +23,7 @@ Write your report here.
 Continue with ordinary Typst markup.
 ```
 
-Compile with `typst compile main.typ`, or paste this into a Typst web-app
-project for live preview. The report adds numbered headings while
+Run `typst compile --package-path packages main.typ`. The report adds numbered headings while
 your content remains ordinary Typst. Contents, figure lists, table lists, and a
 cover are optional. Add configuration only when you need to change a default.
 
@@ -67,7 +65,7 @@ This is a complete `main.typ`; no copied template file or separate `config.typ`
 is required:
 
 ```typst
-#import "@preview/satz:0.2.1": letter
+#import "@local/satz:0.2.1": letter
 #show: letter.with(
   sender: (name: "Example Author", street: "Example Street 1", postal-code-city: "12345 Example City"),
   recipient: (name: "Example Recipient", street: "Sample Road 2", postal-code-city: "54321 Sample City"),
@@ -96,7 +94,7 @@ Satz includes an article entry point. Start writing
 immediately after the show rule; a separate template or config file is optional:
 
 ```typst
-#import "@preview/satz:0.2.1": article
+#import "@local/satz:0.2.1": article
 #show: article.with(
   title: [My paper],
   authors: (name: "Example Author", affiliations: (1,)),
@@ -136,7 +134,7 @@ sufficient for this layout; Meander remains an option for custom text flow.
 ### Reports and journals
 
 ```typst
-#import "@preview/satz:0.2.1": report
+#import "@local/satz:0.2.1": report
 #show: report.with(config: (
   typography: (font: "Libertinus Serif"),
   lof: (depth: none, compact: true), // Enable a compact List of Figures
@@ -147,7 +145,7 @@ sufficient for this layout; Meander remains an option for custom text flow.
 ```
 
 ```typst
-#import "@preview/satz:0.2.1": journal-entry
+#import "@local/satz:0.2.1": journal-entry
 #show: journal-entry.with(
   title: "Experiment 42",
   date: "2025-03-15",
@@ -175,9 +173,8 @@ sufficient for this layout; Meander remains an option for custom text flow.
 | **cover** | `cover-page(...)` | Optional generated title page (`layout: "research"` or `"minimal"`) or a composable logo/body/footer cover. No implicit inheritance from the document. |
 
 0.2.0 is published. The manifest identifies 0.2.1 as the development version.
-It requires Typst 0.15.0 or newer. Examples target 0.2.1; until that version
-reaches Typst Universe, substitute `@local/satz:0.2.1` for local testing. Each template states its support
-level explicitly: DFG
+It requires Typst 0.15.0 or newer. Examples use `@local/satz:0.2.1`. Once
+0.2.1 is published, use `@preview/satz:0.2.1` for the published package. DFG
 support is limited to form 53.01 (09/26), NWO support covers only the
 represented profiles, and book support remains experimental. None of these
 imply support for every proposal form or complete LaTeX/KOMA-Script parity.
@@ -247,7 +244,7 @@ The postal layout remains the default. For an application sent as a PDF, hide
 the envelope-specific components:
 
 ```typst
-#import "@preview/satz:0.2.1": letter
+#import "@local/satz:0.2.1": letter
 
 #show: letter.with(
   sender: (name: "Your Name", email: "you@example.org", website: "example.org"),
@@ -305,7 +302,7 @@ aligns the title block left and adds a vertical accent rule. Use
 `layout: "minimal"` for a centered, spare title page.
 
 ```typst
-#import "@preview/satz:0.2.1": cover-page
+#import "@local/satz:0.2.1": cover-page
 
 #cover-page(
   title: [MEG Connectivity Analysis in #box[Non-Conscious] Working Memory],
@@ -394,7 +391,7 @@ Available sections (see the exported `defaults` dictionary for every shared key)
 To inspect the shared config beside the templates in your editor, use one namespace import and hover `satz.defaults`:
 
 ```typst
-#import "@preview/satz:0.2.1" as satz
+#import "@local/satz:0.2.1" as satz
 #show: satz.report.with(config: (captions: (label-weight: "bold")))
 ```
 
@@ -454,7 +451,7 @@ The cover themes are also available as document palettes: `neutral`, `slate`,
 `slate` theme preserves the former blue-gray shared palette.
 
 ```typst
-#import "@preview/satz:0.2.1": report
+#import "@local/satz:0.2.1": report
 #show: report.with(theme: "soft-jade")
 ```
 
@@ -472,7 +469,7 @@ options. Pass the same color config to the report and callout to share an accent
 
 #### Migrating existing report appearance
 
-The 0.2.0 development defaults use neutral black on white across document
+The defaults use neutral black on white across document
 templates, and improve contents/list spacing. Documents that rely on the former
 dark blue-gray palette can now set `theme: "slate"`.
 
@@ -552,7 +549,7 @@ Two-sided reports and theses use
 [`hydra:0.6.3`](https://typst.app/universe/package/hydra/) for heading selection:
 
 ```typst
-#import "@preview/satz:0.2.1": report
+#import "@local/satz:0.2.1": report
 #show: report.with(config: (page: (binding: left, headers: true)))
 ```
 
@@ -575,7 +572,7 @@ Satz exports the pinned
 Keep one list of term definitions and install its show rule before the report:
 
 ```typst
-#import "@preview/satz:0.2.1": report, glossarium
+#import "@local/satz:0.2.1": report, glossarium
 #show: glossarium.make-glossary
 #show: report
 
@@ -603,7 +600,7 @@ using Glossarium: it uses a special figure kind internally.
 For long captions use `satz-figure` — long text under the figure, short title in the List of Figures (or `short-caption: []` for compact):
 
 ```typst
-#import "@preview/satz:0.2.1": satz-figure
+#import "@local/satz:0.2.1": satz-figure
 #satz-figure(image("plot.png"), caption: [Very long ...], short-caption: [Short title])
 ```
 
@@ -630,7 +627,7 @@ in Satz. It draws a labeled empty box using native
 Typst, with no additional dependency:
 
 ```typst
-#import "@preview/satz:0.2.1": placeholder
+#import "@local/satz:0.2.1": placeholder
 
 #figure(
   placeholder(width: 80%, height: 4cm, label: [Planned result plot]),
@@ -659,7 +656,7 @@ header rule. Headings and boundary rules repeat across page breaks. Native
 cells, alignment and group separators remain available:
 
 ```typst
-#import "@preview/satz:0.2.1": scientific-table, callout
+#import "@local/satz:0.2.1": scientific-table, callout
 
 #scientific-table(
   columns: (1fr, auto),

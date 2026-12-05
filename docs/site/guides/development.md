@@ -22,11 +22,7 @@ If you do not want to set up a local Typst package directory, clone the Satz rep
 #show: letter.with(sender: (name: "Alex Example", street: "One Street", postal-code-city: "12345 City"))
 Hello,
 
-This uses the Satz source checkout in the neighboring folder.
-
-== Notes
-
-This uses the 0.2.0 source checkout.
+This example uses the Satz source checkout in the project folder.
 ```
 
 Compile from the project folder with `typst compile --root . main.typ`, or preview `main.typ` in your editor. Record the repository commit you use if you need to reproduce the same layout later. Source changes can change your output.

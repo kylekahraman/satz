@@ -3,11 +3,11 @@ title: "From a blank file to a finished document"
 description: "A beginner's step-by-step course for planning, writing, formatting, compiling, and finishing a Satz document."
 ---
 
-This is the full report-writing path. It uses the same Satz 0.2.0 API as the focused tutorials and assumes the [local package setup](/satz/getting-started/setup/). You will choose a document type, create a project, write and organize real content, add a table and references, adjust the design, compile a PDF, and check the result. The example builds a short research report; the final section shows how the same steps lead into a letter, journal, invoice, or proposal.
+This is the full report-writing path. It uses the same Satz 0.2.1 API as the focused tutorials and assumes the [local package setup](/satz/getting-started/setup/). You will choose a document type, create a project, write and organize real content, add a table and references, adjust the design, compile a PDF, and check the result. The example builds a short research report; the final section shows how the same steps lead into a letter, journal, invoice, or proposal.
 
 ## What you need
 
-Install the [Typst CLI](https://github.com/typst/typst#installation) and make sure the local Satz 0.2.0 package is available. You can also install [Visual Studio Code](https://code.visualstudio.com/) and the [Tinymist Typst extension](https://marketplace.visualstudio.com/items?itemName=myriad-dreamin.tinymist) for a live preview.
+Install the [Typst CLI](https://github.com/typst/typst#installation) and make sure the local Satz 0.2.1 package is available. You can also install [Visual Studio Code](https://code.visualstudio.com/) and the [Tinymist Typst extension](https://marketplace.visualstudio.com/items?itemName=myriad-dreamin.tinymist) for a live preview.
 
 Create a new folder or blank Typst project named `field-notes`. Keep the main file, images, bibliography, and included sections in this project. We will create `main.typ` and, later, `references.bib`.
 
@@ -134,9 +134,9 @@ Start with a small override. Replace the show rule at the top with:
 ))
 ```
 
-Each setting is inside the group it belongs to. `leading: 0.65em` is a length and controls the gap between lines. The shared configuration is deep-merged, so this override leaves other defaults in place. The selected font must exist in the environment that compiles the PDF. Look up each field's type and effect in the [configuration reference](/satz/reference/configuration/); check the exact function signature in the [API reference](/satz/reference/api/#report). Satz 0.2.0 also supports `line-spacing: 1.25`, which requests a baseline distance 1.25 times the font size; it is a different option from `leading` and is documented separately in the reference.
+Each setting is inside the group it belongs to. `leading: 0.65em` is a length and controls the gap between lines. The shared configuration is deep-merged, so this override leaves other defaults in place. The selected font must exist in the environment that compiles the PDF. Look up each field's type and effect in the [configuration reference](/satz/reference/configuration/); check the exact function signature in the [API reference](/satz/reference/api/#report). Satz 0.2.1 also supports `line-spacing: 1.25`, which requests a baseline distance 1.25 times the font size; it is a different option from `leading` and is documented separately in the reference.
 
-When a value does not change the output, check whether the chosen template supports it. A setting listed for one template may not apply to another. The configuration reference lists the settings accepted by the 0.2.0 implementation.
+When a value does not change the output, check whether the chosen template supports it. A setting listed for one template may not apply to another. The configuration reference lists the settings accepted by the 0.2.1 implementation.
 
 ## 7. Finish and check the PDF
 

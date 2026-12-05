@@ -3,7 +3,7 @@ title: "Create an invoice"
 description: "Build and check a German invoice with Satz, including sender and recipient details and line items."
 ---
 
-This tutorial starts with a blank file and builds a German invoice with Satz 0.2.0. It explains which information goes into structured fields and which belongs in the message body. The example uses fictional details and disables the payment QR code; replace every value with verified information before you use an invoice.
+This tutorial starts with a blank file and builds a German invoice with Satz 0.2.1. It explains which information goes into structured fields and which belongs in the message body. The example uses fictional details and disables the payment QR code; replace every value with verified information before you use an invoice.
 
 ## 1. Create `main.typ`
 
@@ -41,7 +41,7 @@ Paste this complete example into a new Typst project:
 ]
 ```
 
-The import loads `invoice`, the English alias for `rechnung`, from Satz 0.2.0. `#invoice(...)` creates one invoice from the structured fields, and the square-bracket content at the end is the message body. This function call is different from the report and letter show rules. The template's labels and output remain German; the input names are English. German input names from 0.1.1 remain aliases.
+The import loads `invoice`, the English alias for `rechnung`, from Satz 0.2.1. `#invoice(...)` creates one invoice from the structured fields, and the square-bracket content at the end is the message body. This function call is different from the report and letter show rules. The template's labels and output remain German; the input names are English. German input names from 0.1.1 remain aliases.
 
 ## 2. Replace the example values
 
