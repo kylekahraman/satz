@@ -179,10 +179,15 @@
     type(c.typography.first-line-indent) == bool,
     message: "typography.first-line-indent must be true or false.",
   )
+  let paragraph-spacing = c.typography.paragraph-spacing
+  assert(
+    paragraph-spacing == auto or type(paragraph-spacing) == length,
+    message: "typography.paragraph-spacing must be auto or a length such as 1.2em.",
+  )
   set par(
     justify: c.typography.justify,
     leading: c.typography.leading,
-    spacing: c.typography.paragraph-spacing,
+    spacing: if paragraph-spacing == auto { 0pt } else { paragraph-spacing },
     first-line-indent: if c.typography.first-line-indent {
       // KOMA indents subsequent paragraphs, not the first one after a heading.
       (amount: 1em, all: false)
@@ -414,6 +419,11 @@
       line-spacing == none or calculated-leading >= 0pt,
       message: "typography.line-spacing is too small for the selected font and size.",
     )
+    let resolved-paragraph-spacing = if paragraph-spacing == auto {
+      calculated-leading
+    } else {
+      paragraph-spacing
+    }
     assert(
       (type(c.typography.list-spacing) == int or type(c.typography.list-spacing) == float)
         and c.typography.list-spacing >= 0,
@@ -423,11 +433,12 @@
     if line-spacing != none {
       // Put the rules and body in the same scope so Typst applies them.
       set text(top-edge: "cap-height", bottom-edge: "baseline")
-      set par(leading: calculated-leading)
+      set par(leading: calculated-leading, spacing: resolved-paragraph-spacing)
       set list(tight: false, spacing: list-spacing)
       set enum(tight: false, spacing: list-spacing)
       styled-body
     } else {
+      set par(spacing: resolved-paragraph-spacing)
       set list(tight: false, spacing: list-spacing)
       set enum(tight: false, spacing: list-spacing)
       styled-body
@@ -498,10 +509,10 @@
 ///   items as a fraction of the calculated body baseline distance. Zero adds
 ///   no extra gap. The baseline follows `line-spacing` when set, or the
 ///   selected font metrics and `leading` otherwise.
-/// - `paragraph-spacing` (length; `1.2em`): vertical gap between paragraphs.
-///   Set it at least as large as the leading if paragraph baselines should be
-///   as far apart as lines within a paragraph. With `line-spacing` set, the
-///   leading is the requested baseline distance minus the font's cap height.
+/// - `paragraph-spacing` (length or `auto`; `1.2em`): vertical gap between
+///   paragraphs. `auto` uses one leading, which keeps the baseline grid when
+///   `line-spacing` is set. An explicit value below the leading makes
+///   consecutive paragraphs overlap.
 /// - `first-line-indent` (bool; `false`): use a one-em indent in consecutive
 ///   paragraphs (`11pt` at an `11pt` text size). The first paragraph and
 ///   paragraphs directly after headings or other blocks start flush left.

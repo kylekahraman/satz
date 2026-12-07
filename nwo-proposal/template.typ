@@ -87,10 +87,10 @@
 ///   items as a fraction of the calculated body baseline distance. Zero adds
 ///   no extra gap. The baseline follows `line-spacing` when set, or the
 ///   selected font metrics and `leading` otherwise.
-/// - `paragraph-spacing` (length; `1.2em`): vertical gap between paragraphs.
-///   Set it at least as large as the leading if paragraph baselines should be
-///   as far apart as lines within a paragraph. With `line-spacing` set, the
-///   leading is the requested baseline distance minus the font's cap height.
+/// - `paragraph-spacing` (length or `auto`; `1.2em`): vertical gap between
+///   paragraphs. `auto` uses one leading, which keeps the baseline grid when
+///   `line-spacing` is set. An explicit value below the leading makes
+///   consecutive paragraphs overlap.
 /// - `first-line-indent` (bool; `false`): use a one-em indent in consecutive
 ///   paragraphs (`11pt` at an `11pt` text size). The first paragraph and
 ///   paragraphs directly after headings or other blocks start flush left.

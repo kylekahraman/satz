@@ -10,6 +10,9 @@
 - Center the article abstract heading above the abstract.
 - Apply the optional one-em first-line indent to consecutive paragraphs.
   Opening paragraphs and paragraphs immediately after a heading start flush left.
+- Allow `typography.paragraph-spacing: auto` to use one leading, keeping the
+  baseline grid with `line-spacing` and preventing overlapping paragraphs.
+- Add `article.abstract-inset` (default `5%`) for the abstract block inset.
 
 ## 0.2.0 — published
 
