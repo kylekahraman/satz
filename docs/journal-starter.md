@@ -66,7 +66,7 @@ Run `journal open [PATH]` to open a journal folder, or `journal template meeting
 
 To create an optional launcher, run `journal shortcut OUTPUT`, choosing a new filename ending in `.command` on macOS, `.desktop` on Linux, or `.cmd` on Windows. The launcher starts the journal chooser in a terminal and points to the current executable, so recreate it if the executable moves. Desktop environments may require marking a downloaded or newly created launcher as trusted before opening it. Existing files are never overwritten.
 
-Existing journals retain their bundled Satz source. Runtime updates are disabled until a safe backup and recovery workflow is available. `journal starter-zip OUTPUT.zip` is a maintainer command for building the editable starter archive from the embedded files.
+Existing journals retain their bundled Satz source. Run `journal update-satz [PATH]` to replace it with the runtime bundled in your CLI; the old folder is kept as a timestamped backup. Use `--check` to compare versions without changing files and `--yes` to skip confirmation. Entries and config are not changed. Automatic background updates are disabled. `journal starter-zip OUTPUT.zip` is a maintainer command for building the editable starter archive from the embedded files.
 
 ## Maintainer builds
 

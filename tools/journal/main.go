@@ -295,7 +295,21 @@ func run(args []string) error {
 		}
 		return nil
 	case "update-satz":
-		return errors.New("runtime updates are unavailable until a safe backup and recovery workflow is implemented; no files were changed")
+		path, check, yes := "", false, false
+		for _, arg := range args[1:] {
+			switch arg {
+			case "--check":
+				check = true
+			case "--yes", "-y":
+				yes = true
+			default:
+				if strings.HasPrefix(arg, "-") || path != "" {
+					return errors.New("usage: journal update-satz [--check] [--yes] [PATH]")
+				}
+				path = arg
+			}
+		}
+		return updateSatz(path, check, yes)
 	case "starter-zip":
 		if len(args) != 2 {
 			return errors.New("usage: journal starter-zip OUTPUT.zip")
@@ -306,6 +320,7 @@ func run(args []string) error {
 		return nil
 	case "version", "--version":
 		fmt.Println("Satz Journal", version)
+		fmt.Println("Bundled journal runtime:", bundledRuntimeVersion())
 		return nil
 	case "shortcut":
 		if len(args) != 2 {
@@ -338,6 +353,7 @@ Commands:
   journal forget PATH           Remove a journal from the list, keeping its files
   journal rename PATH NAME      Change its name in the journal list
   journal check [PATH]          Check journal setup without changing files
+  journal update-satz [PATH]    Update a journal's bundled Satz runtime
   journal editor [COMMAND]      Show or set editor; --clear uses environment
   journal open [PATH]           Open the journal folder in your editor
   journal template KIND [PATH]  Open an entry template in your editor
@@ -466,7 +482,7 @@ Edit ` + "`config.typ`" + ` to personalize the cover and journal style. Change t
 
 Edit the files in ` + "`templates/`" + ` to change future entry content. The helper supplies each entry's title, date, and keywords. For customized templates, install the Typst CLI (https://typst.app/open-source/#download) so the helper can check the entry before saving it. The original templates work without the CLI.
 
-To keep the complete journal in the preview while editing another file, open ` + "`main.typ`" + ` and run **Typst: Pin Main**. The ` + "`_satz/`" + ` folder contains the Satz source used by this journal, so no Satz package installation is needed. The snapshot stays fixed when the journal is created; updating Satz does not change this journal. Its revision is recorded in ` + "`_satz/VERSION.txt`" + `.
+To keep the complete journal in the preview while editing another file, open ` + "`main.typ`" + ` and run **Typst: Pin Main**. The ` + "`_satz/`" + ` folder contains the Satz source used by this journal, so no Satz package installation is needed. The snapshot stays fixed when the journal is created; updating Satz does not change this journal. Run ` + "`journal update-satz`" + ` in this folder to replace it with the runtime bundled in your installed CLI; a timestamped backup is saved first. Its revision is recorded in ` + "`_satz/VERSION.txt`" + `.
 `
 	if err := os.WriteFile(filepath.Join(destination, "README.md"), []byte(readme), 0o644); err != nil {
 		return "", err
@@ -500,6 +516,129 @@ func setJournalTitle(project, title string) error {
 	updated = append(updated, typstString(title)...)
 	updated = append(updated, data[match[1]:]...)
 	return os.WriteFile(path, updated, 0o644)
+}
+
+func bundledRuntimeVersion() string {
+	data, err := fs.ReadFile(assets, "runtime/VERSION.txt")
+	if err != nil {
+		return "unknown"
+	}
+	return firstLine(string(data))
+}
+
+func journalRuntimeVersion(project string) string {
+	data, err := os.ReadFile(filepath.Join(project, "_satz", "VERSION.txt"))
+	if err != nil {
+		return "unknown"
+	}
+	return firstLine(string(data))
+}
+
+func firstLine(value string) string {
+	line := strings.TrimSpace(strings.SplitN(value, "\n", 2)[0])
+	if line == "" {
+		return "unknown"
+	}
+	return line
+}
+
+// updateSatz replaces a journal's bundled _satz folder with the runtime
+// embedded in this CLI. The old folder is kept as a timestamped backup.
+func updateSatz(path string, check, yes bool) error {
+	project, err := loadProject(path)
+	if err != nil {
+		return err
+	}
+	project, err = filepath.Abs(project)
+	if err != nil {
+		return err
+	}
+	if !isJournal(project) {
+		return fmt.Errorf("not a journal project (expected main.typ and entries/): %s", project)
+	}
+	runtimeDir := filepath.Join(project, "_satz")
+	info, err := os.Lstat(runtimeDir)
+	if errors.Is(err, os.ErrNotExist) {
+		return fmt.Errorf("journal has no bundled _satz folder: %s; update-satz applies only to journals created by this CLI", project)
+	}
+	if err != nil {
+		return err
+	}
+	if info.Mode()&os.ModeSymlink != 0 {
+		return fmt.Errorf("refusing to replace a symlinked _satz folder: %s", runtimeDir)
+	}
+	if !info.IsDir() {
+		return fmt.Errorf("_satz is not a folder: %s", runtimeDir)
+	}
+
+	current := journalRuntimeVersion(project)
+	bundled := bundledRuntimeVersion()
+	if check {
+		if current == bundled {
+			fmt.Printf("Journal runtime is up to date: %s\n", current)
+			return nil
+		}
+		fmt.Printf("Journal runtime: %s\nBundled runtime: %s\n", current, bundled)
+		return nil
+	}
+	if current == bundled {
+		fmt.Printf("Journal runtime is already up to date: %s\n", current)
+		return nil
+	}
+	if !yes {
+		fmt.Printf("Update %s from %s to %s? A backup will be saved. [y/N]: ", project, current, bundled)
+		answer, err := readPromptLine(bufio.NewReader(os.Stdin))
+		if err != nil && strings.TrimSpace(answer) == "" {
+			return errCancelled
+		}
+		if !strings.EqualFold(strings.TrimSpace(answer), "y") {
+			fmt.Println("Update cancelled.")
+			return nil
+		}
+	}
+
+	lock, err := os.OpenFile(filepath.Join(project, ".satz-journal.lock"), os.O_CREATE|os.O_RDWR, 0o600)
+	if err != nil {
+		return fmt.Errorf("cannot lock journal: %w", err)
+	}
+	defer lock.Close()
+	if err := lockFile(lock); err != nil {
+		return fmt.Errorf("cannot lock journal: %w", err)
+	}
+	defer unlockFile(lock)
+	if current = journalRuntimeVersion(project); current == bundled {
+		fmt.Printf("Journal runtime is already up to date: %s\n", current)
+		return nil
+	}
+
+	temp, err := os.MkdirTemp(project, ".satz-update-")
+	if err != nil {
+		return err
+	}
+	defer os.RemoveAll(temp)
+	if err := copyEmbeddedDir("runtime", temp); err != nil {
+		return fmt.Errorf("cannot prepare new runtime: %w", err)
+	}
+
+	stamp := time.Now().Format("20060102-150405")
+	backup := filepath.Join(project, "_satz.backup-"+stamp)
+	for i := 1; ; i++ {
+		if _, err := os.Lstat(backup); errors.Is(err, os.ErrNotExist) {
+			break
+		}
+		backup = filepath.Join(project, fmt.Sprintf("_satz.backup-%s-%d", stamp, i))
+	}
+	if err := os.Rename(runtimeDir, backup); err != nil {
+		return fmt.Errorf("cannot back up current runtime: %w", err)
+	}
+	if err := os.Rename(temp, runtimeDir); err != nil {
+		if restoreErr := os.Rename(backup, runtimeDir); restoreErr != nil {
+			return fmt.Errorf("cannot install new runtime: %w; backup remains at %s; restore failed: %v", err, backup, restoreErr)
+		}
+		return fmt.Errorf("cannot install new runtime: %w; original runtime restored", err)
+	}
+	fmt.Printf("Journal runtime updated: %s\nBackup: %s\nEntries and config were not changed.\n", bundled, backup)
+	return nil
 }
 
 func copyAsset(source, destination string) error {

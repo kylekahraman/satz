@@ -9,7 +9,7 @@ The journal helper remains a separate executable in the Satz repository. The gen
 - Open journal and template shortcuts; a separate default template copy that never overwrites a customization.
 - List, search and reopen entry files; optional chooser counts and filesystem modification dates; optional platform launcher generation.
 - The bundled Satz runtime is a checked release artifact. `tools/journal/sync-runtime.sh` copies the current package into `tools/journal/runtime/`, and `go test` fails when the bundle or its version stamp is stale. New journals receive that snapshot; existing journals keep their own `_satz/` copy.
-- Versioned development archives with checksums, documentation and dependency licenses. Automatic replacement of a journal's bundled Satz runtime remains disabled until a separate safe-update design exists.
+- Versioned development archives with checksums, documentation and dependency licenses. `journal update-satz` replaces a journal's bundled runtime from the CLI and saves a timestamped backup; automatic background updates remain disabled.
 
 See [the starter guide](journal-starter.md) for commands and their limitations.
 
@@ -17,6 +17,7 @@ See [the starter guide](journal-starter.md) for commands and their limitations.
 
 - The Go suite includes customized-template compilation, cross-entry references, concurrent writes, editor preference, entry discovery, and a subprocess executable workflow. Run `cd tools/journal && go test -count=1 ./...` and `go vet ./...`.
 - The suite checks that `tools/journal/runtime/` matches the package source and that `runtime/VERSION.txt` matches `typst.toml`. After any package source change, run `tools/journal/sync-runtime.sh`, then `tools/journal/sync-runtime.sh --check`, and commit the synced runtime with the package change.
+- `update-satz` tests cover backup creation, check and no-op behavior, symlink refusal, and unchanged config and entry list.
 - Run `go test -race -count=1 ./...` on a supported local toolchain.
 - Exercise the terminal interface, cancellation and a generated launcher on macOS. The most recent local macOS arm64 run passed; rerun against the final build before release.
 - Build versioned archives with `tools/journal/build-release.sh VERSION OUTPUT_DIR` and verify every file with `shasum -a 256 -c SHA256SUMS` or `sha256sum -c SHA256SUMS`.

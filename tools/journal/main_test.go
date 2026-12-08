@@ -8,6 +8,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"sync"
 	"testing"
@@ -500,8 +501,16 @@ func TestBundledRuntimeMatchesPackage(t *testing.T) {
 	}
 }
 
-func TestRuntimeUpdateDoesNotReplaceJournalFiles(t *testing.T) {
+func TestUpdateSatzCreatesBackupAndKeepsJournalContent(t *testing.T) {
 	project, err := initProject(filepath.Join(t.TempDir(), "journal"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	configBefore, err := os.ReadFile(filepath.Join(project, "config.typ"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	entriesBefore, err := os.ReadFile(filepath.Join(project, "journal-entries.typ"))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -509,11 +518,148 @@ func TestRuntimeUpdateDoesNotReplaceJournalFiles(t *testing.T) {
 	if err := os.WriteFile(custom, []byte("keep"), 0o600); err != nil {
 		t.Fatal(err)
 	}
-	if err := run([]string{"update-satz", project}); err == nil {
-		t.Fatal("unsafe runtime update should not run")
+	oldVersion := "Satz 0.0.0\nSource revision: old\n"
+	if err := os.WriteFile(filepath.Join(project, "_satz", "VERSION.txt"), []byte(oldVersion), 0o600); err != nil {
+		t.Fatal(err)
 	}
-	if data, err := os.ReadFile(custom); err != nil || string(data) != "keep" {
-		t.Fatalf("runtime file changed: %q %v", data, err)
+	if err := updateSatz(project, false, true); err != nil {
+		t.Fatal(err)
+	}
+	if got, want := journalRuntimeVersion(project), bundledRuntimeVersion(); got != want {
+		t.Fatalf("runtime version = %q; want %q", got, want)
+	}
+	backups, err := filepath.Glob(filepath.Join(project, "_satz.backup-*"))
+	if err != nil || len(backups) != 1 {
+		t.Fatalf("backups = %v, %v", backups, err)
+	}
+	if data, err := os.ReadFile(filepath.Join(backups[0], "local-note.txt")); err != nil || string(data) != "keep" {
+		t.Fatalf("backup lost custom file: %q %v", data, err)
+	}
+	if data, err := os.ReadFile(filepath.Join(backups[0], "VERSION.txt")); err != nil || string(data) != oldVersion {
+		t.Fatalf("backup version = %q, %v", data, err)
+	}
+	configAfter, err := os.ReadFile(filepath.Join(project, "config.typ"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	entriesAfter, err := os.ReadFile(filepath.Join(project, "journal-entries.typ"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !bytes.Equal(configBefore, configAfter) || !bytes.Equal(entriesBefore, entriesAfter) {
+		t.Fatal("update changed config or entry list")
+	}
+	if _, err := os.Stat(custom); !errors.Is(err, os.ErrNotExist) {
+		t.Fatalf("old runtime file remains in the new runtime: %v", err)
+	}
+}
+
+func TestUpdateSatzCheckDoesNotChangeFiles(t *testing.T) {
+	project, err := initProject(filepath.Join(t.TempDir(), "journal"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	oldVersion := "Satz 0.0.0\nSource revision: old\n"
+	versionPath := filepath.Join(project, "_satz", "VERSION.txt")
+	if err := os.WriteFile(versionPath, []byte(oldVersion), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	if err := updateSatz(project, true, false); err != nil {
+		t.Fatal(err)
+	}
+	if data, err := os.ReadFile(versionPath); err != nil || string(data) != oldVersion {
+		t.Fatalf("check changed runtime version: %q %v", data, err)
+	}
+	backups, err := filepath.Glob(filepath.Join(project, "_satz.backup-*"))
+	if err != nil || len(backups) != 0 {
+		t.Fatalf("check created backups: %v, %v", backups, err)
+	}
+}
+
+func TestUpdateSatzIsNoOpWhenCurrent(t *testing.T) {
+	project, err := initProject(filepath.Join(t.TempDir(), "journal"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	versionPath := filepath.Join(project, "_satz", "VERSION.txt")
+	before, err := os.ReadFile(versionPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := updateSatz(project, false, true); err != nil {
+		t.Fatal(err)
+	}
+	after, err := os.ReadFile(versionPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !bytes.Equal(before, after) {
+		t.Fatal("up-to-date update changed the runtime version")
+	}
+	backups, err := filepath.Glob(filepath.Join(project, "_satz.backup-*"))
+	if err != nil || len(backups) != 0 {
+		t.Fatalf("up-to-date update created backups: %v, %v", backups, err)
+	}
+}
+
+func TestUpdateSatzRejectsJournalWithoutRuntime(t *testing.T) {
+	project := t.TempDir()
+	if err := os.MkdirAll(filepath.Join(project, "entries"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(project, "main.typ"), []byte("x"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(project, "journal-style.typ"), []byte("x"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	err := updateSatz(project, false, true)
+	if err == nil || !strings.Contains(err.Error(), "no bundled _satz") {
+		t.Fatalf("expected missing runtime error, got %v", err)
+	}
+}
+
+func TestUpdateSatzRefusesSymlink(t *testing.T) {
+	if runtime.GOOS == "windows" {
+		t.Skip("symlink creation needs extra privileges on Windows")
+	}
+	project, err := initProject(filepath.Join(t.TempDir(), "journal"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := os.RemoveAll(filepath.Join(project, "_satz")); err != nil {
+		t.Fatal(err)
+	}
+	target := t.TempDir()
+	if err := os.Symlink(target, filepath.Join(project, "_satz")); err != nil {
+		t.Skipf("cannot create symlink: %v", err)
+	}
+	err = updateSatz(project, false, true)
+	if err == nil || !strings.Contains(err.Error(), "symlink") {
+		t.Fatalf("expected symlink error, got %v", err)
+	}
+}
+
+func TestUpdateSatzRejectsNonJournal(t *testing.T) {
+	err := updateSatz(t.TempDir(), false, true)
+	if err == nil || !strings.Contains(err.Error(), "not a journal") {
+		t.Fatalf("expected not-a-journal error, got %v", err)
+	}
+}
+
+func TestUpdateSatzCommandParsesFlags(t *testing.T) {
+	project, err := initProject(filepath.Join(t.TempDir(), "journal"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := run([]string{"update-satz", "--check", project}); err != nil {
+		t.Fatal(err)
+	}
+	if err := run([]string{"update-satz", project, "--yes"}); err != nil {
+		t.Fatal(err)
+	}
+	if err := run([]string{"update-satz", "--bad", project}); err == nil {
+		t.Fatal("unknown flag accepted")
 	}
 }
 
