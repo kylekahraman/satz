@@ -5,10 +5,36 @@ on:
     paths:
       - 'tools/journal/**'
       - '.github/workflows/journal-cli.yml'
+      - 'typst.toml'
+      - '*.typ'
+      - 'article/**'
+      - 'book/**'
+      - 'dfg-proposal/**'
+      - 'gastspielvertrag/**'
+      - 'invoice/**'
+      - 'journal/**'
+      - 'legal-complaint/**'
+      - 'letter/**'
+      - 'nwo-proposal/**'
+      - 'proposal/**'
+      - 'report/**'
   pull_request:
     paths:
       - 'tools/journal/**'
       - '.github/workflows/journal-cli.yml'
+      - 'typst.toml'
+      - '*.typ'
+      - 'article/**'
+      - 'book/**'
+      - 'dfg-proposal/**'
+      - 'gastspielvertrag/**'
+      - 'invoice/**'
+      - 'journal/**'
+      - 'legal-complaint/**'
+      - 'letter/**'
+      - 'nwo-proposal/**'
+      - 'proposal/**'
+      - 'report/**'
   workflow_dispatch:
 
 permissions:

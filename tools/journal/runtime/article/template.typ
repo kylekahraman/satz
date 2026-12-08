@@ -30,7 +30,7 @@
 /// - abstract (content, none): full-width abstract
 /// - date (str, content, none): optional date beneath the authors
 /// - config (dictionary): partial nested overrides; nested dictionaries merge recursively.
-///   Template defaults: Defaults to `theme: "neutral"`; `page.columns: 2`; `typography.size: 10pt`, `hyphenate: true`; heading numbering `none`, sizes `12pt`, `10.5pt`, `10pt`, `10pt`; `toc.depth`, `lof.depth`, `lot.depth: 0`; white paper. Article layout fields: title `18pt`, author `11pt`, affiliation `8.5pt`, abstract `9pt`, title gap `1.2em`, body gap `2.2em`.
+///   Template defaults: Defaults to `theme: "neutral"`; `page.columns: 2`; `typography.size: 10pt`, `hyphenate: true`; heading numbering `none`, sizes `12pt`, `10.5pt`, `10pt`, `10pt`; `toc.depth`, `lof.depth`, `lot.depth: 0`; white paper. Article layout fields: title `18pt`, author `11pt`, affiliation `8.5pt`, abstract `9pt`, abstract inset `5%`, title gap `1.2em`, body gap `2.2em`.
 ///   Article-specific layout settings are in the article group. Settings for disabled contents and lists do not create those lists.
 ///   The following values are the shared baseline; template defaults above override them.
 ///
@@ -68,14 +68,14 @@
 ///   items as a fraction of the calculated body baseline distance. Zero adds
 ///   no extra gap. The baseline follows `line-spacing` when set, or the
 ///   selected font metrics and `leading` otherwise.
-/// - `paragraph-spacing` (length; `1.2em`): vertical gap between paragraphs.
-/// - `first-line-indent` (bool; `false`): whether to indent the first line of
-///   every paragraph. `true` uses one em (the current body font size, so 11pt
-///   at an 11pt text size), including the first paragraph in a
-///   document/container and paragraphs immediately after blocks such as
-///   headings; `false` uses no indent. This horizontal measure is independent
-///   of vertical `line-spacing` and `paragraph-spacing` and does not change
-///   either setting.
+/// - `paragraph-spacing` (length or `auto`; `1.2em`): vertical gap between
+///   paragraphs. `auto` uses one leading, which keeps the baseline grid when
+///   `line-spacing` is set. An explicit value below the leading makes
+///   consecutive paragraphs overlap.
+/// - `first-line-indent` (bool; `false`): use a one-em indent in consecutive
+///   paragraphs (`11pt` at an `11pt` text size). The first paragraph and
+///   paragraphs directly after headings or other blocks start flush left.
+///   The indent leaves line and paragraph spacing unchanged.
 /// - `hyphenate` (bool; `false`): automatic word hyphenation in body text.
 /// - `justify` (bool; `true`): justify body paragraphs where supported.
 ///
@@ -260,11 +260,11 @@
       #if date != none { block(above: 0.6em, date) }
     ]
     #if abstract != none {
-      block(above: c.article.title-gap, inset: (x: 5%))[
+      block(above: c.article.title-gap, inset: (x: c.article.abstract-inset))[
         #set text(size: c.article.abstract-size)
         #set par(justify: true)
-        #block(below: 0.5em, text(size: 1.15em, weight: "bold")[Abstract])
-
+        #align(center, text(size: 1.1em, weight: "bold")[Abstract])
+        #v(0.5em, weak: true)
         #abstract
       ]
     }

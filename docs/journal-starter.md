@@ -10,7 +10,7 @@ Edit `config.typ` to change the cover title, subtitle, author, theme, cover layo
 
 `main.typ` includes `journal-entries.typ` where the entries appear. If that line is removed, restore `#include "journal-entries.typ"` in `main.typ`. If the end marker is removed from `journal-entries.typ`, restore `// --- end entries ---` on a separate line after the entry includes. The helper stops with an error instead of creating an unregistered entry. Older journals with their entry list directly in `main.typ` remain supported.
 
-The `_satz/` folder contains the Satz source bundled with the starter, so the project does not need a published package or local package cache. To keep the full journal visible while editing an individual entry, open `main.typ` and use Tinymist's **Typst: Pin Main** command. See the [Tinymist VS Code guide](https://myriad-dreamin.github.io/tinymist/frontend/vscode.html).
+The `_satz/` folder contains the Satz source bundled with the starter, so the project does not need a published package or local package cache. The snapshot stays fixed when the journal is created; updating Satz does not change an existing journal. Its revision is recorded in `_satz/VERSION.txt`. To keep the full journal visible while editing an individual entry, open `main.typ` and use Tinymist's **Typst: Pin Main** command. See the [Tinymist VS Code guide](https://myriad-dreamin.github.io/tinymist/frontend/vscode.html).
 
 ## Optional `journal` command
 

@@ -85,14 +85,14 @@
 ///   items as a fraction of the calculated body baseline distance. Zero adds
 ///   no extra gap. The baseline follows `line-spacing` when set, or the
 ///   selected font metrics and `leading` otherwise.
-/// - `paragraph-spacing` (length; `1.2em`): vertical gap between paragraphs.
-/// - `first-line-indent` (bool; `false`): whether to indent the first line of
-///   every paragraph. `true` uses one em (the current body font size, so 11pt
-///   at an 11pt text size), including the first paragraph in a
-///   document/container and paragraphs immediately after blocks such as
-///   headings; `false` uses no indent. This horizontal measure is independent
-///   of vertical `line-spacing` and `paragraph-spacing` and does not change
-///   either setting.
+/// - `paragraph-spacing` (length or `auto`; `1.2em`): vertical gap between
+///   paragraphs. `auto` uses one leading, which keeps the baseline grid when
+///   `line-spacing` is set. An explicit value below the leading makes
+///   consecutive paragraphs overlap.
+/// - `first-line-indent` (bool; `false`): use a one-em indent in consecutive
+///   paragraphs (`11pt` at an `11pt` text size). The first paragraph and
+///   paragraphs directly after headings or other blocks start flush left.
+///   The indent leaves line and paragraph spacing unchanged.
 /// - `hyphenate` (bool; `false`): automatic word hyphenation in body text.
 /// - `justify` (bool; `true`): justify body paragraphs where supported.
 ///
@@ -352,14 +352,14 @@
 ///   items as a fraction of the calculated body baseline distance. Zero adds
 ///   no extra gap. The baseline follows `line-spacing` when set, or the
 ///   selected font metrics and `leading` otherwise.
-/// - `paragraph-spacing` (length; `1.2em`): vertical gap between paragraphs.
-/// - `first-line-indent` (bool; `false`): whether to indent the first line of
-///   every paragraph. `true` uses one em (the current body font size, so 11pt
-///   at an 11pt text size), including the first paragraph in a
-///   document/container and paragraphs immediately after blocks such as
-///   headings; `false` uses no indent. This horizontal measure is independent
-///   of vertical `line-spacing` and `paragraph-spacing` and does not change
-///   either setting.
+/// - `paragraph-spacing` (length or `auto`; `1.2em`): vertical gap between
+///   paragraphs. `auto` uses one leading, which keeps the baseline grid when
+///   `line-spacing` is set. An explicit value below the leading makes
+///   consecutive paragraphs overlap.
+/// - `first-line-indent` (bool; `false`): use a one-em indent in consecutive
+///   paragraphs (`11pt` at an `11pt` text size). The first paragraph and
+///   paragraphs directly after headings or other blocks start flush left.
+///   The indent leaves line and paragraph spacing unchanged.
 /// - `hyphenate` (bool; `false`): automatic word hyphenation in body text.
 /// - `justify` (bool; `true`): justify body paragraphs where supported.
 ///
@@ -552,7 +552,14 @@
       let word-parts = without-comma-prefix.split(" ")
       if word-parts.len() == 2 { word-parts.last() } else { without-comma-prefix }
     }
-    let entry-date = if parsed == none { none } else { (parsed.year, parsed.month, parsed.day) }
+    // Compare the parsed calendar date, not the original input string. This
+    // groups equivalent formats (for example, a weekday-prefixed date and an
+    // unprefixed date) under one date in the index.
+    let entry-date = if parsed == none { none } else {
+      (str(parsed.year) + "-" +
+        (if parsed.month < 10 { "0" } else { "" }) + str(parsed.month) + "-" +
+        (if parsed.day < 10 { "0" } else { "" }) + str(parsed.day))
+    }
     let same-date = entry-date != none and entry-date == previous-date
 
     let month-changed = month-name != current-month or year != current-year

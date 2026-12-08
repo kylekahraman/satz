@@ -427,6 +427,73 @@ func TestJournalViewportKeepsSelectionVisible(t *testing.T) {
 	}
 }
 
+func packageVersion(t *testing.T) string {
+	t.Helper()
+	data, err := os.ReadFile(filepath.Join("..", "..", "typst.toml"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, line := range strings.Split(string(data), "\n") {
+		line = strings.TrimSpace(line)
+		if !strings.HasPrefix(line, "version") {
+			continue
+		}
+		start := strings.Index(line, `"`)
+		if start < 0 {
+			continue
+		}
+		end := strings.Index(line[start+1:], `"`)
+		if end < 0 {
+			continue
+		}
+		return line[start+1 : start+1+end]
+	}
+	t.Fatal("cannot read version from typst.toml")
+	return ""
+}
+
+func TestBundledRuntimeMatchesPackage(t *testing.T) {
+	version := packageVersion(t)
+	stamp, err := os.ReadFile(filepath.Join("runtime", "VERSION.txt"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(string(stamp), "Satz "+version) {
+		t.Fatalf("runtime records %q; want Satz %s; run tools/journal/sync-runtime.sh", stamp, version)
+	}
+	root := filepath.Join("..", "..")
+	err = filepath.Walk(filepath.Join("runtime"), func(path string, info os.FileInfo, walkErr error) error {
+		if walkErr != nil {
+			return walkErr
+		}
+		if info.IsDir() {
+			return nil
+		}
+		relative, err := filepath.Rel("runtime", path)
+		if err != nil {
+			return err
+		}
+		if relative == "VERSION.txt" {
+			return nil
+		}
+		source, err := os.ReadFile(filepath.Join(root, relative))
+		if err != nil {
+			return fmt.Errorf("runtime file has no package source: %s: %w", relative, err)
+		}
+		bundled, err := os.ReadFile(path)
+		if err != nil {
+			return err
+		}
+		if !bytes.Equal(source, bundled) {
+			return fmt.Errorf("runtime file is stale: %s; run tools/journal/sync-runtime.sh", relative)
+		}
+		return nil
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestRuntimeUpdateDoesNotReplaceJournalFiles(t *testing.T) {
 	project, err := initProject(filepath.Join(t.TempDir(), "journal"))
 	if err != nil {
@@ -1502,8 +1569,9 @@ func TestGeneratedStarterAndEscapedEntryCompile(t *testing.T) {
 		t.Fatal("plum heading color is missing from generated entry")
 	}
 	version, err := os.ReadFile(filepath.Join(project, "_satz", "VERSION.txt"))
-	if err != nil || !strings.Contains(string(version), "Satz 0.2.0") {
-		t.Fatalf("starter must record Satz 0.2.0: %q, %v", version, err)
+	wantVersion := packageVersion(t)
+	if err != nil || !strings.Contains(string(version), "Satz "+wantVersion) {
+		t.Fatalf("starter must record Satz %s: %q, %v", wantVersion, version, err)
 	}
 	defaultsPath := filepath.Join(project, "_satz", "journal", "defaults.typ")
 	defaults, err := os.ReadFile(defaultsPath)
