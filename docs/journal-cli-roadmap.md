@@ -13,6 +13,10 @@ The journal helper remains a separate executable in the Satz repository. The gen
 
 See [the starter guide](journal-starter.md) for commands and their limitations.
 
+## Planned
+
+- **CLI self-update.** Add an explicit `journal self-update` command that reads the latest GitHub Release, chooses the archive for the current OS and architecture, verifies `SHA256SUMS`, and replaces the running binary. Keep it opt-in; do not check for updates in the background. Windows needs a small replace-after-exit helper. Add signature verification after the release process is stable.
+
 ## Verification and release gates
 
 - The Go suite includes customized-template compilation, cross-entry references, concurrent writes, editor preference, entry discovery, and a subprocess executable workflow. Run `cd tools/journal && go test -count=1 ./...` and `go vet ./...`.
@@ -30,4 +34,4 @@ The development ZIPs contain an executable, installation guide, source revision,
 
 For macOS distribution outside the App Store, plan for Developer ID signing and Apple's notarization process as described in [Apple's notarization guide](https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution). On Windows, evaluate a code-signing certificate and use the Windows SDK's [SignTool](https://learn.microsoft.com/windows/win32/seccrypto/signtool) to sign, timestamp and verify executables. Credentials and signing infrastructure have not been configured; the current archives may trigger operating-system warnings. Linux archives are also unsigned.
 
-Public publication, signing credentials and an official version are decisions for a release. No public release or automatic runtime update has been made by this work.
+Public publication, signing credentials and an official version are decisions for a release. No public release or automatic background update has been made by this work.
