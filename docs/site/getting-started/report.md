@@ -9,7 +9,7 @@ This walkthrough starts with one file and ends with a compiled report. It assume
 Create `main.typ` in a new folder, then paste this complete example:
 
 ```typst
-#import "@local/satz:0.2.1": report
+#import "@preview/satz:0.2.0": report
 #show: report.with()
 
 = Introduction
@@ -35,10 +35,10 @@ The import makes the `report` function available in this file. `#show: report.wi
 
 ## 2. Compile and read the result
 
-With the local package directory from [setup](/satz/getting-started/setup/) available, compile from the folder containing `main.typ`:
+Compile from the folder containing `main.typ`:
 
 ```sh
-typst compile --package-path packages main.typ
+typst compile main.typ
 ```
 
 Typst writes `main.pdf` next to the source. The report starts with your content. Satz does not add a cover automatically. You can create your own cover or use a Satz cover before the show rule; see [Add a cover page](/satz/getting-started/cover-page/). Contents pages are also optional.

@@ -10,7 +10,7 @@ description: "Use the Satz Klageschrift structure, fill in its party and court f
 Create `klage.typ` and start with fictional placeholder details:
 
 ```typst
-#import "@local/satz:0.2.1": complaint
+#import "@preview/satz:0.2.0": complaint
 #show: complaint.with(
   court: "Amtsgericht Musterstadt",
   court-address: "Gerichtsstraße 1, 12345 Musterstadt",
@@ -51,6 +51,6 @@ List each exhibit in `exhibits` using the label you use in the document, for exa
 
 ## 3. Compile and check
 
-Run `typst compile --package-path packages klage.typ`. Inspect the court and party details, every claim and exhibit label, page numbering, and all page breaks. The template uses a wider right margin for court-file binding. It cannot check filing deadlines, jurisdiction, required statements, service rules, or the legal sufficiency of the draft.
+Run `typst compile klage.typ`. Inspect the court and party details, every claim and exhibit label, page numbering, and all page breaks. The template uses a wider right margin for court-file binding. It cannot check filing deadlines, jurisdiction, required statements, service rules, or the legal sufficiency of the draft.
 
-This tutorial targets Satz 0.2.1 during usability testing. After publication, change `@local` to `@preview` in the import and keep version `0.2.1`.
+Use `@preview/satz:0.2.0` for the published package. The [development guide](/satz/guides/development/) covers unreleased features.

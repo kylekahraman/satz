@@ -10,9 +10,10 @@ Satz reports, custom documents, articles, and journal entries do not create a co
 Create `main.typ` and paste this complete example. The details are fictional:
 
 ```typst
-#import "@local/satz:0.2.1": cover-page, report
+#import "@preview/satz:0.2.0": cover-page, report
 
 #cover-page(
+  layout: "research",
   title: [Field Notes from a Pilot Study],
   subtitle: [An example report],
   author: [Alex Example],
@@ -27,7 +28,7 @@ Start the report after the cover. The report template styles the pages that
 follow. A contents page is optional.
 ```
 
-Passing `title:` generates the cover. The default `layout: "research"` aligns the title block left and adds a vertical accent rule. Subtitle, author, date, keywords, and supervisors are optional. Keep the cover call before the report show rule so it appears first and the report styles the document body.
+In 0.2.0, specify a layout when you pass `title:`. The setting `layout: "research"` aligns the title block left and adds a vertical accent rule. Subtitle, author, date, keywords, and supervisors are optional. Keep the cover call before the report show rule so it appears first and the report styles the document body.
 
 Plain strings work too: `title: "Field Notes from a Pilot Study"` produces the same result. Use `[...]` when the title needs markup such as `*bold*`, `_italic_`, or `$math$`.
 
@@ -56,6 +57,7 @@ A cover does not inherit the following document's `theme` or `config`. Pass the 
 #let shared = (typography: (font: "EB Garamond"),)
 
 #cover-page(
+  layout: "research",
   title: [Field Notes from a Pilot Study],
   theme: theme,
   config: shared,
@@ -83,14 +85,14 @@ Pass `body:` to supply the whole cover content. The `logos`, `footer`, and `foot
 A cover can also live in a separate file. Create `cover.typ`:
 
 ```typst
-#import "@local/satz:0.2.1": cover-page
-#let my-cover() = cover-page(title: [My document])
+#import "@preview/satz:0.2.0": cover-page
+#let my-cover() = cover-page(layout: "research", title: [My document])
 ```
 
 Then use it before the document show rule in `main.typ`:
 
 ```typst
-#import "@local/satz:0.2.1": custom
+#import "@preview/satz:0.2.0": custom
 #import "cover.typ": my-cover
 ```
 
@@ -109,6 +111,6 @@ contents page; use `config: (toc: (depth: none))` to add one.
 
 ## 5. Compile and check the cover
 
-Compile with `typst compile --package-path packages main.typ`. Check that the title, author, and other details fit without awkward line breaks and that the first report page follows the cover. You can also write a separate Typst page without using the Satz cover component; the [`cover-page` API entry](/satz/reference/api/#cover-page) documents the available slots and theme names.
+Compile with `typst compile main.typ`. Check that the title, author, and other details fit without awkward line breaks and that the first report page follows the cover. You can also write a separate Typst page without using the Satz cover component; the [`cover-page` API entry](/satz/reference/api/#cover-page) documents the available slots and theme names.
 
-This tutorial uses Satz 0.2.1 during usability testing. After publication, change `@local` to `@preview` in the import and keep version `0.2.1`.
+Use `@preview/satz:0.2.0` for the published package. The [development guide](/satz/guides/development/) covers unreleased features.

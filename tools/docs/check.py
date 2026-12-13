@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Compile complete documentation examples and check a built documentation site.
 
-The documentation tutorials compile against the local version declared in typst.toml.
+Check published tutorials and local development examples separately.
 Build the site with npm run build first.
 """
 import argparse
@@ -46,6 +46,7 @@ def main():
     name, version = package['name'], package['version']
     package_prefix = f'#import "@local/{name}:'
     current_import = f'{package_prefix}{version}"'
+    published_import = f'#import "@preview/{name}:0.2.0"'
     count = 0
     with tempfile.TemporaryDirectory(prefix='satz-docs-') as temporary:
         package_path = Path(temporary) / 'packages'
@@ -54,9 +55,9 @@ def main():
         local_package.symlink_to(ROOT, target_is_directory=True)
         for source in sorted((ROOT / 'docs/site').rglob('*.md')):
             for number, code in enumerate(re.findall(r'```typst\n(.*?)```', source.read_text(), re.S)):
-                if package_prefix not in code:
+                if package_prefix not in code and f'#import "@preview/{name}:' not in code:
                     continue
-                assert current_import in code, f'{source}: expected {current_import}'
+                assert current_import in code or published_import in code, f'{source}: unexpected Satz version'
                 if len(code.splitlines()) <= 3:
                     continue
                 path = Path(temporary) / f'{source.stem}-{number}.typ'

@@ -8,10 +8,10 @@ Satz is a package, not a LaTeX-style class. Inside it, a collection of optional 
 
 ## Quick start: a report
 
-Follow the [local package setup](https://kylekahraman.github.io/satz/getting-started/setup/), then create `main.typ` with the following content.
+Open a blank Typst project or create `main.typ`. Typst downloads the published package on first use.
 
 ```typst
-#import "@local/satz:0.2.1": report
+#import "@preview/satz:0.2.0": report
 #show: report.with()
 
 = Introduction
@@ -23,7 +23,7 @@ Write your report here.
 Continue with ordinary Typst markup.
 ```
 
-Run `typst compile --package-path packages main.typ`. The report adds numbered headings while
+Run `typst compile main.typ`. The report adds numbered headings while
 your content remains ordinary Typst. Contents, figure lists, table lists, and a
 cover are optional. Add configuration only when you need to change a default.
 
@@ -173,7 +173,7 @@ sufficient for this layout; Meander remains an option for custom text flow.
 | **cover** | `cover-page(...)` | Optional generated title page (`layout: "research"` or `"minimal"`) or a composable logo/body/footer cover. No implicit inheritance from the document. |
 
 0.2.0 is published. The manifest identifies 0.2.1 as the development version.
-It requires Typst 0.15.0 or newer. Examples use `@local/satz:0.2.1`. Once
+It requires Typst 0.15.0 or newer. Development examples use `@local/satz:0.2.1`. Once
 0.2.1 is published, use `@preview/satz:0.2.1` for the published package. DFG
 support is limited to form 53.01 (09/26), NWO support covers only the
 represented profiles, and book support remains experimental. None of these

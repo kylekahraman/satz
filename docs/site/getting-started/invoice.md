@@ -3,14 +3,14 @@ title: "Create an invoice"
 description: "Build and check a German invoice with Satz, including sender and recipient details and line items."
 ---
 
-This tutorial starts with a blank file and builds a German invoice with Satz 0.2.1. It explains which information goes into structured fields and which belongs in the message body. The example uses fictional details and disables the payment QR code; replace every value with verified information before you use an invoice.
+This tutorial starts with a blank file and builds a German invoice with Satz 0.2.0. It explains which information goes into structured fields and which belongs in the message body. The example uses fictional details and disables the payment QR code; replace every value with verified information before you use an invoice.
 
 ## 1. Create `main.typ`
 
 Paste this complete example into a new Typst project:
 
 ```typst
-#import "@local/satz:0.2.1": invoice
+#import "@preview/satz:0.2.0": invoice
 #invoice(
   sender: (
     name: "Example Studio",
@@ -41,7 +41,7 @@ Paste this complete example into a new Typst project:
 ]
 ```
 
-The import loads `invoice`, the English alias for `rechnung`, from Satz 0.2.1. `#invoice(...)` creates one invoice from the structured fields, and the square-bracket content at the end is the message body. This function call is different from the report and letter show rules. The template's labels and output remain German; the input names are English. German input names from 0.1.1 remain aliases.
+The import loads `invoice`, the English alias for `rechnung`, from Satz 0.2.0. `#invoice(...)` creates one invoice from the structured fields, and the square-bracket content at the end is the message body. This function call is different from the report and letter show rules. The template's labels and output remain German; the input names are English. German input names from 0.1.1 remain aliases.
 
 ## 2. Replace the example values
 
@@ -57,7 +57,7 @@ The example sets `qr: false`, so it does not add a payment QR code. The default 
 
 ## 4. Preview and inspect the invoice
 
-Run `typst compile --package-path packages main.typ` in the project folder. Read the resulting PDF carefully. Confirm the sender and recipient address, invoice number, service date, line-item quantities and amounts, total, bank details, and any optional notice. Check that the address block works with the envelope or delivery method you use.
+Run `typst compile main.typ` in the project folder. Read the resulting PDF carefully. Confirm the sender and recipient address, invoice number, service date, line-item quantities and amounts, total, bank details, and any optional notice. Check that the address block works with the envelope or delivery method you use.
 
 If you change typography or page appearance, pass `config` with only the documented appearance keys. Unknown groups or keys are rejected. See [Invoice appearance defaults](/satz/reference/configuration/#template-specific-appearance-defaults). For a new Typst project, editor setup, and the compile command, see [Set up and write](/satz/getting-started/setup/).
 

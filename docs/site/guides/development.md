@@ -2,16 +2,28 @@
 title: "Development versions and updates"
 ---
 
-The tutorials target Satz 0.2.1, the current development version. They import `@local/satz:0.2.1` and compile against a local checkout. Follow [Set up the local 0.2.1 package](/satz/getting-started/setup/) before copying an example.
+Use `@preview/satz:0.2.0` for the published tutorials. Only follow these steps to try the 0.2.1 development reference. Changes in a linked checkout affect every document that uses it.
 
-## After the 0.2.1 release
+## Make the local package available
 
-```typst
-#import "@preview/satz:0.2.1": report
-#show: report.with()
-```
+1. Install the [Typst CLI](https://github.com/typst/typst#installation) and clone or locate the Satz repository. The checkout's `typst.toml` identifies it as version `0.2.1`.
+2. Create a document project folder and a local package directory inside it:
 
-Once the package is available from Typst Universe, replace `@local` with `@preview` in the tutorial imports. Keeping the version explicit means future releases will not silently change your document.
+   ```sh
+   mkdir -p packages/local/satz
+   ln -s /absolute/path/to/satz packages/local/satz/0.2.1
+   ```
+
+   Replace `/absolute/path/to/satz` with the path to the repository checkout. On Windows, create a directory symlink to the checkout with the equivalent command for your shell.
+
+3. Create `main.typ` in the project folder. Development examples import the package as `@local/satz:0.2.1`.
+4. Compile from the project folder and pass the package directory:
+
+   ```sh
+   typst compile --package-path packages main.typ
+   ```
+
+Keep images, bibliography files, and included section files in the project folder so their relative paths work when you move or share the project. You can also open the project in VS Code with Tinymist and use its preview; make sure its package path points to `packages`.
 
 ## Import directly from the repository
 
@@ -31,7 +43,7 @@ Compile from the project folder with `typst compile --root . main.typ`, or previ
 
 The `@local` namespace is a Typst convention for packages available on your computer. It is not a package your colleagues can download from Universe. Use the `@preview` namespace after the release is published.
 
-The journal starter's `_satz` directory is a copied runtime. It makes a project portable and remains at that snapshot. The development launcher's runtime update is disabled while a safe backup and recovery workflow is designed.
+The journal starter's `_satz` directory is a copied runtime. It makes a project portable and remains at that snapshot. Check `journal --help` for the update options in your installed version.
 
 ## Where is the source for a feature?
 

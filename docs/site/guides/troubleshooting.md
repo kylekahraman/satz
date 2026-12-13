@@ -6,9 +6,7 @@ When a document fails, begin with the first error reported by Typst. Later error
 
 ## The package cannot be downloaded
 
-For a 0.2.1 tutorial, check that the local package import is spelled exactly as shown: `@local/satz:0.2.1`. Pass the package directory with `typst compile --package-path packages main.typ`. Published 0.2.0 has the older cover API, so do not mix the two versions.
-
-The current tutorials use a local checkout because 0.2.1 is under development. See [Set up the local 0.2.1 package](/satz/getting-started/setup/) for the package path.
+Check the import spelling, including the version: `@preview/satz:0.2.0`. The first download needs internet access. Try the [smallest example](/satz/getting-started/setup/). For an `@local` import, check the [development package path](/satz/guides/development/).
 
 ## Typst says an argument is unknown
 

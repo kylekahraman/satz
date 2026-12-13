@@ -6,7 +6,7 @@
 /// you need from this entry point, for example:
 ///
 /// ```typst
-/// #import "@preview/satz:0.2.1" as satz
+/// #import "@preview/satz:0.2.0" as satz
 /// #show: satz.report.with(config: (typography: (font: "EB Garamond"),))
 /// = Introduction
 /// ```

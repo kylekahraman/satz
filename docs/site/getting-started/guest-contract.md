@@ -10,7 +10,7 @@ Use `guest-contract()` to create a German document for a performance. It can pro
 Create `performance.typ` and paste this starter:
 
 ```typst
-#import "@local/satz:0.2.1": guest-contract
+#import "@preview/satz:0.2.0": guest-contract
 #show: guest-contract.with(
   document-type: "vertrag",
   artist: "Example Band",
@@ -41,6 +41,6 @@ Options such as `technician`, `photographer`, and `small-business` control relat
 
 ## 3. Compile and review
 
-Run `typst compile --package-path packages performance.typ`. Check the event date and location, performance times, names and addresses, fee mode, all costs, and the signature lines. In `"rechnung"` mode only the title changes: no §§, fee table, body, or signature lines are rendered. Use Satz's `invoice()` for an actual invoice.
+Run `typst compile performance.typ`. Check the event date and location, performance times, names and addresses, fee mode, all costs, and the signature lines. In `"rechnung"` mode only the title changes: no §§, fee table, body, or signature lines are rendered. Use Satz's `invoice()` for an actual invoice.
 
-The full list of supported fields is in the [`guest-contract` API entry](/satz/reference/api/#guest-contract). This tutorial targets Satz 0.2.1 during usability testing. After publication, change `@local` to `@preview` in the import and keep version `0.2.1`.
+The full list of supported fields is in the [`guest-contract` API entry](/satz/reference/api/#guest-contract).

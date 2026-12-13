@@ -5,7 +5,11 @@ description: "Start a useful research journal in Typst, write entries you can re
 
 A research journal is a record of how your work changes over time. It helps you return to the question you were investigating, remember what you tried, and see why you made a decision. An entry does not need to be polished. It needs enough context that future-you can understand it.
 
-This guide takes you from an empty file to a small, organized journal. It uses the Satz `0.2.1` API from the local package and ordinary Typst files. You can write entries manually; the optional starter and launcher are described at the end. The journal entry and index functions do not create a cover. Add your own cover or an optional [Satz cover](/satz/getting-started/cover-page/) when assembling the journal.
+If you already have the [journal CLI](https://github.com/kylekahraman/satz/blob/main/docs/journal-starter.md), run `journal init my-journal` once, then `journal new my-journal` for each entry. Preview `my-journal/main.typ`. The CLI bundles Satz and manages the entry list. You can skip the manual setup below.
+
+## Start without the CLI
+
+This guide takes you from an empty file to a small, organized journal. It uses published Satz `0.2.0` and ordinary Typst files. You can write entries manually; the optional starter and launcher are described at the end. The journal entry and index functions do not create a cover. Add your own cover or an optional [Satz cover](/satz/getting-started/cover-page/) when assembling the journal.
 
 > **Before customizing the appearance:** this guide keeps each entry in a separate `.typ` file. If you want to change the journal-wide style, create `journal-style.typ` and import it from both `main.typ` and every entry. A config defined only in `main.typ` does not reach the separate entry files. The default setup needs no `journal-style.typ`; the optional style module is explained in [Section 5](#5-optional-shared-appearance-settings).
 
@@ -23,7 +27,7 @@ my-journal/
 Write the entry in `entries/2026-10-21-equipment-check.typ`:
 
 ```typst
-#import "@local/satz:0.2.1": journal-entry, remember, question
+#import "@preview/satz:0.2.0": journal-entry, remember, question
 
 #show: journal-entry.with(
   title: "Pilot recording: first equipment check",
@@ -74,7 +78,7 @@ setting.
 Now make `main.typ` the file you preview and compile:
 
 ```typst
-#import "@local/satz:0.2.1": journal-index
+#import "@preview/satz:0.2.0": journal-index
 
 #journal-index()
 #include "entries/2026-10-21-equipment-check.typ"
@@ -103,7 +107,7 @@ Use one date convention throughout a journal so entries are easy to scan. The da
 Create another file under `entries/`, import `journal-entry` there, and include it from `main.typ`:
 
 ```typst
-#import "@local/satz:0.2.1": journal-entry
+#import "@preview/satz:0.2.0": journal-entry
 
 #show: journal-entry.with(
   title: "Pilot recording: timing follow-up",
@@ -150,7 +154,7 @@ You can start without a style file: `journal-entry` and `journal-index` use Satz
 Create `journal-style.typ` with the settings you want to override and bind the Satz functions once:
 
 ```typst
-#import "@local/satz:0.2.1": journal-entry as base-entry, journal-index as base-index
+#import "@preview/satz:0.2.0": journal-entry as base-entry, journal-index as base-index
 
 #let journal-config = (
   page: (paper: "iso-b5"),
@@ -194,4 +198,4 @@ Keep your journal folder in your normal backup or version-control routine. A com
 
 The package API above is enough to start and maintain a journal. The repository also has a ready-made project starter with a cover, separate entry files, and a bundled copy of Satz. A small optional `journal` command can create projects and add dated entry files. Neither is required to use the package API. See the [journal starter guide in the repository](https://github.com/kylekahraman/satz/blob/main/docs/journal-starter.md) for setup and current launcher limits.
 
-This tutorial uses the same 0.2.1 API that is under usability review. While it is not yet published, compile with your local Satz 0.2.1 package; after release, change the import namespace from `@local` to `@preview`.
+Use `@preview/satz:0.2.0` for the published package. The [development guide](/satz/guides/development/) covers unreleased features.

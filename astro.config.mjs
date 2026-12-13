@@ -13,8 +13,8 @@ export default defineConfig({
     social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/kylekahraman/satz' }],
     sidebar: [
       { label: 'Start here', link: '/' },
-      { label: 'Set up the local 0.2.0 package', link: '/getting-started/setup/' },
-      { label: 'Tutorials — follow this order', items: [
+      { label: 'Start writing', link: '/getting-started/setup/' },
+      { label: 'Choose a document', items: [
         { slug: 'getting-started/letter' },
         { slug: 'getting-started/report' },
         { slug: 'guides/journals' },

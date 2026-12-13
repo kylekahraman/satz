@@ -1,29 +1,19 @@
 ---
-title: "Set up and write"
+title: "Start writing with Satz"
 ---
 
-Every tutorial targets Satz 0.2.1, which is not published yet. Compile against a local checkout with the Typst CLI. After 0.2.1 is published, the same imports can use `@preview` and the Typst web app.
+Open a blank project in the [Typst web app](https://typst.app/) or create `main.typ` with the [Typst CLI](https://github.com/typst/typst#installation). Paste this into the file:
 
-## Make the local package available
+```typst
+#import "@preview/satz:0.2.0": report
+#show: report.with()
 
-1. Install the [Typst CLI](https://github.com/typst/typst#installation) and clone or locate the Satz repository. The checkout's `typst.toml` identifies it as version `0.2.1`.
-2. Create a document project folder and a local package directory inside it:
+= First notes
 
-   ```sh
-   mkdir -p packages/local/satz
-   ln -s /absolute/path/to/satz packages/local/satz/0.2.1
-   ```
+Write your first paragraph here.
+```
 
-   Replace `/absolute/path/to/satz` with the path to the repository checkout. On Windows, create a directory symlink to the checkout with the equivalent command for your shell.
-
-3. Create `main.typ` in the project folder. Tutorials import the package as `@local/satz:0.2.1`.
-4. Compile from the project folder and pass the package directory:
-
-   ```sh
-   typst compile --package-path packages main.typ
-   ```
-
-Keep images, bibliography files, and included section files in the project folder so their relative paths work when you move or share the project. You can also open the project in VS Code with Tinymist and use its preview; make sure its package path points to `packages`.
+Typst downloads the published package on first use. The web app shows the PDF automatically. You can keep writing in this file. To try unreleased features, follow [development setup](/satz/guides/development/).
 
 ## What to learn first
 
@@ -42,13 +32,13 @@ For now, leave the import and `#show` line in place; the show rule applies Satz'
 
 ## Compile from a terminal
 
-After setting up the local package directory, open a terminal in the project folder and run:
+Open a terminal in the project folder and run:
 
 ```sh
-typst compile --package-path packages main.typ
+typst compile main.typ
 ```
 
-This creates `main.pdf`. During writing, `typst watch --package-path packages main.typ` recompiles when the source changes. If compilation fails, start with the first reported error; later errors can be consequences of that one. See [Troubleshooting](/satz/guides/troubleshooting/) for common package, font, and file-path problems.
+This creates `main.pdf`. During writing, `typst watch main.typ` recompiles when the source changes. If compilation fails, start with the first reported error; later errors can be consequences of that one. See [Troubleshooting](/satz/guides/troubleshooting/) for common package, font, and file-path problems.
 
 ## Choose a document
 
