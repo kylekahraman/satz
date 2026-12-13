@@ -1,4 +1,4 @@
-"""Compile stable public starters against the actual published 0.1.1 package."""
+"""Compile stable public starters against the actual published 0.2.0 package."""
 from pathlib import Path
 import subprocess
 import tempfile
@@ -6,7 +6,7 @@ import tempfile
 import pymupdf
 
 
-VERSION = "0.1.1"
+VERSION = "0.2.0"
 
 
 def main():
@@ -19,20 +19,20 @@ def main():
         packages.mkdir()
         cache.mkdir()
         sources = {
-            "letter": f'''#import "@preview/satz:{VERSION}": brief
-#show: brief.with(
-  absender: (name: "Published Sender", strasse: "One Street", plz_ort: "London"),
-  empfaenger: (name: "Published Recipient", strasse: "Two Street", plz_ort: "York"),
-  datum: "2026-10-22", betreff: "Published letter", lang: "en",
+            "letter": f'''#import "@preview/satz:{VERSION}": letter
+#show: letter.with(
+  sender: (name: "Published Sender", street: "One Street", postal-code-city: "London"),
+  recipient: (name: "Published Recipient", street: "Two Street", postal-code-city: "York"),
+  date: "2026-10-22", subject: "Published letter", language: "en",
 )
 Letter marker.
 ''',
-            "invoice": f'''#import "@preview/satz:{VERSION}": rechnung
-#show: rechnung.with(
-  absender: (name: "Published Company", strasse: "One Street", plz_ort: "London", steuernummer: "TAX-1", iban: "", bank: "Bank"),
-  empfaenger: (name: "Published Customer", strasse: "Two Street", plz_ort: "York"),
-  datum: "22.10.2026", rechnungsnummer: "INV-1", leistungsdatum: "22.10.2026",
-  betreff: "Published invoice", posten: (("Work", 1, 10),), qr: false,
+            "invoice": f'''#import "@preview/satz:{VERSION}": invoice
+#show: invoice.with(
+  sender: (name: "Published Company", street: "One Street", postal-code-city: "London", tax-number: "TAX-1", iban: "", bank: "Bank"),
+  recipient: (name: "Published Customer", street: "Two Street", postal-code-city: "York"),
+  date: "22.10.2026", invoice-number: "INV-1", service-date: "22.10.2026",
+  subject: "Published invoice", items: (("Work", 1, 10),), qr: false,
 )
 Invoice marker.
 ''',
@@ -46,7 +46,7 @@ Report marker.
 #journal-entry(title: "Published entry", date: "2026-10-22")[Journal marker.]
 ''',
             "cover": f'''#import "@preview/satz:{VERSION}": cover-page
-#cover-page([Published cover marker.])
+#cover-page(layout: "research", title: [Published cover marker.])
 ''',
         }
         for name, source in sources.items():
