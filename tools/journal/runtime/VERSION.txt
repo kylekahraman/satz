@@ -1,2 +1,2 @@
 Satz 0.2.1
-Source revision: 6043a12a7f25ef54421a35b54d34cf20149ec539
+Source revision: b366a05c32b990f855c207278b5689448da44cb8
