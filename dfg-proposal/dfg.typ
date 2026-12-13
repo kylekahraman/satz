@@ -15,16 +15,13 @@
 /// `check-pages` is enabled.
 ///
 /// ```typst
-/// #show: dfg-proposal.with(doc: [
-///   = 1 Starting point
-///   ...
-///   = 3 Project plan
-///   ...
-///   #dfg-supplement()
-///   = 4 Research data
-///   ...
-///   = 5 Ethics
-/// ])
+/// #show: dfg-proposal.with()
+/// = Starting point
+/// = Objectives
+/// = Publications
+/// #dfg-supplement()
+/// = Research data
+/// = Ethics
 /// ```
 ///
 /// - arguments: none
@@ -40,6 +37,15 @@
 /// Place it under the ordinary level-one publications heading. With
 /// `proposal-citations`, omit `source` and this delegates to
 /// `proposal-publications()`, preserving highlighted entries.
+///
+/// The example uses a `references.bib` file containing the key `pilot`.
+///
+/// ```example
+/// = Publications
+/// #show: proposal-citations.with(read("references.bib"))
+/// See @pilot.
+/// #dfg-publications()
+/// ```
 ///
 /// - source (str, none): bibliography path; `none` uses `proposal-citations`
 /// - size (length): bibliography text size, at least 9pt; defaults to 9pt
@@ -69,13 +75,13 @@
 /// #show: dfg-proposal.with(
 ///   applicant: [Alex Example, Example University],
 ///   project: [A small example project],
-///   doc: [
-///     = 1 Starting point
-///     ...
-///     #dfg-supplement()
-///     = 4 Project plan
-///   ],
 /// )
+/// = Starting point
+/// = Objectives
+/// = Publications
+/// #dfg-supplement()
+/// = Research data
+/// = Ethics
 /// ```
 ///
 /// - doc (content): numbered project description including headings 1–5

@@ -443,6 +443,7 @@
 /// `book()` config values override these defaults.
 ///
 /// ```typst
+/// #show: book.with(title: [Field guide])
 /// #book-contents(title: [Contents], depth: 2)
 /// #book-mainmatter[
 ///   = First chapter
@@ -491,6 +492,7 @@
 /// or back matter after the main matter.
 ///
 /// ```typst
+/// #show: book.with(title: [Field guide])
 /// #book-contents()
 /// #book-mainmatter[
 ///   = First chapter
@@ -544,6 +546,7 @@
 /// unnumbered sections.
 ///
 /// ```typst
+/// #show: book.with(title: [Field guide])
 /// #book-appendix[
 ///   = Supplementary methods
 ///   Appendix content.
@@ -587,6 +590,7 @@
 /// or a bibliography that should follow the numbered chapters.
 ///
 /// ```typst
+/// #show: book.with(title: [Field guide])
 /// #book-backmatter[
 ///   = Acknowledgments
 ///   Thank you to everyone who helped.
@@ -610,6 +614,11 @@
 ///
 /// Use one `book-index` call after the references and supply index entries as
 /// paragraphs. The page counter continues from the preceding back-matter page.
+///
+/// ```example
+/// #show: book.with(title: [Field guide])
+/// #book-index(title: [Subject index])[Sampling, 12]
+/// ```
 ///
 /// - body (content): index entries as paragraphs
 /// - title (content): index heading; defaults to `[Index]`

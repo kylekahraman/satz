@@ -13,16 +13,10 @@ These signatures describe Satz 0.2.1 in development. The [tutorials](/satz/) use
 #let satz-figure(body, caption: none, short-caption: none, ..args)
 ```
 
-#### Complete function documentation
-
-<!-- Source docstring included -->
-
-
-
 Show a long caption under the figure, a short one in the List of Figures.
 
 Typst's List of Figures normally repeats the full caption. This component
-stores the long text as `<satz-long>` metadata and gives the figure the short
+stores the long text as caption metadata and gives the figure the short
 caption, so the list stays compact. Satz's document class restores the long
 caption when it draws the figure. Without `short-caption`, it behaves like a
 normal `figure`.
@@ -33,7 +27,8 @@ normal `figure`.
 - ..args: native `figure` arguments, including `placement` and `kind`. Pass
   `kind: table` when the body is a table so it enters the List of Tables.
 
-```example
+```typst
+#import "@local/satz:0.2.1": *
 #satz-figure(
   rect(width: 8cm, height: 4cm, fill: luma(230)),
   caption: [Full description spanning several lines.],
@@ -48,15 +43,10 @@ normal `figure`.
 #let scientific-table(columns: 1, header: (), config: (:), ..args)
 ```
 
-#### Complete function documentation
-
-<!-- Source docstring included -->
-
-
-
 Scientific table with repeated column headings and booktabs-style rules.
 
-```example
+```typst
+#import "@local/satz:0.2.1": *
 #scientific-table(
   columns: 2,
   header: ([Method], [Score]),
@@ -65,17 +55,17 @@ Scientific table with repeated column headings and booktabs-style rules.
 )
 ```
 
-- columns (positive int or non-empty array): column count or native Typst column widths, such as `(1fr, auto)`; defaults to 1
+- columns (positive int or non-empty array): column count or native Typst
+  column widths, such as `(1fr, auto)`; defaults to 1
 - header (array): non-empty array of header cells, one per column
-- config (dictionary): partial overrides merged over the shared defaults.
-  Hover the exported `defaults` dictionary for shared keys, types, meanings, and
-  baseline values. This helper reads `tables.stroke`, `tables.inset`, and
-  `tables.font-size`; other accepted values do not affect it. The merge helper
-  does not validate unknown values.
-- ..args: body cells positionally, plus native `table` arguments. Use
-  `table.hline()` among the cells for deliberate group separators.
-
-Inside a multi-page figure, also make the enclosing figure block breakable.
+- config (dictionary): partial nested overrides merged over the exported
+  `defaults` dictionary. Hover `satz.defaults` for the shared keys, types,
+  meanings, and baseline values. `scientific-table` reads `tables.stroke`,
+  `tables.inset`, and `tables.font-size`; other accepted values do not affect
+  this helper. Defaults are 0.5pt for stroke, `(x: 8pt, y: 4pt)` for inset
+  and 10pt for font size. The merge helper does not validate unknown values.
+- ..args: table cells and native table options. Insert `table.hline()`
+  between rows for a group separator.
 
 <span id="scientific-tables"></span>
 ## `scientific-tables` ([`tables.typ`](https://github.com/kylekahraman/satz/blob/main/tables.typ))
@@ -84,29 +74,26 @@ Inside a multi-page figure, also make the enclosing figure block breakable.
 #let scientific-tables(body, breakable: false, config: (:))
 ```
 
-#### Complete function documentation
-
-<!-- Source docstring included -->
-
-
-
 Apply scientific table-figure layout with a document-level show rule.
 
 Native figures and their labels retain numbering, references, and outlines.
 
-```example
+```typst
+#import "@local/satz:0.2.1": *
 #show: scientific-tables.with(breakable: true)
-#figure(table(...), caption: [Long table]) <tab:long>
+#figure(table(columns: 2, [Method], [Score], [A], [0.8]), caption: [Long table]) <tab:long>
 ```
 
 - body (content): the document section whose table figures should be styled
 - breakable (bool): allow table figures to continue across pages; defaults
   to false
-- config (dictionary): partial overrides merged over the shared defaults.
-  Hover the exported `defaults` dictionary for the shared schema. This rule reads
-  `tables.caption-gap`, `tables.caption-position`, and `captions.size`; `breakable`
-  independently controls whether matching table figures may span pages. Other
-  accepted values do not affect this rule. The merge helper does not validate them.
+- config (dictionary): partial nested overrides merged over the exported
+  `defaults` dictionary. Hover `satz.defaults` for the shared keys, types,
+  meanings, and baseline values. This rule reads `tables.caption-gap`,
+  `tables.caption-position`, and `captions.size`; `breakable` independently
+  controls whether matching table figures may span pages. Other accepted
+  values do not affect this rule. The defaults are 6pt for the gap, `top`
+  for the position and 10pt for caption size.
 
 <span id="placeholder"></span>
 ## `placeholder` ([`figures.typ`](https://github.com/kylekahraman/satz/blob/main/figures.typ))
@@ -114,12 +101,6 @@ Native figures and their labels retain numbering, references, and outlines.
 ```text
 #let placeholder(width: 100%, height: 4cm, label: [Placeholder], config: (:))
 ```
-
-#### Complete function documentation
-
-<!-- Source docstring included -->
-
-
 
 An empty labeled box for a figure that has not been drawn yet.
 
@@ -136,14 +117,13 @@ The box itself does not create a figure or a List of Figures entry.
   Other valid shared and extension fields are accepted by the merge but do
   not affect the placeholder. The inner inset is fixed at 8pt.
 
-```example
+```typst
+#import "@local/satz:0.2.1": *
 #figure(
   placeholder(width: 80%, height: 4cm, label: [Planned result plot]),
   caption: [Results will be inserted here.],
 ) <fig:planned>
 ```
-
-The shared schema and baseline values are documented on the exported `defaults` dictionary. This helper uses only the four fields listed above.
 
 <span id="callout"></span>
 ## `callout` ([`callouts.typ`](https://github.com/kylekahraman/satz/blob/main/callouts.typ))
@@ -152,15 +132,10 @@ The shared schema and baseline values are documented on the exported `defaults` 
 #let callout(body, title: none, config: (:), fill: auto, stroke: auto)
 ```
 
-#### Complete function documentation
-
-<!-- Source docstring included -->
-
-
-
 Breakable explanatory box that retains the surrounding body line rhythm.
 
-```example
+```typst
+#import "@local/satz:0.2.1": *
 #callout(title: [Note])[
   This paragraph keeps the document's baseline rhythm.
 ]
@@ -168,11 +143,12 @@ Breakable explanatory box that retains the surrounding body line rhythm.
 
 - body (content): box content
 - title (content, none): optional bold heading inside the box
-- config (dictionary): partial overrides merged over the shared defaults.
-  Hover the exported `defaults` dictionary for shared keys, types, meanings, and
-  baseline values. This helper reads `colors.bg-subtle`, `colors.brand-primary`,
-  and `callouts.*`; other accepted values do not affect the callout. The merge
-  helper does not validate unknown values.
+- config (dictionary): partial nested overrides merged over the exported
+  `defaults` dictionary. Hover `satz.defaults` (using a namespace import)
+  for the shared keys, types, meanings, and baseline values. This helper
+  reads `colors.bg-subtle`, `colors.brand-primary`, and `callouts.*`; other
+  accepted values do not affect the callout. The merge helper does not
+  validate unknown values.
 - fill (color, auto): box fill. `auto` uses `config.colors.bg-subtle`.
 - stroke (color, dictionary, none, auto): border. `auto` uses
   `config.colors.brand-primary` with the configured `callouts.stroke`;
@@ -185,20 +161,16 @@ Breakable explanatory box that retains the surrounding body line rhythm.
 #let citepre(key, pre: none)
 ```
 
-#### Complete function documentation
-
-<!-- Source docstring included -->
-
-
-
 Cite without brackets — `Author Year`, not `(Author, Year)`.
 
 `@key` produces the bracketed form. `citepre` uses only the author and year
 parts, optionally preceded by custom content. A `bibliography()` must exist in
-the document for the citation to resolve.
+the document for the citation to resolve. Add a `pilot` record to `references.bib` for this example.
 
-```example
-#citepre(<smith2020>, pre: [see ])
+```typst
+#import "@local/satz:0.2.1": *
+#citepre(<pilot>, pre: [see ])
+#bibliography("references.bib")
 ```
 
 - key (label, str): bibliography key, e.g. `<smith2020>` or `"smith2020"`
@@ -211,12 +183,6 @@ the document for the citation to resolve.
 #let chapter-numbering(body, chapter: 1, appendix: false)
 ```
 
-#### Complete function documentation
-
-<!-- Source docstring included -->
-
-
-
 Scope figure, table, and equation numbers to a chapter or appendix.
 
 The chapter number is captured in each element's numbering function, so a
@@ -225,7 +191,8 @@ headings and content inside the scope. `chapter` is manual: nothing reads
 the visible heading counter, so pass the chapter number yourself. Heading
 numbering and chapter page breaks remain the document class's responsibility.
 
-```example
+```typst
+#import "@local/satz:0.2.1": *
 #chapter-numbering(chapter: 1)[
   = Methods
   #figure(rect(), caption: [First figure]) <fig:methods>
@@ -251,18 +218,13 @@ renumbered by this component.
 #let unnumbered-heading(body, level: 1, outlined: true)
 ```
 
-#### Complete function documentation
-
-<!-- Source docstring included -->
-
-
-
 Create an unnumbered heading while keeping Satz's normal heading style.
 
 The heading remains in the outline by default, so it appears in the table
 of contents. Pass `outlined: false` to keep it out of the outline.
 
-```example
+```typst
+#import "@local/satz:0.2.1": *
 #unnumbered-heading(level: 1)[Acknowledgements]
 ```
 
@@ -277,18 +239,13 @@ of contents. Pass `outlined: false` to keep it out of the outline.
 #let theme-config(name, config: (:))
 ```
 
-#### Complete function documentation
-
-<!-- Source docstring included -->
-
-
-
 Select a document palette for any Satz template accepting `config`.
 
 This returns a document palette, not a cover palette. A cover keeps its own
 tinted paper unless its `config` explicitly overrides `colors.bg-paper`.
 
 ```typst
+#import "@local/satz:0.2.1": *
 #let config = theme-config("soft-jade", config: (typography: (size: 11pt)))
 ```
 
@@ -304,4 +261,4 @@ tinted paper unless its `config` explicitly overrides `colors.bg-paper`.
 Neutral adds blue links (`#0563C1`); other themes match links to their
 primary color. Unknown names fail with the list location.
 
-The shared schema and baseline values are documented once on the exported `defaults` dictionary. This helper passes non-color config fields through unchanged.
+Shared fields are documented on the exported `defaults` dictionary.

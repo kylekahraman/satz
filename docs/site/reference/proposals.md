@@ -16,19 +16,14 @@ These signatures describe Satz 0.2.1 in development. The [tutorials](/satz/) use
 )
 ```
 
-#### Complete function documentation
-
-<!-- Source docstring included -->
-
-
-
 A general research or project proposal with an inline title and summary.
 
 No funder-specific headings or page limits are imposed; write ordinary
 markup. The running header shows the short title and current/total page
 numbers from page 1.
 
-```example
+```typst
+#import "@local/satz:0.2.1": *
 #show: research-proposal.with(
   title: [Example proposal],
   applicants: [Alex Example],
@@ -59,9 +54,8 @@ numbers from page 1.
     `left`/`right`; default `none`), `binding-correction` (length; `0pt`),
     `headers` (bool; `false`), `columns` (positive integer; `1`),
     `column-gutter` (length; `5mm`).
-  - `typography`: `font` (name; `"Libertinus Serif"`), `heading-font`,
-    `math-font` and `mono-font` (name or `auto`; `auto`), `math-scale`
-    (positive number; `1`), `size` (length; `11pt`),
+  - `typography`: `font` (name; `"Libertinus Serif"`), `math-font` and
+    `mono-font` (name or `auto`; `auto`), `size` (length; `11pt`),
     `line-spacing` (positive baseline multiple or `none`; `none`),
     `leading` (length; `0.65em`), `paragraph-spacing` (length; proposal
     default `0.7em`), `first-line-indent` (bool; `false`), `hyphenate`
@@ -93,7 +87,7 @@ numbers from page 1.
   - `callouts`: `inset` (9pt), `radius` (3pt), `stroke` (0.8pt),
     `title-below` (1em), `paragraph-spacing` (1em), `list-spacing` (1.2em).
   - `captions`: `size` (10pt), `weight` and `label-weight` (`"regular"`),
-    `alignment` (`left`), `hanging` (`true`): caption styling. The proposal uses left alignment.
+    `alignment` (`left`), and `hanging` (`true`).
   - `toc`, `lof`, `lot`: `depth` (proposal default `0`), `title` (content or
     `none`), `indent` (`auto` or length; `auto`), `entry-size` (10pt),
     `leading` (0.65em), `entry-above` (0.65em for toc; 0.85em for lof/lot),
@@ -112,15 +106,16 @@ numbers from page 1.
 #let project-proposal = research-proposal
 ```
 
-#### Complete function documentation
-
-<!-- Source docstring included -->
-
-
-
 Create a general research or project proposal with an inline title and
 summary. This is the same layout as `research-proposal`, provided under a
 project-oriented name.
+
+```typst
+#import "@local/satz:0.2.1": *
+#show: project-proposal.with(title: [Archive survey])
+= Objectives
+Describe the collection.
+```
 
 - title (content, str): title; defaults to empty
 - applicants (content, str): applicant line; defaults to empty
@@ -138,8 +133,7 @@ project-oriented name.
   `page.margin` (edge lengths; 25mm each), `binding` (`none`, `left`,
   `right`), `binding-correction` (0pt), `headers` (false), `columns` (1),
   and `column-gutter` (5mm); `typography.font` (`"Libertinus Serif"`),
-  `heading-font`/`math-font`/`mono-font` (`auto` or font name; `auto`),
-  `math-scale` (positive number; `1`), `size` (11pt),
+  `math-font`/`mono-font` (`auto` or font name; `auto`), `size` (11pt),
   `line-spacing` (positive baseline multiple or `none`; `none`), `leading`
   (0.65em), `list-spacing` (non-negative number; `0.5`, extra list-item gap
   as a fraction of calculated body baseline distance, following line-spacing
@@ -178,15 +172,10 @@ project-oriented name.
 #let proposal-budget(items, language: "english", total-label: none)
 ```
 
-#### Complete function documentation
-
-<!-- Source docstring included -->
-
-
-
 Itemized budget with exact totals.
 
-```example
+```typst
+#import "@local/satz:0.2.1": *
 #proposal-budget((
   (description: [Participant payments], unit-cost: 5000, quantity: 40),
   (description: [Travel], unit-cost: 120000),
@@ -214,19 +203,14 @@ prices are nonnegative integer cents.
 )
 ```
 
-#### Complete function documentation
-
-<!-- Source docstring included -->
-
-
-
 A Gantt chart with inclusive, one-based month or quarter intervals.
 
 Wrap it in an ordinary `figure` for a caption, numbering, and reference.
 Intervals must not overlap and must stay within `periods`. With
 `start-year`, year headings use plain years instead of `Year 1`, `Year 2`.
 
-```example
+```typst
+#import "@local/satz:0.2.1": *
 #figure(
   proposal-gantt((
     (label: [Recruitment], spans: ((1, 6),)),
@@ -260,15 +244,10 @@ Intervals must not overlap and must stay within `periods`. With
 )
 ```
 
-#### Complete function documentation
-
-<!-- Source docstring included -->
-
-
-
 A numbered, referenceable work-package summary, independent of section numbers.
 
-```example
+```typst
+#import "@local/satz:0.2.1": *
 #work-package(
   title: [Data collection],
   objective: [Collect the pilot sample.],
@@ -298,17 +277,20 @@ the call and reference it with `@wp:label`; no manual WP IDs are needed.
 #let proposal-citations(bib, highlight: (), style: none, body)
 ```
 
-#### Complete function documentation
-
-<!-- Source docstring included -->
-
-
-
 Initialize citations from BibTeX text.
 
 This is an opt-in alternative to native `bibliography()`. Selected keys are
 rendered in bold by `proposal-publications()`. Ordinary `@key` citations stay
 available, and the BibTeX file is never rewritten.
+
+The example uses a `references.bib` file containing the key `pilot`.
+
+```typst
+#import "@local/satz:0.2.1": *
+#show: proposal-citations.with(read("references.bib"), highlight: ("pilot",))
+See @pilot.
+#proposal-publications()
+```
 
 - bib (str): BibTeX **text**, normally `read("references.bib")`, not a path
 - highlight (array of str): unique BibTeX keys to emphasize; defaults to empty
@@ -325,12 +307,6 @@ Use exactly one `proposal-citations` show rule per document.
 #let proposal-publications(size: 11pt, max-highlight: none)
 ```
 
-#### Complete function documentation
-
-<!-- Source docstring included -->
-
-
-
 Print the opt-in CSL bibliography, automatically bolding selected entries.
 
 Preserves processor-generated bibliography labels and citation hyperlinks.
@@ -338,6 +314,15 @@ Preserves processor-generated bibliography labels and citation hyperlinks.
 entries abort compilation. A missing or duplicate `proposal-citations` setup
 also fails. NWO Vici full proposals reject any highlighted own publication.
 Use `citrus.nocite` to include uncited entries with the CSL backend.
+
+The example uses a `references.bib` file containing the key `pilot`.
+
+```typst
+#import "@local/satz:0.2.1": *
+#show: proposal-citations.with(read("references.bib"))
+See @pilot.
+#proposal-publications(size: 10pt, max-highlight: 2)
+```
 
 - size (length): bibliography text size; defaults to 11pt
 - max-highlight (none, int): maximum highlighted entries printed; `none`

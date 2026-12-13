@@ -37,8 +37,8 @@
 ///   applicant: [Alex Example],
 ///   title: [Example research idea],
 /// )
-/// = Key output
-/// #nwo-text("key-output", "A short plain-text response.")
+/// = Research idea
+/// #nwo-text("research-idea", "A short plain-text response.")
 /// ```
 ///
 /// - scheme (str): `"veni"` (default), `"vidi"`, or `"vici"`

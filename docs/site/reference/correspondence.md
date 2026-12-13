@@ -47,9 +47,84 @@ These signatures describe Satz 0.2.1 in development. The [tutorials](/satz/) use
 )
 ```
 
-`letter` uses English argument and address field names. Set `language: "de"` for German labels or `"en"` for English labels.
+A DIN 5008-style letter with optional postal and digital components.
 
-A single `reference-line` accepts a `(label, value)` pair; several references use an array of pairs.
+English names are the canonical interface. The postal layout is the default;
+for a screen-only PDF, combine `digital-sender`, `address-window: false`, and
+`fold-marks: false`.
+
+```typst
+#import "@local/satz:0.2.1": *
+#show: letter.with(
+  sender: (name: "Alex Example", street: "Example Street 1", postal-code-city: "12345 Example City"),
+  recipient: (name: "Research Office", street: "Sample Road 2", postal-code-city: "54321 Sample City"),
+  date: "2026-10-27",
+  subject: "Appointment request",
+  language: "en",
+)
+Dear Research Office,
+
+Could we arrange an appointment?
+```
+
+- sender (dictionary): your details
+  - name (str): your name or company
+  - care-of (str, none): extra line such as c/o
+  - street (str): street and number
+  - postal-code-city (str): postal code and city
+  - phone (str): phone number; optional
+  - email (str): email address; optional
+  - website (str): website without `https://`; optional, digital sender only
+  - logo (none, content): logo content such as `image("logo.pdf", width: 3cm)`
+- recipient (dictionary): who receives the letter; accepts `name`, `care-of`,
+  `street`, `postal-code-city`, and the optional `country`
+- date (str, none): date text. Omitting it uses the compilation date formatted
+  as `YYYY-MM-DD`; set an explicit date for reproducible correspondence.
+  `none` does not hide the date—use `show-date: false` for that.
+- show-date-label (bool): show the `Date`/`Datum` label above the date;
+  defaults to true
+- subject (str): subject line; defaults to an empty line
+- reference-line (array): one `(label, value)` pair or an array of pairs
+- enclosure-list (array): enclosure names to print without embedding files
+- attachments (array): PDF path strings to embed after the letter
+- postal-mark (str): postal note such as "Registered mail"
+- signature-addition (str): title or department below the signer name
+- language (str): `"de"` (default) or `"en"`; controls labels and Typst language
+- theme (str, none): `neutral` (default), `slate`, `soft-jade`, `soft-slate`,
+  `warm-editorial`, `plum`, or `soft-rose`
+- config (dictionary): appearance overrides for `page.paper`, `page.margin`,
+  `typography.font`, `size`, `leading`, `justify`, and `hyphenate`;
+  `colors.bg-paper`, `brand-primary`, and `text-main`; and `links.color` and
+  `url-color`. Unknown groups or keys are rejected. For example:
+  `config: (typography: (font: "STIX Two Text", size: 10pt), page: (paper: "a4"))`.
+  Defaults are A4, Inter 11pt, 0.65em leading, justified text, and the
+  neutral letter palette; the `config` argument accepts only the keys above.
+- font (str): body font family; defaults to `"Inter"`
+- signature (bool): include the signing rule and sender name; defaults to true
+- fold-marks (bool): include two fold marks and one punch mark; defaults to true
+- address-window (bool): use the window-envelope recipient field; defaults to true
+- page-numbers (bool): show continuation-page numbers; defaults to true
+- digital-sender (bool): use the compact digital sender header; defaults to false
+- date-right (bool): use the standalone right-aligned date when no reference
+  fields exist; defaults to true
+- justify (bool): justify body paragraphs; defaults to true
+- show-sender (bool), show-recipient (bool), show-date (bool),
+  show-subject (bool): include those blocks; all default to true. Hiding the
+  date does not hide separately supplied reference-line fields.
+- paper (str, dictionary): page size; defaults to `"a4"`. A dictionary with
+  `width` and `height` supplies a custom page size.
+- margins (dictionary): page margins; partial overrides are allowed
+- font-size (length): body text size; defaults to `11pt`
+- line-spacing (length): body leading and the basis for default block gaps;
+  defaults to `0.65em`
+- block-spacing (dictionary): overrides for `sender-recipient`,
+  `sender-date`, `sender-subject`, `sender-body`, `recipient-date`,
+  `recipient-subject`, `recipient-body`, `date-subject`, `subject-body`,
+  `date-body`, and `signature` gaps, including the matching gaps used when
+  earlier blocks are hidden
+- subject-size (length): subject text size; defaults to `11.5pt`
+- digital-sender-height (length): reserved digital header height; defaults to `19mm`
+- body (content): the letter text, including salutation and closing
 
 <a id="rechnung"></a>
 <span id="invoice"></span>
@@ -85,12 +160,6 @@ A single `reference-line` accepts a `(label, value)` pair; several references us
 )
 ```
 
-#### Complete function documentation
-
-<!-- Source docstring included -->
-
-
-
 A German invoice with an optional EPC QR code for bank transfers.
 
 English names are the canonical interface; German argument names remain as
@@ -101,7 +170,8 @@ scannable EPC QR code. Banking apps read the IBAN, amount, and payment
 reference from that code. The letter's postal address components and
 reference-line layout are reused.
 
-```example
+```typst
+#import "@local/satz:0.2.1": *
 #show: invoice.with(
   sender: (
     name: "Example Studio",
@@ -119,8 +189,8 @@ reference-line layout are reused.
   date: "2026-10-27",
   invoice-number: "2026-001",
   service-date: "2026-10-20",
-  items: (("Example service", 1, 500)),
-  qr-purpose: "Invoice 2026-001",
+  items: (("Example service", 1, 500),),
+  qr: false,
 )
 ```
 

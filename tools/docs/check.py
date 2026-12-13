@@ -53,12 +53,15 @@ def main():
         local_package = package_path / 'local' / name / version
         local_package.parent.mkdir(parents=True)
         local_package.symlink_to(ROOT, target_is_directory=True)
+        (Path(temporary) / "references.bib").write_text(
+            "@article{pilot, author={Example, Alex}, title={Pilot study}, journal={Methods}, year={2026}}"
+        )
         for source in sorted((ROOT / 'docs/site').rglob('*.md')):
             for number, code in enumerate(re.findall(r'```typst\n(.*?)```', source.read_text(), re.S)):
                 if package_prefix not in code and f'#import "@preview/{name}:' not in code:
                     continue
                 assert current_import in code or published_import in code, f'{source}: unexpected Satz version'
-                if len(code.splitlines()) <= 3:
+                if len(code.splitlines()) <= 3 and source.parent.name != 'reference':
                     continue
                 path = Path(temporary) / f'{source.stem}-{number}.typ'
                 path.write_text(code)
