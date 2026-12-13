@@ -9,7 +9,7 @@ The journal helper remains a separate executable in the Satz repository. The gen
 - Open journal and template shortcuts; a separate default template copy that never overwrites a customization.
 - List, search and reopen entry files; optional chooser counts and filesystem modification dates; optional platform launcher generation.
 - The bundled Satz runtime is a checked release artifact. `tools/journal/sync-runtime.sh` copies the current package into `tools/journal/runtime/`, and `go test` fails when the bundle or its version stamp is stale. New journals receive that snapshot; existing journals keep their own `_satz/` copy.
-- Versioned development archives with checksums, documentation and dependency licenses. `journal update-satz` replaces a journal's bundled runtime from the CLI and saves a timestamped backup; automatic background updates remain disabled.
+- Versioned platform archives with checksums, documentation and dependency licenses. `journal update-satz` replaces a journal's bundled runtime from the CLI and saves a timestamped backup; automatic background updates remain disabled.
 
 See [the starter guide](journal-starter.md) for commands and their limitations.
 
@@ -30,8 +30,6 @@ See [the starter guide](journal-starter.md) for commands and their limitations.
 
 ## Public distribution review
 
-The development ZIPs contain an executable, installation guide, source revision, and licenses. `journal version` reports the CLI build version; the journal's `_satz/VERSION.txt` separately records its bundled Satz snapshot. For an eventual release, select a CLI version and build from its clean, reviewed source commit; keep the development suffix for prereleases. Publish checksums alongside the artifacts, but do not treat checksums alone as proof of publisher identity.
+[Satz Journal CLI 0.2.1](https://github.com/kylekahraman/satz/releases/tag/tools/journal/v0.2.1) uses the separate tag `tools/journal/v0.2.1`. Its six archives contain the executable, installation guide, source revision and licenses. Check `journal version` for the CLI and bundled Satz versions. Existing journals retain their own snapshot.
 
-For macOS distribution outside the App Store, plan for Developer ID signing and Apple's notarization process as described in [Apple's notarization guide](https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution). On Windows, evaluate a code-signing certificate and use the Windows SDK's [SignTool](https://learn.microsoft.com/windows/win32/seccrypto/signtool) to sign, timestamp and verify executables. Credentials and signing infrastructure have not been configured; the current archives may trigger operating-system warnings. Linux archives are also unsigned.
-
-Public publication, signing credentials and an official version are decisions for a release. No public release or automatic background update has been made by this work.
+The executables have no publisher signature or notarization. Checksums verify archive integrity. Publisher signing and self-update remain future work.

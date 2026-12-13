@@ -44,12 +44,13 @@ build_one() {
 Satz Journal
 
 Run journal from a terminal to create or connect a journal. On macOS and
-Linux, run ./journal from this folder; on Windows, run journal.exe. To use
+Linux, run ./journal from this folder; on Windows, run .\journal.exe. To use
 it from any folder, place the executable in a directory on your PATH.
 
 Run journal help for commands and journal version for the build version.
 See journal-starter.md for the complete guide and template requirements.
-This is a development build; verify it on its target platform before sharing.
+These binaries have no publisher signature. Check the ZIP against SHA256SUMS
+from the GitHub release. The macOS builds are not notarized.
 EOF
 	(
 		cd "$stage"

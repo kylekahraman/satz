@@ -3,7 +3,7 @@ title: "Keep a research journal"
 description: "Start a useful research journal in Typst, write entries you can return to, and build a linked index as it grows."
 ---
 
-Use a research notebook to keep meeting notes, record what you tried and remember why you changed course. Satz builds a linked index from dated entries.
+Use a research journal to keep meeting notes, record what you tried and remember why you changed course. Satz builds a linked index from dated entries.
 
 ## Choose a starting point
 
@@ -49,7 +49,17 @@ Paste this into a blank [Typst project](https://typst.app/). Add another `journa
 
 ## Use the journal CLI
 
-The optional `journal` command creates a project like the ZIP and manages filenames and includes. It is available from source. If you have Go 1.24 or newer, run `go install github.com/kylekahraman/satz/tools/journal@main` and put Go’s binary directory on your PATH. See the [build instructions](https://github.com/kylekahraman/satz/blob/main/docs/journal-starter.md) for a local checkout.
+The optional `journal` command creates a project like the ZIP and manages filenames and includes. [Download Satz Journal CLI 0.2.1](https://github.com/kylekahraman/satz/releases/tag/tools/journal/v0.2.1) and choose the ZIP for your computer.
+
+| System | Intel or AMD x64 | ARM64 |
+| --- | --- | --- |
+| macOS | `darwin-amd64` | `darwin-arm64` (Apple silicon) |
+| Windows | `windows-amd64` | `windows-arm64` |
+| Linux | `linux-amd64` | `linux-arm64` |
+
+The binaries have no publisher signature. macOS builds are not notarized. See [checksum and installation instructions](https://github.com/kylekahraman/satz/blob/tools/journal/v0.2.1/docs/journal-starter.md#optional-journal-command). You can also use the [starter ZIP](#start-with-the-zip) without running an executable.
+
+Unzip the CLI and place `journal` (Windows: `journal.exe`) on your PATH. Run `journal version` to check the installation. Use `journal editor --none` to save entries without launching an editor and `journal editor --clear` to restore automatic selection.
 
 For a new project, run these commands from the parent folder:
 
@@ -60,7 +70,7 @@ journal new .
 journal check .
 ```
 
-If you already unzipped the starter, open a terminal in its folder and run `journal use .` followed by `journal new .`. Keep your existing files. Choose meeting (`m`), session (`s`) or notes (`n`) and enter optional keywords. The command creates the file and adds its include. Open `main.typ` to see the full notebook. Use `journal entries .` to find the newest file if no editor opens.
+If you already unzipped the starter, open a terminal in its folder and run `journal use .` followed by `journal new .`. Keep your existing files. Choose meeting (`m`), session (`s`) or notes (`n`) and enter optional keywords. The command creates the file and adds its include. Open `main.typ` to see the full journal. Use `journal entries .` to find the newest file if no editor opens.
 
 Edit the files in `templates/` to change future entries. Existing entries stay as written. The bundled copy in `_satz/` stays fixed when you update the CLI.
 

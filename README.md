@@ -746,6 +746,8 @@ for the 15 represented scheme/domain/stage combinations and remaining gaps.
 
 ### Journal setup and appearance
 
+[Download Satz Journal CLI 0.2.1](https://github.com/kylekahraman/satz/releases/tag/tools/journal/v0.2.1) for macOS, Linux or Windows. This optional helper creates journals and dated entries. The [starter ZIP](https://kylekahraman.github.io/satz/journal-starter.zip) also works without the CLI.
+
 The [journal starter guide](https://github.com/kylekahraman/satz/blob/v0.2.1/docs/journal-starter.md) covers a ready-to-edit
 project for VS Code and Tinymist on Windows, macOS and Linux. The optional
 standalone `journal` command creates entries and opens your editor; users need
