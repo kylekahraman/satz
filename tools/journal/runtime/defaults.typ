@@ -49,8 +49,13 @@
 ///
 /// **Typography (`typography`)**
 /// - `font` (font name; `"Libertinus Serif"`): body text typeface.
+/// - `heading-font` (font name or `auto`; `auto`): heading typeface. `auto`
+///   uses the body font. Heading sizes still come from `headings`.
 /// - `math-font` (font name or `auto`; `auto`): math typeface. `auto` leaves
 ///   math font selection to Typst.
+/// - `math-scale` (positive number; `1`): size factor for math content, for
+///   example `1.08` next to a body font with a larger x-height. Equation
+///   numbers scale with the content.
 /// - `mono-font` (font name or `auto`; `auto`): monospace typeface. `auto`
 ///   leaves raw text in Typst's native style.
 /// - `size` (length; `11pt`): body text size.
@@ -97,7 +102,7 @@
 /// - `running-gutter` (length; `1em`): gap between columns in a running header.
 /// - `running-leading` (length; `0.35em`): line gap in a multi-line running
 ///   header.
-/// - `running-header-size` (length; `9pt`): journal running-header text size.
+/// - `running-header-size` (length; `9pt`): reserved for compatibility. Entries use `decorative.header-size`.
 /// - `date-size` (length; `10pt`): journal date text size.
 /// - `keywords-size` (length; `9pt`): journal keyword text size.
 /// Journal lists use the shared `typography.list-spacing` setting.
@@ -223,7 +228,11 @@
   ),
   typography: (
     font: "Libertinus Serif",
+    heading-font: auto,
     math-font: auto,
+    // Size factor for math content. Raise it when the body font has a wider
+    // x-height than the math font, for example IBM Plex with STIX Two Math.
+    math-scale: 1,
     mono-font: auto,
     size: 11pt,
     // Optional baseline-to-baseline multiple of the body font size.

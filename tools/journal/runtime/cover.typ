@@ -97,7 +97,8 @@
 /// `layout` selects the generated title template:
 ///
 /// - `"research"` aligns the title block left and adds a vertical accent rule.
-///   This is the default.
+///   This is the default for generated titles. A custom body defaults to the
+///   centered `"classic"` layout used by Satz 0.2.0.
 /// - `"minimal"` centers a spare title block.
 ///
 /// Appearance precedence is cover defaults, then the selected cover `theme`,
@@ -127,7 +128,7 @@
 /// - footer (content, none): optional bottom-center content
 /// - footer-left (content, none): optional bottom-left content; replaces
 ///   `supervisors`
-/// - layout (str): `"research"` (default) or `"minimal"`
+/// - layout (str, auto): `auto` chooses `"research"` for titles and `"classic"` for custom bodies. Use `"minimal"` for centered titles.
 /// - theme (str): `neutral` (default), `slate`, `soft-jade`, `soft-slate`,
 ///   `warm-editorial`, `plum`, or `soft-rose`
 /// - config (dictionary): partial nested overrides merged after cover defaults and
@@ -143,7 +144,7 @@
   body: none,
   footer: none,
   footer-left: none,
-  layout: "research",
+  layout: auto,
   theme: "neutral",
   title: none,
   subtitle: none,
@@ -156,10 +157,11 @@
   let _ = validate-config(config)
   assert(type(theme) == str, message: "Cover theme must be a string naming a built-in cover palette.")
   assert(
-    ("research", "minimal").contains(layout),
+    ("research", "minimal").contains(layout) or layout == auto or (layout == "classic" and body != none),
     message: "Cover layout must be \"research\" or \"minimal\", not " + repr(layout) + ".",
   )
 
+  let layout = if layout == auto { if body == none { "research" } else { "classic" } } else { layout }
   let theme-colors = cover-themes.at(theme, default: none)
   if theme-colors == none {
     panic("Unknown cover theme '" + theme + "'. See cover-themes for available themes.")
@@ -253,3 +255,13 @@
     }
   ]
 }
+
+/// Compatibility shortcut for `cover-page(layout: "research", ...)`.
+/// Pass a title for a left-aligned title block or a custom body.
+/// All other arguments and defaults follow `cover-page`.
+#let research-cover = cover-page.with(layout: "research")
+
+/// Compatibility shortcut for `cover-page(layout: "minimal", ...)`.
+/// Pass a title for a centered title block or a custom body.
+/// All other arguments and defaults follow `cover-page`.
+#let minimal-cover = cover-page.with(layout: "minimal")
