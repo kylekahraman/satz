@@ -7,6 +7,12 @@ development checkout. See the [changelog](CHANGELOG.md),
 
 ## 0.2.1 release checklist
 
+Use the [writing checks and architecture review](docs/writing-release.md) to
+decide what blocks release. Keep new templates and redesigns in the backlog.
+
+- [ ] Resolve compatibility for the two removed cover helpers and the classic layout.
+- [ ] Try the writing checks with ordinary documents and record any workarounds.
+
 - [ ] Compile the eight starters from the exact release commit with the
   [staged package check](examples/latex-parity/check_staged_package.py) and
   verify the minimum supported Typst version, 0.15.0.
