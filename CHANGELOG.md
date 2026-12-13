@@ -7,6 +7,9 @@
   `body:` replaces the former classic slot cover. `research-cover` and
   `minimal-cover` are removed.
 
+- Group the journal index month headings closer to their own entries: more
+  space above a month heading, less below it. Entries inside a month keep their
+  previous gap.
 - Center the article abstract heading above the abstract.
 - Apply the optional one-em first-line indent to consecutive paragraphs.
   Opening paragraphs and paragraphs immediately after a heading start flush left.
