@@ -36,6 +36,16 @@ export default defineConfig({
       { label: 'Reference', items: [
         { slug: 'reference/templates' },
         { slug: 'reference/api' },
+        { label: 'Functions by task', collapsed: true, items: [
+          { slug: 'reference/documents' },
+          { slug: 'reference/journals' },
+          { slug: 'reference/correspondence' },
+          { slug: 'reference/components' },
+          { slug: 'reference/books' },
+          { slug: 'reference/proposals' },
+          { slug: 'reference/funders' },
+          { slug: 'reference/legal' },
+        ] },
         { slug: 'reference/configuration' },
       ] },
       { label: 'Contributing', items: [
