@@ -1,15 +1,15 @@
 # Changelog
 
-## Unreleased — work toward 0.2.1
+## 0.2.1
 
 - Add `typography.heading-font` for a heading family that differs from the body
   font, and `typography.math-scale` for matching a math font with a smaller
-  x-height. See the new [typefaces guide](docs/site/guides/typography-and-fonts.md).
+  x-height. See the new [typefaces guide](https://kylekahraman.github.io/satz/guides/typography-and-fonts/).
 
-- Collapse the cover API to one name. `cover-page` accepts `layout: "research"`
-  (default, left-aligned with an accent rule) or `"minimal"` (centered), and
-  `body:` replaces the former classic slot cover. `research-cover` and
-  `minimal-cover` are removed.
+- Generate a research cover with `cover-page(title: [...])`. Use
+  `layout: "minimal"` for a centered title. Custom bodies retain their
+  centered layout. Existing `research-cover`, `minimal-cover` and
+  `layout: "classic"` calls with a custom body remain available.
 
 - Group the journal index month headings closer to their own entries: more
   space above a month heading, less below it. Entries inside a month keep their

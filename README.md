@@ -11,7 +11,7 @@ Satz is a package, not a LaTeX-style class. Inside it, a collection of optional 
 Open a blank Typst project or create `main.typ`. Typst downloads the published package on first use.
 
 ```typst
-#import "@preview/satz:0.2.0": report
+#import "@preview/satz:0.2.1": report
 #show: report.with()
 
 = Introduction
@@ -55,7 +55,7 @@ space. To start each chapter on a new page, set:
 Articles default to two columns; choose one or more columns with
 `config: (page: (columns: 1))`, and set `column-gutter` if needed. See
 [article layouts](https://kylekahraman.github.io/satz/getting-started/article/) and the
-[book guide](docs/book-api.md) for examples.
+[book guide](https://github.com/kylekahraman/satz/blob/v0.2.1/docs/book-api.md) for examples.
 
 ## Quick Usage
 
@@ -65,7 +65,7 @@ This is a complete `main.typ`; no copied template file or separate `config.typ`
 is required:
 
 ```typst
-#import "@local/satz:0.2.1": letter
+#import "@preview/satz:0.2.1": letter
 #show: letter.with(
   sender: (name: "Example Author", street: "Example Street 1", postal-code-city: "12345 Example City"),
   recipient: (name: "Example Recipient", street: "Sample Road 2", postal-code-city: "54321 Sample City"),
@@ -94,7 +94,7 @@ Satz includes an article entry point. Start writing
 immediately after the show rule; a separate template or config file is optional:
 
 ```typst
-#import "@local/satz:0.2.1": article
+#import "@preview/satz:0.2.1": article
 #show: article.with(
   title: [My paper],
   authors: (name: "Example Author", affiliations: (1,)),
@@ -118,7 +118,7 @@ The `config` argument accepts the shared Satz sections (`page`, `typography`,
 `headings`, `colors`, `toc`, and others) plus `article` settings. For example,
 set text and math fonts independently with
 `typography: (font: "STIX Two Text", math-font: "STIX Two Math")`. Shared
-defaults are listed in [the configuration reference](docs/configuration-reference.md)
+defaults are listed in [the configuration reference](https://github.com/kylekahraman/satz/blob/v0.2.1/docs/configuration-reference.md)
 and defined in `defaults.typ`; article-specific defaults are in
 `article/defaults.typ` (two columns, 10pt text, unnumbered headings, and no
 automatic contents by default).
@@ -128,13 +128,13 @@ to fit the column. Add `scope: "parent", placement: top` to span both columns.
 Mixed column/page floats can appear out of numerical order; where order matters,
 try bottom placement for the wide figure, or a deliberate `pagebreak()` before
 it to establish a new page.
-See [the complete article example](examples/article.typ). Native columns are
+See [the complete article example](https://github.com/kylekahraman/satz/blob/v0.2.1/examples/article.typ). Native columns are
 sufficient for this layout; Meander remains an option for custom text flow.
 
 ### Reports and journals
 
 ```typst
-#import "@local/satz:0.2.1": report
+#import "@preview/satz:0.2.1": report
 #show: report.with(config: (
   typography: (font: "Libertinus Serif"),
   lof: (depth: none, compact: true), // Enable a compact List of Figures
@@ -145,7 +145,7 @@ sufficient for this layout; Meander remains an option for custom text flow.
 ```
 
 ```typst
-#import "@local/satz:0.2.1": journal-entry
+#import "@preview/satz:0.2.1": journal-entry
 #show: journal-entry.with(
   title: "Experiment 42",
   date: "2025-03-15",
@@ -172,17 +172,15 @@ sufficient for this layout; Meander remains an option for custom text flow.
 | **guest contract** | `guest-contract(...)` / `gastspielvertrag(...)` | German guest performance contract (§1–8, transport, buy-out, 3 document modes). Output remains German. |
 | **cover** | `cover-page(...)` | Optional generated title page (`layout: "research"` or `"minimal"`) or a composable logo/body/footer cover. No implicit inheritance from the document. |
 
-0.2.0 is published. The manifest identifies 0.2.1 as the development version.
-It requires Typst 0.15.0 or newer. Development examples use `@local/satz:0.2.1`. Once
-0.2.1 is published, use `@preview/satz:0.2.1` for the published package. DFG
+Satz 0.2.1 requires Typst 0.15.0 or newer. DFG
 support is limited to form 53.01 (09/26), NWO support covers only the
 represented profiles, and book support remains experimental. None of these
 imply support for every proposal form or complete LaTeX/KOMA-Script parity.
-See the [release plan](docs/release-0.2.0-plan.md).
+See the [changelog](https://github.com/kylekahraman/satz/blob/v0.2.1/CHANGELOG.md).
 
 ### Canonical English names and compatibility aliases
 
-English names are the documented interface throughout 0.2.0. Existing German
+English names are the documented interface throughout 0.2.1. Existing German
 argument names still normalize to the same templates, so documents written for
 0.1.1 keep working. Nested sender and recipient fields are translated too:
 
@@ -230,7 +228,7 @@ while keeping the selected palette's other colors:
 These appearance options are new in 0.2.0. The book also resolves `accent`,
 `math-font`, and the nested config through this precedence order, so a raw
 argument cannot bypass an explicit nested override. See the
-[configuration reference](docs/configuration-reference.md) for the shared
+[configuration reference](https://github.com/kylekahraman/satz/blob/v0.2.1/docs/configuration-reference.md) for the shared
 defaults and their value contracts.
 
 ### Letters — language and PDF applications
@@ -244,7 +242,7 @@ The postal layout remains the default. For an application sent as a PDF, hide
 the envelope-specific components:
 
 ```typst
-#import "@local/satz:0.2.1": letter
+#import "@preview/satz:0.2.1": letter
 
 #show: letter.with(
   sender: (name: "Your Name", email: "you@example.org", website: "example.org"),
@@ -302,7 +300,7 @@ aligns the title block left and adds a vertical accent rule. Use
 `layout: "minimal"` for a centered, spare title page.
 
 ```typst
-#import "@local/satz:0.2.1": cover-page
+#import "@preview/satz:0.2.1": cover-page
 
 #cover-page(
   title: [MEG Connectivity Analysis in #box[Non-Conscious] Working Memory],
@@ -391,7 +389,7 @@ Available sections (see the exported `defaults` dictionary for every shared key)
 To inspect the shared config beside the templates in your editor, use one namespace import and hover `satz.defaults`:
 
 ```typst
-#import "@local/satz:0.2.1" as satz
+#import "@preview/satz:0.2.1" as satz
 #show: satz.report.with(config: (captions: (label-weight: "bold")))
 ```
 
@@ -400,7 +398,7 @@ You can also hover `satz.report` for report-specific defaults. The shared config
 Captions default to a regular label in a hanging layout: wrapped lines align
 with the caption text. To bold only the label, set
 `captions: (label-weight: "bold")`; set `hanging: false` separately to make the
-label inline. The full options are in the [configuration reference](docs/configuration-reference.md).
+label inline. The full options are in the [configuration reference](https://github.com/kylekahraman/satz/blob/v0.2.1/docs/configuration-reference.md).
 
 ### Contents, figure lists, and table lists
 
@@ -433,7 +431,7 @@ A bare `table(...)` is a layout element with no caption to list. For a short
 table-list caption, use `satz-figure(..., kind: table, caption: [...],
 short-caption: [...])`. Compact lists retain the actual figure/table numbering
 and page format, including Roman numerals. See [the complete outline
-example](examples/outline.typ).
+example](https://github.com/kylekahraman/satz/blob/v0.2.1/examples/outline.typ).
 
 Bullet and numbered lists use `typography.list-spacing`, a fraction of the
 calculated body baseline distance. Its default `0.5` adds half a line between
@@ -451,7 +449,7 @@ The cover themes are also available as document palettes: `neutral`, `slate`,
 `slate` theme preserves the former blue-gray shared palette.
 
 ```typst
-#import "@local/satz:0.2.1": report
+#import "@preview/satz:0.2.1": report
 #show: report.with(theme: "soft-jade")
 ```
 
@@ -497,7 +495,7 @@ Satz 0.2.0 defaults to shared KOMA-Script heading spacing.
 It translates baseline skips using the actual font metrics, including stacked
 and wrapped headings. Explicit per-level gaps remain available; set
 `headings.spacing: "native"` to opt out. See the
-[shared spacing guide](docs/heading-spacing.md). Existing documents can reflow.
+[shared spacing guide](https://github.com/kylekahraman/satz/blob/v0.2.1/docs/heading-spacing.md). Existing documents can reflow.
 
 Paragraphs default to `paragraph-spacing: 1.2em` and `first-line-indent: false`.
 For an explicit baseline-to-baseline line-spacing multiple, use
@@ -540,7 +538,7 @@ Satz 0.2.0 applies `tables.font-size` (default `10pt`) and
 `tables.inset` (default `(x: 8pt, y: 4pt)`) to native tables. These existing keys
 were previously ignored, so the corrected font size can change wrapping and
 pagination. Explicit rules inside an individual table still override them.
-See the [research workbook migration](docs/workbook-migration.md) for the
+See the [research workbook migration](https://github.com/kylekahraman/satz/blob/v0.2.1/docs/workbook-migration.md) for the
 multi-page table and diagram findings.
 
 ### Running headers
@@ -549,7 +547,7 @@ Two-sided reports and theses use
 [`hydra:0.6.3`](https://typst.app/universe/package/hydra/) for heading selection:
 
 ```typst
-#import "@local/satz:0.2.1": report
+#import "@preview/satz:0.2.1": report
 #show: report.with(config: (page: (binding: left, headers: true)))
 ```
 
@@ -572,7 +570,7 @@ Satz exports the pinned
 Keep one list of term definitions and install its show rule before the report:
 
 ```typst
-#import "@local/satz:0.2.1": report, glossarium
+#import "@preview/satz:0.2.1": report, glossarium
 #show: glossarium.make-glossary
 #show: report
 
@@ -593,14 +591,14 @@ hidden by default; pass `show-all: true` to print them too. Glossarium setup is
 optional and its upstream API remains available under the namespace. Importing
 satz downloads the package if it is missing; ordinary documents need no glossary
 configuration. See
-[the complete example](examples/glossary.typ), including ordinary figures,
+[the complete example](https://github.com/kylekahraman/satz/blob/v0.2.1/examples/glossary.typ), including ordinary figures,
 tables, and short/long captions. Avoid broad `show figure` transformations when
 using Glossarium: it uses a special figure kind internally.
 
 For long captions use `satz-figure` — long text under the figure, short title in the List of Figures (or `short-caption: []` for compact):
 
 ```typst
-#import "@local/satz:0.2.1": satz-figure
+#import "@preview/satz:0.2.1": satz-figure
 #satz-figure(image("plot.png"), caption: [Very long ...], short-caption: [Short title])
 ```
 
@@ -613,9 +611,9 @@ write with ordinary headings. `book-contents`, `book-mainmatter`,
 components add worked examples, analysis prompts, and exercises with answer
 grids. Books can use alternating running titles at the bottom, continuous
 page numbering through back matter, an optional EPUB cover image, and a fresh
-two-column index via `book-index`. See [the complete example](examples/book.typ) and
-[the API and layout guide](docs/book-api.md). Its source-PDF measurements and
-remaining parity gaps are in [the workbook comparison](docs/book-workbook-parity.md).
+two-column index via `book-index`. See [the complete example](https://github.com/kylekahraman/satz/blob/v0.2.1/examples/book.typ) and
+[the API and layout guide](https://github.com/kylekahraman/satz/blob/v0.2.1/docs/book-api.md). Its source-PDF measurements and
+remaining parity gaps are in [the workbook comparison](https://github.com/kylekahraman/satz/blob/v0.2.1/docs/book-workbook-parity.md).
 The RSA workbook specimen and rebuild instructions live next to its source book,
 outside this repository; its source PDF and personal details are not included
 in the package.
@@ -627,7 +625,7 @@ in Satz. It draws a labeled empty box using native
 Typst, with no additional dependency:
 
 ```typst
-#import "@local/satz:0.2.1": placeholder
+#import "@preview/satz:0.2.1": placeholder
 
 #figure(
   placeholder(width: 80%, height: 4cm, label: [Planned result plot]),
@@ -641,22 +639,22 @@ See @fig:planned.
 “Placeholder”. It also works inside `satz-figure` for short/long captions. The
 box itself adds no caption, numbering, or outline entry; the surrounding figure
 provides those. An optional `config` supplies satz color/caption-style overrides.
-See [the complete report example](examples/placeholders.typ).
+See [the complete report example](https://github.com/kylekahraman/satz/blob/v0.2.1/examples/placeholders.typ).
 
 ## License
 
 MIT
 
 
-### Scientific tables and callouts (unreleased)
+### Scientific tables and callouts
 
-The development version exports `scientific-table` and `callout`. A scientific
+Satz exports `scientific-table` and `callout`. A scientific
 table has explicit column headings, stronger top/bottom rules and a thinner
 header rule. Headings and boundary rules repeat across page breaks. Native
 cells, alignment and group separators remain available:
 
 ```typst
-#import "@local/satz:0.2.1": scientific-table, callout
+#import "@preview/satz:0.2.1": scientific-table, callout
 
 #scientific-table(
   columns: (1fr, auto),
@@ -682,27 +680,26 @@ The table helper uses `tables.font-size`, `tables.inset` and `tables.stroke`
 (the thin rule; boundary rules are 1.6 times thicker). Native table arguments
 such as `inset:` can override the helper's padding locally.
 
-See the [complete table example](examples/scientific-table.typ),
-[heading and paragraph guide](docs/typography.md), and
-[research report parity audit](docs/report-parity-audit.md).
+See the [complete table example](https://github.com/kylekahraman/satz/blob/v0.2.1/examples/scientific-table.typ),
+[heading and paragraph guide](https://github.com/kylekahraman/satz/blob/v0.2.1/docs/typography.md), and
+[research report parity audit](https://github.com/kylekahraman/satz/blob/v0.2.1/docs/report-parity-audit.md).
 `headings.h1-above` through `h4-below` accept explicit block gaps;
 `auto` selects the measured KOMA default. The audit lists remaining differences:
 Satz does **not** yet claim complete LaTeX/KOMA parity.
-[Unreleased changes](CHANGELOG.md) are prepared for 0.2.1.
-The previous version, 0.2.0, is published.
+See [changes in 0.2.1](https://github.com/kylekahraman/satz/blob/v0.2.1/CHANGELOG.md).
 
-### Report numbering, captions and fonts (unreleased)
+### Report numbering, captions and fonts
 
 Use `#show: scientific-tables` for scientific table figures with top captions;
 pass `breakable: true` only when the enclosing figure should split across pages.
 Related native tables can share one figure and caption. See the
-[table guide](docs/scientific-tables.md).
+[table guide](https://github.com/kylekahraman/satz/blob/v0.2.1/docs/scientific-tables.md).
 
 Use `chapter-numbering(chapter: 2)[...]` around a chapter to reset figure,
 table and equation counters while retaining correct prefixes in references
 from other chapters. `appendix: true` selects letter prefixes. This leaves
 heading numbering and page breaks to the document; see the
-[numbering guide](docs/chapter-numbering.md).
+[numbering guide](https://github.com/kylekahraman/satz/blob/v0.2.1/docs/chapter-numbering.md).
 
 Use `unnumbered-heading(level: 1)[References]` for a heading that keeps Satz's
 normal style but has no number. It remains in the table of contents by
@@ -719,36 +716,36 @@ Configuration adds `typography.heading-font`, `typography.math-font` and
 `captions.hanging` (true by default),
 `captions.hanging` (true by default),
 and opt-in `headings.h1-pagebreak`. Callouts accept an attached `title:`.
-The [research report audit](docs/report-parity-audit.md) records what was
-visually verified and what still differs from LaTeX. These APIs are unreleased.
+The [research report audit](https://github.com/kylekahraman/satz/blob/v0.2.1/docs/report-parity-audit.md) records what was
+visually verified and what still differs from LaTeX.
 
-### Research and grant proposals (unreleased)
+### Research and grant proposals
 
-Start from the complete [English DFG form](dfg-proposal/example.typ) or
-[German DFG form](dfg-proposal/example-de.typ). The 09/26 layout uses Arial,
+Start from the complete [English DFG form](https://github.com/kylekahraman/satz/blob/v0.2.1/dfg-proposal/example.typ) or
+[German DFG form](https://github.com/kylekahraman/satz/blob/v0.2.1/dfg-proposal/example-de.typ). The 09/26 layout uses Arial,
 four numbered heading levels, and separately checked 17/8-page parts. Insert
 `dfg-supplement()` before section 4 to restart the header at page 1 of max. 8.
 For a proposal with your own structure, use `research-proposal` (also
-`project-proposal`); see [the example](proposal/example.typ). Both can use
+`project-proposal`); see [the example](https://github.com/kylekahraman/satz/blob/v0.2.1/proposal/example.typ). Both can use
 `proposal-budget` for exact euro-cent calculations. Add `proposal-gantt` for
 monthly/quarterly schedules and `work-package` for numbered summaries with
-references. See the [planning guide](docs/proposal-planning.md) and
-[complete example](examples/proposal-planning.typ).
+references. See the [planning guide](https://github.com/kylekahraman/satz/blob/v0.2.1/docs/proposal-planning.md) and
+[complete example](https://github.com/kylekahraman/satz/blob/v0.2.1/examples/proposal-planning.typ).
 
-The [proposal guide](docs/proposals.md) covers imports, bibliography sizing,
+The [proposal guide](https://github.com/kylekahraman/satz/blob/v0.2.1/docs/proposals.md) covers imports, bibliography sizing,
 budgets, verification and scope. DFG support here covers form 53.01 project
 descriptions; other DFG forms are future work. NWO Veni, Vidi and Vici now
-have 2026 profiles and starters; see the [NWO guide](docs/nwo-proposals.md)
+have 2026 profiles and starters; see the [NWO guide](https://github.com/kylekahraman/satz/blob/v0.2.1/docs/nwo-proposals.md)
 for the 15 represented scheme/domain/stage combinations and remaining gaps.
 
-### Journal setup and appearance (unreleased)
+### Journal setup and appearance
 
-The [journal starter guide](docs/journal-starter.md) covers a ready-to-edit
+The [journal starter guide](https://github.com/kylekahraman/satz/blob/v0.2.1/docs/journal-starter.md) covers a ready-to-edit
 project for VS Code and Tinymist on Windows, macOS and Linux. The optional
 standalone `journal` command creates entries and opens your editor; users need
 no Python, Node, Go, Bash or Make. Cover identity, layout, paper and palette live in one config.
 
 Use `theme:` on journal entries and indexes, or the reusable `theme-config`
-helper for other templates. The [journal theme guide](docs/journal-themes.md)
+helper for other templates. The [journal theme guide](https://github.com/kylekahraman/satz/blob/v0.2.1/docs/journal-themes.md)
 explains the seven palettes and keeping config as minimal overrides so updated
 Satz defaults can take effect.

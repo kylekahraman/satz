@@ -1,7 +1,6 @@
 # Satz roadmap
 
-Satz 0.2.0 is published. The manifest and current tutorials target the 0.2.1
-development checkout. See the [changelog](CHANGELOG.md),
+The tutorials use published Satz 0.2.0 until Typst Universe accepts 0.2.1. See the [changelog](CHANGELOG.md),
 [0.2.0 release plan](docs/release-0.2.0-plan.md), and
 [roadmap history](docs/archive/roadmap-history.md) for completed work.
 
@@ -10,7 +9,7 @@ development checkout. See the [changelog](CHANGELOG.md),
 Use the [writing checks and architecture review](docs/writing-release.md) to
 decide what blocks release. Keep new templates and redesigns in the backlog.
 
-- [ ] Resolve compatibility for the two removed cover helpers and the classic layout.
+- [x] Preserve both cover helpers and classic custom covers.
 - [ ] Try the writing checks with ordinary documents and record any workarounds.
 
 - [ ] Compile the eight starters from the exact release commit with the

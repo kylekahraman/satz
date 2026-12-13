@@ -20,9 +20,8 @@ the expected result and the workaround, if any.
 | Paste the published letter and invoice starters. | Change sender details using English names. Check address placement and the invoice total in the PDF. |
 | Change a font, page margin and accent color in a report and a journal. | Each documented setting takes effect. The journal index needs the same config passed separately. |
 
-The development cover API removed `research-cover`, `minimal-cover` and the
-`"classic"` layout. For a patch, prefer retaining compatibility and testing old
-calls. Otherwise document the break and plan a minor release. Generated covers
+The staged cover check exercises both 0.2.0 shortcuts and the classic custom
+layout. Generated covers
 use `cover-page(layout: "research", title: [...])` or `layout: "minimal"`.
 For a hand-drawn cover, pass `body: [...]`.
 
