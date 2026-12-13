@@ -5,6 +5,7 @@ import (
 	"bytes"
 	"errors"
 	"fmt"
+	"io"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -1799,5 +1800,117 @@ func TestExecutableJournalWorkflow(t *testing.T) {
 	output, err := cmd.CombinedOutput()
 	if err != nil || !strings.Contains(string(output), "native-test.typ") {
 		t.Fatalf("search entry: %v\n%s", err, output)
+	}
+}
+
+func TestJournalAcceptsRenamedMainFile(t *testing.T) {
+	project := filepath.Join(t.TempDir(), "thesis-journal")
+	if err := os.MkdirAll(filepath.Join(project, "entries"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(project, "journal-style.typ"), []byte("#let journal-entry(body, ..args) = body\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	main := filepath.Join(project, "journal.typ")
+	if err := os.WriteFile(main, []byte("// --- entries ---\n// --- end entries ---\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if !isJournal(project) {
+		t.Fatal("renamed main file is not recognized as a journal")
+	}
+	registration, err := registrationPath(project)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if filepath.Base(registration) != "journal.typ" {
+		t.Fatalf("wrong registration file: %s", registration)
+	}
+	if _, err := createEntry(project, "Renamed main", "notes", "", time.Now()); err != nil {
+		t.Fatal(err)
+	}
+	contents, err := os.ReadFile(main)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(string(contents), `#include "entries/`) {
+		t.Fatalf("entry not added to journal.typ: %s", contents)
+	}
+}
+
+func TestJournalFindsSingleTypstFileWithEndMarker(t *testing.T) {
+	project := filepath.Join(t.TempDir(), "thesis-journal")
+	if err := os.MkdirAll(filepath.Join(project, "entries"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(project, "journal-style.typ"), []byte("x\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(project, "cover.typ"), []byte("= Cover\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	thesis := filepath.Join(project, "thesis.typ")
+	if err := os.WriteFile(thesis, []byte("// --- entries ---\n// --- end entries ---\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	registration, err := registrationPath(project)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if registration != thesis {
+		t.Fatalf("wrong registration file: %s", registration)
+	}
+	if err := os.WriteFile(filepath.Join(project, "second.typ"), []byte("// --- end entries ---\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := registrationPath(project); err == nil || !strings.Contains(err.Error(), "more than one") {
+		t.Fatalf("ambiguous main file not reported: %v", err)
+	}
+}
+
+func TestEditorOffSkipsOpening(t *testing.T) {
+	t.Setenv("JOURNAL_CONFIG_DIR", filepath.Join(t.TempDir(), "config"))
+	if err := setEditorOff(); err != nil {
+		t.Fatal(err)
+	}
+	if off, err := editorOff(); err != nil || !off {
+		t.Fatalf("editorOff = %v, %v", off, err)
+	}
+	explicit, err := chooseEditor(bufio.NewReader(strings.NewReader("")), io.Discard, "code")
+	if err != nil || explicit != "code" {
+		t.Fatalf("explicit editor: %q, %v", explicit, err)
+	}
+	editor, err := chooseEditor(bufio.NewReader(strings.NewReader("")), io.Discard, "")
+	if err != nil || editor != "" {
+		t.Fatalf("chooseEditor with opening off = %q, %v", editor, err)
+	}
+	if err := setEditorPreference("code"); err != nil {
+		t.Fatal(err)
+	}
+	if off, err := editorOff(); err != nil || off {
+		t.Fatalf("setting an editor did not turn opening back on: %v, %v", off, err)
+	}
+}
+
+func TestRenamedStarterKeepsSeparateEntryList(t *testing.T) {
+	project, err := initProject(filepath.Join(t.TempDir(), "project"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	main := filepath.Join(project, "Field notes.typ")
+	if err := os.Rename(filepath.Join(project, "main.typ"), main); err != nil {
+		t.Fatal(err)
+	}
+	if got, err := journalMainFile(project); err != nil || got != main {
+		t.Fatalf("main: %q, %v", got, err)
+	}
+	list := filepath.Join(project, "journal-entries.typ")
+	if got, err := registrationPath(project); err != nil || got != list {
+		t.Fatalf("list: %q, %v", got, err)
+	}
+	if err := os.Remove(main); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := journalMainFile(project); err == nil {
+		t.Fatal("orphaned list became the main file")
 	}
 }

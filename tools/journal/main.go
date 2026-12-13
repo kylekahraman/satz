@@ -37,6 +37,7 @@ type settings struct {
 	Path     string          `json:"path,omitempty"` // Legacy single-journal setting.
 	Journals []journalRecord `json:"journals,omitempty"`
 	Editor   string          `json:"editor,omitempty"`
+	NoEditor bool            `json:"no_editor,omitempty"` // Create entries without opening an editor.
 }
 
 type journalRecord struct {
@@ -159,21 +160,31 @@ func run(args []string) error {
 		return nil
 	case "editor":
 		if len(args) > 2 {
-			return errors.New("usage: journal editor [COMMAND|--clear]")
+			return errors.New("usage: journal editor [COMMAND|--none|--clear]")
 		}
 		if len(args) == 1 {
 			registry, err := loadRegistry()
 			if err != nil {
 				return err
 			}
-			if registry.Editor == "" {
+			switch {
+			case registry.NoEditor:
+				fmt.Println("Editor opening is off; entries open only when you open them.")
+			case registry.Editor == "":
 				fmt.Println("No editor configured; using VISUAL, EDITOR, or VS Code.")
-			} else {
+			default:
 				fmt.Println("Configured editor:", registry.Editor)
 			}
 			return nil
 		}
 		value := args[1]
+		if value == "--none" {
+			if err := setEditorOff(); err != nil {
+				return err
+			}
+			fmt.Println("Editor opening is off; entries are created and left for you to open.")
+			return nil
+		}
 		if value == "--clear" {
 			value = ""
 		}
@@ -233,16 +244,27 @@ func run(args []string) error {
 		if err != nil {
 			return err
 		}
-		opened, err := openEditor(project, target, editor)
+		off, err := editorOff()
 		if err != nil {
-			return fmt.Errorf("could not open editor: %w", err)
+			return err
+		}
+		opened := false
+		if !off {
+			opened, err = openEditor(project, target, editor)
+			if err != nil {
+				return fmt.Errorf("could not open editor: %w", err)
+			}
 		}
 		if !opened {
 			if target == "" {
 				target = project
 			}
 			fmt.Println("Open this path in your editor:", target)
-			fmt.Println("Set an editor with journal editor 'COMMAND', or choose Editor on the home screen.")
+			if off {
+				fmt.Println("Editor opening is off; turn it on with journal editor 'COMMAND'.")
+			} else {
+				fmt.Println("Set an editor with journal editor 'COMMAND', or choose Editor on the home screen.")
+			}
 		}
 		return nil
 	case "entries", "search", "recent":
@@ -280,9 +302,16 @@ func run(args []string) error {
 			if err != nil {
 				return err
 			}
-			opened, err := openEditor(project, entries[0].Path, editor)
+			off, err := editorOff()
 			if err != nil {
 				return err
+			}
+			opened := false
+			if !off {
+				opened, err = openEditor(project, entries[0].Path, editor)
+				if err != nil {
+					return err
+				}
 			}
 			if !opened {
 				fmt.Println("Open this entry in your editor:", entries[0].Path)
@@ -354,7 +383,7 @@ Commands:
   journal rename PATH NAME      Change its name in the journal list
   journal check [PATH]          Check journal setup without changing files
   journal update-satz [PATH]    Update a journal's bundled Satz runtime
-  journal editor [COMMAND]      Show or set editor; --clear uses environment
+  journal editor [COMMAND]      Show or set editor; --none stops opening, --clear uses environment
   journal open [PATH]           Open the journal folder in your editor
   journal template KIND [PATH]  Open an entry template in your editor
   journal template-default KIND [PATH]  Save a separate default template copy
@@ -554,7 +583,7 @@ func updateSatz(path string, check, yes bool) error {
 		return err
 	}
 	if !isJournal(project) {
-		return fmt.Errorf("not a journal project (expected main.typ and entries/): %s", project)
+		return fmt.Errorf("not a journal project (expected main.typ or journal.typ, and entries/): %s", project)
 	}
 	runtimeDir := filepath.Join(project, "_satz")
 	info, err := os.Lstat(runtimeDir)
@@ -671,12 +700,60 @@ func copyEmbeddedDir(source, destination string) error {
 	})
 }
 
+// journalMainFile finds the Typst file that holds the entry includes. New
+// journals use main.typ; a journal whose main file was renamed for its PDF
+// name, such as journal.typ, still works.
+func journalMainFile(project string) (string, error) {
+	var fallback string
+	for _, name := range []string{"main.typ", "journal.typ"} {
+		path := filepath.Join(project, name)
+		data, err := os.ReadFile(path)
+		if err != nil {
+			continue
+		}
+		if countLines(string(data), entriesMarker) == 1 || hasLine(string(data), `#include "journal-entries.typ"`) {
+			return path, nil
+		}
+		if fallback == "" {
+			fallback = path
+		}
+	}
+	if fallback != "" {
+		return fallback, nil
+	}
+	files, err := os.ReadDir(project)
+	if err != nil {
+		return "", err
+	}
+	var marked []string
+	for _, file := range files {
+		if !file.Type().IsRegular() || file.Name() == "journal-entries.typ" || strings.HasPrefix(file.Name(), ".") || !strings.HasSuffix(strings.ToLower(file.Name()), ".typ") {
+			continue
+		}
+		path := filepath.Join(project, file.Name())
+		data, err := os.ReadFile(path)
+		if err != nil {
+			continue
+		}
+		if hasLine(string(data), entriesMarker) || hasLine(string(data), `#include "journal-entries.typ"`) {
+			marked = append(marked, file.Name())
+		}
+	}
+	switch len(marked) {
+	case 0:
+		return "", fmt.Errorf("no main.typ or journal.typ, and no .typ file including journal-entries.typ or containing %q", entriesMarker)
+	case 1:
+		return filepath.Join(project, marked[0]), nil
+	default:
+		return "", fmt.Errorf("more than one possible journal main file: %s", strings.Join(marked, ", "))
+	}
+}
+
 func isJournal(path string) bool {
-	info, err := os.Stat(filepath.Join(path, "main.typ"))
-	if err != nil || info.IsDir() {
+	if _, err := journalMainFile(path); err != nil {
 		return false
 	}
-	info, err = os.Stat(filepath.Join(path, "entries"))
+	info, err := os.Stat(filepath.Join(path, "entries"))
 	return err == nil && info.IsDir()
 }
 
@@ -863,7 +940,34 @@ func setEditorPreference(value string) error {
 		return err
 	}
 	registry.Editor = value
+	registry.NoEditor = false
 	return saveRegistry(registry)
+}
+
+// setEditorOff turns off opening files, so an entry is created and left for
+// the editor the writer opens by hand.
+func setEditorOff() error {
+	lock, err := lockRegistry()
+	if err != nil {
+		return err
+	}
+	defer lock.Close()
+	defer unlockFile(lock)
+	registry, err := loadRegistry()
+	if err != nil {
+		return err
+	}
+	registry.Editor = ""
+	registry.NoEditor = true
+	return saveRegistry(registry)
+}
+
+func editorOff() (bool, error) {
+	registry, err := loadRegistry()
+	if err != nil {
+		return false, err
+	}
+	return registry.NoEditor, nil
 }
 
 func preferredEditor(explicit string) (string, error) {
@@ -894,6 +998,11 @@ func chooseEditor(reader *bufio.Reader, out io.Writer, explicit string) (string,
 	current, err := preferredEditor(explicit)
 	if err != nil || current != "" {
 		return current, err
+	}
+	if off, offErr := editorOff(); offErr != nil {
+		return "", offErr
+	} else if off {
+		return "", nil
 	}
 	automatic := automaticEditor()
 	fmt.Fprintf(out, "\n  Choose an editor for your journal:\n  1  VS Code (code)\n  2  Shell default (%s)\n  3  Enter another command\n  s  Skip opening for now\n", automatic)
@@ -1128,7 +1237,9 @@ func newEntry(path, editor string) error {
 			available := len(registry.Journals) > 0 && isJournal(registry.Journals[0].Path)
 			if available {
 				fmt.Printf("  Current journal: %s\n  %s\n\n", registry.Journals[0].Name, registry.Journals[0].Path)
-				if registry.Editor != "" {
+				if registry.NoEditor {
+					fmt.Print("  Editor: off (e to configure)\n\n")
+				} else if registry.Editor != "" {
 					fmt.Printf("  Editor: %s\n\n", registry.Editor)
 				} else {
 					fmt.Print("  Editor: choose when opening (e to configure)\n\n")
@@ -1163,18 +1274,34 @@ func newEntry(path, editor string) error {
 					fmt.Println("  ", err)
 					continue
 				}
-				if current == "" {
+				off, offErr := editorOff()
+				if offErr != nil {
+					fmt.Println("  ", offErr)
+					continue
+				}
+				switch {
+				case off:
+					fmt.Println("  Editor opening: off")
+				case current == "":
 					fmt.Printf("  Editor: automatic (%s)\n", automaticEditor())
-				} else {
+				default:
 					fmt.Println("  Editor:", current)
 				}
-				fmt.Print("  Editor command (e.g. code, nvim; /clear resets, Enter keeps current): ")
+				fmt.Print("  Editor command (e.g. code, nvim; none stops opening, /clear resets, Enter keeps current): ")
 				command, err := readPromptLine(reader)
 				command = strings.TrimSpace(command)
 				if err != nil && command == "" {
 					return errCancelled
 				}
 				if command == "" || command == "/cancel" {
+					continue
+				}
+				if command == "none" || command == "off" || command == "/none" || command == "/off" {
+					if err := setEditorOff(); err != nil {
+						fmt.Println("  ", err)
+					} else {
+						fmt.Println("  Editor opening is off.")
+					}
 					continue
 				}
 				if command == "/clear" {
@@ -1287,6 +1414,14 @@ entry:
 	fmt.Println("Created", entry)
 	if err := rememberProject(project); err != nil {
 		fmt.Fprintln(os.Stderr, "Entry saved, but could not update recent journal:", err)
+	}
+	off, offErr := editorOff()
+	if offErr != nil {
+		return fmt.Errorf("entry saved at %s, but editor setting could not be read: %w", entry, offErr)
+	}
+	if off && editor == "" {
+		fmt.Println("Editor opening is off; open the entry when you want.")
+		return nil
 	}
 	if interactiveTerminal(os.Stdout) {
 		editor, err = chooseEditor(reader, os.Stdout, editor)
@@ -1526,7 +1661,7 @@ func chooseJournalWithChoice(reader *bufio.Reader, out io.Writer, manage, detail
 				return "", err
 			}
 			if _, err := registrationPath(path); err != nil {
-				return "", fmt.Errorf("cannot connect journal: %w\n  Existing journals need main.typ, entries/, journal-style.typ, and an entry-list marker. See the journal starter guide for compatible projects", err)
+				return "", fmt.Errorf("cannot connect journal: %w\n  Existing journals need main.typ or journal.typ, entries/, journal-style.typ, and an entry-list marker. See the journal starter guide for compatible projects", err)
 			}
 			if err := rememberProject(path); err != nil {
 				return "", err
@@ -1891,7 +2026,10 @@ func safeComponent(value string) string {
 }
 
 func registrationPath(project string) (string, error) {
-	main := filepath.Join(project, "main.typ")
+	main, err := journalMainFile(project)
+	if err != nil {
+		return "", fmt.Errorf("not a journal project: %w", err)
+	}
 	mainBytes, err := os.ReadFile(main)
 	if err != nil {
 		return "", fmt.Errorf("not a journal project: %w", err)
@@ -1958,7 +2096,7 @@ func createEntry(project, title, kind, keywords string, date time.Time) (string,
 		return "", err
 	}
 	if !isJournal(project) {
-		return "", fmt.Errorf("not a journal project (expected main.typ and entries/): %s", project)
+		return "", fmt.Errorf("not a journal project (expected main.typ or journal.typ, and entries/): %s", project)
 	}
 	lock, err := os.OpenFile(filepath.Join(project, ".satz-journal.lock"), os.O_CREATE|os.O_RDWR, 0o600)
 	if err != nil {
@@ -2087,7 +2225,12 @@ func validateTemplate(project, kind, content string) error {
 		}
 		wrapperPath := wrapper.Name()
 		defer os.Remove(wrapperPath)
-		content := "#include \"main.typ\"\n#include \"entries/" + filepath.Base(sourcePath) + "\"\n"
+		main, mainErr := journalMainFile(project)
+		if mainErr != nil {
+			wrapper.Close()
+			return fmt.Errorf("cannot locate journal main file: %w", mainErr)
+		}
+		content := "#include " + typstString(filepath.Base(main)) + "\n#include " + typstString("entries/"+filepath.Base(sourcePath)) + "\n"
 		if _, createErr = io.WriteString(wrapper, content); createErr != nil {
 			wrapper.Close()
 			return createErr
