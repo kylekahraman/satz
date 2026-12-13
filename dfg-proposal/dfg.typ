@@ -111,8 +111,13 @@
 ///
 /// **Typography (`typography`)**
 /// - `font` (font name; `"Libertinus Serif"`): body text typeface.
+/// - `heading-font` (font name or `auto`; `auto`): heading typeface. `auto`
+///   uses the body font. Heading sizes still come from `headings`.
 /// - `math-font` (font name or `auto`; `auto`): math typeface. `auto` leaves
 ///   math font selection to Typst.
+/// - `math-scale` (positive number; `1`): size factor for math content, for
+///   example `1.08` next to a body font with a larger x-height. Equation
+///   numbers scale with the content.
 /// - `mono-font` (font name or `auto`; `auto`): monospace typeface. `auto`
 ///   leaves raw text in Typst's native style.
 /// - `size` (length; `11pt`): body text size.

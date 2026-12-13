@@ -6,6 +6,9 @@ indents and suppress extra before-spacing when consecutive. Use configuration
 rather than manual `v()` around individual headings. See the
 [shared spacing policy](heading-spacing.md) for formulas and compatibility.
 
+Font families, mixed stacks, and x-height matching are covered in the
+[typefaces guide](site/guides/typography-and-fonts.md).
+
 ## Shared defaults and document calibration
 
 | Level | Size | KOMA before / after skip |

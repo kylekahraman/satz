@@ -30,6 +30,7 @@ export default defineConfig({
       { label: 'Guides', items: [
         { slug: 'guides/figures-and-tables' },
         { slug: 'guides/layouts' },
+        { slug: 'guides/typography-and-fonts' },
         { slug: 'guides/troubleshooting' },
         { slug: 'guides/development' },
       ] },

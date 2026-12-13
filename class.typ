@@ -171,7 +171,12 @@
   // --- Paragraph ---
   // Omit auto to retain Typst's native mathematical typeface and local rules.
   let math-typeface = if c.typography.math-font == auto { (:) } else { (font: c.typography.math-font) }
-  show math.equation: set text(..math-typeface)
+  let math-scale = c.typography.math-scale
+  assert(
+    (type(math-scale) == int or type(math-scale) == float) and math-scale > 0,
+    message: "typography.math-scale must be a positive number such as 1.08.",
+  )
+  show math.equation: set text(..math-typeface, size: math-scale * 1em)
   let mono-typeface = if c.typography.mono-font == auto { (:) } else { (font: c.typography.mono-font) }
   show raw: set text(..mono-typeface)
 
@@ -215,6 +220,8 @@
   // Style the heading's own block rather than nesting a second heading block.
   // Native above-spacing, page-start trimming, and stickiness remain intact.
   show heading: set text(hyphenate: c.headings.hyphenate)
+  let heading-typeface = if c.typography.heading-font == auto { (:) } else { (font: c.typography.heading-font) }
+  show heading: set text(..heading-typeface)
   show heading: set par(justify: false)
   show heading.where(level: 1): set text(size: c.headings.h1-size, fill: c.colors.brand-primary, weight: "bold")
   show heading.where(level: 2): set text(size: c.headings.h2-size, fill: c.colors.brand-primary, weight: "bold")
@@ -494,8 +501,13 @@
 ///
 /// **Typography (`typography`)**
 /// - `font` (font name; `"Libertinus Serif"`): body text typeface.
+/// - `heading-font` (font name or `auto`; `auto`): heading typeface. `auto`
+///   uses the body font. Heading sizes still come from `headings`.
 /// - `math-font` (font name or `auto`; `auto`): math typeface. `auto` leaves
 ///   math font selection to Typst.
+/// - `math-scale` (positive number; `1`): size factor for math content, for
+///   example `1.08` next to a body font with a larger x-height. Equation
+///   numbers scale with the content.
 /// - `mono-font` (font name or `auto`; `auto`): monospace typeface. `auto`
 ///   leaves raw text in Typst's native style.
 /// - `size` (length; `11pt`): body text size.

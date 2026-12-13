@@ -712,8 +712,10 @@ around the appendix headings and reset the heading counter to zero. The
 appendix titles then display A, B, C, with subsections A.1, A.2, B.1, etc.
 Keep appendix titles themselves free of repeated “Appendix A” wording.
 
-Configuration adds `typography.math-font` and `typography.mono-font`
-(both default to `auto`), `captions.alignment`, `captions.label-weight`,
+Configuration adds `typography.heading-font`, `typography.math-font` and
+`typography.mono-font` (all default to `auto`), `typography.math-scale`
+(default `1`, for matching a math font with a different x-height),
+`captions.alignment`, `captions.label-weight`,
 `captions.hanging` (true by default),
 `captions.hanging` (true by default),
 and opt-in `headings.h1-pagebreak`. Callouts accept an attached `title:`.

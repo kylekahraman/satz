@@ -30,7 +30,9 @@ Typst color values. `auto` delegates a choice or policy to the template;
 | `page.columns` | positive integer | `1` | Number of page columns where the template supports columns. |
 | `page.column-gutter` | length | `5mm` | Gap between columns. |
 | `typography.font` | font family name | `"Libertinus Serif"` | Main text family. Font must be installed or embedded by the runtime. |
+| `typography.heading-font` | font family name or `auto` | `auto` | Heading family. `auto` uses `typography.font`, which keeps body and headings in one system. Heading sizes still come from `headings`. |
 | `typography.math-font` | font family name or `auto` | `auto` | Math typeface; `auto` retains Typst's native selection. |
+| `typography.math-scale` | positive number | `1` | Size factor for math content, applied as a multiple of the body size. Use it to match a math font with a smaller x-height to the body, for example `1.08` for STIX Two Math next to IBM Plex. Equation numbers scale with the content. |
 | `typography.mono-font` | font family name or `auto` | `auto` | Monospaced typeface; `auto` retains Typst's native raw-text style. |
 | `typography.size` | length | `11pt` | Main text size. |
 | `typography.line-spacing` | positive number or `none` | `none` | Optional baseline-to-baseline distance as a multiple of the body font size (for example `1.5`). Uses the selected font metrics and overrides `typography.leading`. |

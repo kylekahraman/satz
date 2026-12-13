@@ -22,7 +22,7 @@ Select a field to jump to its type, default, and effect. Template-specific overr
 
 **page:** [`page.paper`](#page-paper), [`page.margin`](#page-margin), [`page.binding`](#page-binding), [`page.binding-correction`](#page-binding-correction), [`page.headers`](#page-headers), [`page.columns`](#page-columns), [`page.column-gutter`](#page-column-gutter)
 
-**typography:** [`typography.font`](#typography-font), [`typography.math-font`](#typography-math-font), [`typography.mono-font`](#typography-mono-font), [`typography.size`](#typography-size), [`typography.line-spacing`](#typography-line-spacing), [`typography.leading`](#typography-leading), [`typography.list-spacing`](#typography-list-spacing), [`typography.paragraph-spacing`](#typography-paragraph-spacing), [`typography.first-line-indent`](#typography-first-line-indent), [`typography.hyphenate`](#typography-hyphenate), [`typography.justify`](#typography-justify)
+**typography:** [`typography.font`](#typography-font), [`typography.heading-font`](#typography-heading-font), [`typography.math-font`](#typography-math-font), [`typography.math-scale`](#typography-math-scale), [`typography.mono-font`](#typography-mono-font), [`typography.size`](#typography-size), [`typography.line-spacing`](#typography-line-spacing), [`typography.leading`](#typography-leading), [`typography.list-spacing`](#typography-list-spacing), [`typography.paragraph-spacing`](#typography-paragraph-spacing), [`typography.first-line-indent`](#typography-first-line-indent), [`typography.hyphenate`](#typography-hyphenate), [`typography.justify`](#typography-justify)
 
 **headings:** [`headings.numbering`](#headings-numbering), [`headings.hyphenate`](#headings-hyphenate), [`headings.h1-pagebreak`](#headings-h1-pagebreak), [`headings.spacing`](#headings-spacing)
 
@@ -73,7 +73,9 @@ Typst color values. `auto` delegates a choice or policy to the template;
 | <span id="page-column-gutter"></span>`page.column-gutter` | length | `5mm` | Gap between columns. |
 | <span id="page-header-ascent"></span>`page.header-ascent` | length | `24.442pt` in DFG | Extra ascent reserved for the DFG running header. Only used by `dfg-proposal`. |
 | <span id="typography-font"></span>`typography.font` | font family name | `"Libertinus Serif"` | Main text family. Font must be installed or embedded by the runtime. |
+| <span id="typography-heading-font"></span>`typography.heading-font` | font family name or `auto` | `auto` | Heading family. `auto` uses `typography.font`, which keeps body and headings in one system. Heading sizes still come from `headings`. |
 | <span id="typography-math-font"></span>`typography.math-font` | font family name or `auto` | `auto` | Math typeface; `auto` retains Typst's native selection. |
+| <span id="typography-math-scale"></span>`typography.math-scale` | positive number | `1` | Size factor for math content, applied as a multiple of the body size. Use it to match a math font with a smaller x-height to the body, for example `1.08` for STIX Two Math next to IBM Plex. Equation numbers scale with the content. |
 | <span id="typography-mono-font"></span>`typography.mono-font` | font family name or `auto` | `auto` | Monospaced typeface; `auto` retains Typst's native raw-text style. |
 | <span id="typography-size"></span>`typography.size` | length | `11pt` | Main text size. |
 | <span id="typography-line-spacing"></span>`typography.line-spacing` | positive number or `none` | `none` | Optional baseline-to-baseline distance as a multiple of the body font size (for example `1.5`). Uses the selected font metrics and overrides `typography.leading`. |

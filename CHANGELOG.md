@@ -2,6 +2,10 @@
 
 ## Unreleased — work toward 0.2.1
 
+- Add `typography.heading-font` for a heading family that differs from the body
+  font, and `typography.math-scale` for matching a math font with a smaller
+  x-height. See the new [typefaces guide](docs/site/guides/typography-and-fonts.md).
+
 - Collapse the cover API to one name. `cover-page` accepts `layout: "research"`
   (default, left-aligned with an accent rule) or `"minimal"` (centered), and
   `body:` replaces the former classic slot cover. `research-cover` and

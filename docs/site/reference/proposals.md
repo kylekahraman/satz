@@ -59,8 +59,9 @@ numbers from page 1.
     `left`/`right`; default `none`), `binding-correction` (length; `0pt`),
     `headers` (bool; `false`), `columns` (positive integer; `1`),
     `column-gutter` (length; `5mm`).
-  - `typography`: `font` (name; `"Libertinus Serif"`), `math-font` and
-    `mono-font` (name or `auto`; `auto`), `size` (length; `11pt`),
+  - `typography`: `font` (name; `"Libertinus Serif"`), `heading-font`,
+    `math-font` and `mono-font` (name or `auto`; `auto`), `math-scale`
+    (positive number; `1`), `size` (length; `11pt`),
     `line-spacing` (positive baseline multiple or `none`; `none`),
     `leading` (length; `0.65em`), `paragraph-spacing` (length; proposal
     default `0.7em`), `first-line-indent` (bool; `false`), `hyphenate`
@@ -137,7 +138,8 @@ project-oriented name.
   `page.margin` (edge lengths; 25mm each), `binding` (`none`, `left`,
   `right`), `binding-correction` (0pt), `headers` (false), `columns` (1),
   and `column-gutter` (5mm); `typography.font` (`"Libertinus Serif"`),
-  `math-font`/`mono-font` (`auto` or font name; `auto`), `size` (11pt),
+  `heading-font`/`math-font`/`mono-font` (`auto` or font name; `auto`),
+  `math-scale` (positive number; `1`), `size` (11pt),
   `line-spacing` (positive baseline multiple or `none`; `none`), `leading`
   (0.65em), `list-spacing` (non-negative number; `0.5`, extra list-item gap
   as a fraction of calculated body baseline distance, following line-spacing
