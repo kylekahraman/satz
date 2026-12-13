@@ -1,5 +1,6 @@
 """Stage the manifest-selected package tree and compile representative starters."""
 from pathlib import Path, PurePosixPath
+import re
 import shutil
 import subprocess
 import tempfile
@@ -95,6 +96,16 @@ Configuration marker.
 Proposal body.
 ''',
         }
+        # Test each README block independently, as the Universe checker does.
+        preview = packages / "preview" / manifest["name"] / version
+        preview.parent.mkdir(parents=True)
+        shutil.copytree(package_dir, preview)
+        readme = (preview / "README.md").read_text()
+        examples = re.findall(r"^```typst\n(.*?)^```", readme, re.M | re.S)
+        assert examples, "No README examples found"
+        for index, code in enumerate(examples, 1):
+            starters[f"readme-{index}"] = code
+
         for name, source in starters.items():
             path = project / f"{name}.typ"
             path.write_text(source)
