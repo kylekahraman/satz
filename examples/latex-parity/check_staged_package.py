@@ -74,8 +74,12 @@ Letter body.
 #show: invoice.with(items: ((description: "Work", quantity: 1, unit-price: 10),), qr: false)
 Invoice body.
 ''',
-            "cover": f'''#import "@local/{manifest['name']}:{version}": cover-page
-#cover-page(layout: "minimal", title: "Candidate cover")
+            "cover": f'''#import "@local/{manifest['name']}:{version}": cover-page, research-cover, minimal-cover
+#cover-page(title: "Candidate cover")
+#cover-page(layout: "classic", body: [Custom])
+#cover-page(body: [Default slots])
+#research-cover(title: "Research")
+#minimal-cover(title: "Minimal")
 ''',
             "configuration": f'''#import "@local/{manifest['name']}:{version}": custom
 #show: custom.with(config: (

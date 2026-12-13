@@ -169,7 +169,7 @@ I choose the structure and content.
   body: none,
   footer: none,
   footer-left: none,
-  layout: "research",
+  layout: auto,
   theme: "neutral",
   title: none,
   subtitle: none,
@@ -230,7 +230,7 @@ ignored. Known config groups are validated for misspelled keys.
 - footer (content, none): optional bottom-center content
 - footer-left (content, none): optional bottom-left content; replaces
   `supervisors`
-- layout (str): `"research"` (default) or `"minimal"`
+- layout (str, auto): `auto` chooses `"research"` for titles and `"classic"` for custom bodies. Use `"minimal"` for centered titles.
 - theme (str): `neutral` (default), `slate`, `soft-jade`, `soft-slate`,
   `warm-editorial`, `plum`, or `soft-rose`
 - config (dictionary): partial nested overrides merged after cover defaults and
