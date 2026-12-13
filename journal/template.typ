@@ -564,7 +564,7 @@
 
     let month-changed = month-name != current-month or year != current-year
     if month-changed {
-      if previous-date != none { v(0.9em) }
+      if previous-date != none { v(1.4em) }
       current-month = month-name
       current-year = year
       let heading-text = if multi-year {
@@ -573,7 +573,7 @@
         [#month-name]
       }
       text(fill: c.colors.brand-primary, weight: "bold", size: 13pt)[#heading-text]
-      v(0.2em)
+      v(0.05em)
     }
 
     if previous-date != none and not month-changed {
