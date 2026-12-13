@@ -5,12 +5,24 @@
 #import "../themes.typ": theme-config
 #import "defaults.typ": defaults as report-defaults
 
-/// A report document class.
+/// A report with numbered headings and page numbers.
+///
+/// Start with `#show: report.with()`. Add settings only as you need them.
+/// This example adds a contents page and changes the body size:
+///
+/// ```example
+/// #show: report.with(config: (
+///   toc: (depth: 2),
+///   typography: (size: 12pt),
+/// ))
+/// = Introduction
+/// Write your first paragraph here.
+/// ```
 ///
 /// - body (content): your text
 /// - config (dictionary): partial nested overrides; nested dictionaries merge recursively.
 ///   Template defaults: Defaults to `theme: "neutral"`, `figures.placement: auto`, and `toc.depth`, `lof.depth`, `lot.depth: 0` (no automatic lists); set a depth to `none` to enable that list. Other appearance defaults come from the shared document class. Set `figures.placement: none` to keep figures in source order. `theme: none` skips a named palette and uses shared defaults.
-///   Report defaults to figures.placement: auto. Set it to none for source order. The report does not use journal.*, callouts.*, or all table and color fields; pass component settings directly to the component.
+///   The report does not use journal.*, callouts.*, or all table and color fields; pass component settings directly to the component.
 ///   The following values are the shared baseline; template defaults above override them.
 ///
 /// Every key below is nested under its group, for example
@@ -194,26 +206,10 @@
 /// For details about which templates consume each key and for template-specific
 /// overrides, see the versioned configuration reference.
 ///
-/// - theme (str): palette applied before `config`, so explicit `config.colors`
+/// - theme (str, none): palette applied before `config`, so explicit `config.colors`
 ///   values take precedence. Choices: `neutral` (default), `slate`, `soft-jade`,
 ///   `soft-slate`, `warm-editorial`, `plum`, `soft-rose`; `none` skips the
 ///   named palette.
-///
-/// ```example
-/// #show: report.with(
-///   theme: "neutral",
-///   config: (
-///     page: (paper: "a4", margin: (x: 2.5cm, y: 2.5cm)),
-///     typography: (font: "Libertinus Serif", math-font: auto, size: 11pt),
-///     headings: (h1-size: 14pt),
-///     page-footer: (weight: "regular"),
-///     links: (url-color: blue),
-///     colors: (brand-primary: navy),
-///   ),
-/// )
-/// = Introduction
-/// #lorem(100)
-/// ```
 #let report(body, config: (:), theme: report-defaults.theme) = {
   let config = merge(report-defaults, config)
   document-class(kind: "report", config: theme-config(theme, config: config), body)

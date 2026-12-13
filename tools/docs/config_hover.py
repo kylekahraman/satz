@@ -11,11 +11,11 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[2]
 TARGETS = {
-    ('report/template.typ', 'report'): ('report', 'Report defaults to figures.placement: auto. Set it to none for source order. The report does not use journal.*, callouts.*, or all table and color fields; pass component settings directly to the component.'),
+    ('report/template.typ', 'report'): ('report', 'The report does not use journal.*, callouts.*, or all table and color fields; pass component settings directly to the component.'),
     ('article/template.typ', 'article'): ('article', 'Article-specific layout settings are in the article group. Settings for disabled contents and lists do not create those lists.'),
     ('book/template.typ', 'book'): ('book', 'Direct style arguments can be overridden by config. book.running-headers overrides the running-headers argument; book also accepts headings.h1-number-size.'),
     ('journal/template.typ', 'journal-entry'): ('journal-entry', 'Journal entries do not create a contents page or figure/table lists. Pass callout settings directly to the callout component.'),
-    ('journal/template.typ', 'journal-index'): ('journal-index', 'The index uses page.paper, page.margin, typography.font, typography.size, colors.bg-paper, colors.text-main and colors.brand-primary. Other recognized fields are validated but do not affect its layout.'),
+    # journal-index documents its seven consumed settings directly.
     ('class.typ', 'custom'): ('custom', 'The selected kind controls front matter, heading numbering, links and bibliography behavior.'),
     ('dfg-proposal/dfg.typ', 'dfg-proposal'): ('dfg-proposal', 'The DFG preset also accepts page.header-ascent and decorative.list-indent, list-body-indent, list-spacing and list-block-spacing. Explicit config overrides the form preset.'),
     ('nwo-proposal/template.typ', 'nwo-proposal'): ('nwo-proposal', 'NWO supports page.header-ascent. Profile typography varies with the selected scheme and stage; explicit config overrides profile values.'),
