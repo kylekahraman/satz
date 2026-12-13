@@ -96,7 +96,7 @@ Typst color values. `auto` delegates a choice or policy to the template;
 | <span id="journal-header-below"></span>`journal.header-below` | length | `1.5em` | Gap between the complete entry header/date and notes. Journal only. |
 | <span id="journal-running-gutter"></span>`journal.running-gutter` | length | `1em` | Gap between running-header columns. Journal only. |
 | <span id="journal-running-leading"></span>`journal.running-leading` | length | `0.35em` | Line gap in a multi-line running header. Journal only. |
-| <span id="journal-running-header-size"></span>`journal.running-header-size` | length | `9pt` | Running-header text size. Journal only. |
+| <span id="journal-running-header-size"></span>`journal.running-header-size` | length | `9pt` | Reserved for compatibility. Use `decorative.header-size` for the journal running header. |
 | <span id="journal-date-size"></span>`journal.date-size` | length | `10pt` | Journal date text size. Journal only. |
 | <span id="journal-keywords-size"></span>`journal.keywords-size` | length | `9pt` | Journal keyword text size. Journal only. |
 | <span id="decorative-header-size"></span>`decorative.header-size` | length | `9pt` | Running-header text size. |
@@ -163,8 +163,10 @@ function inputs such as authors, affiliations, and date.
 | <span id="article-author-size"></span>`article.author-size` | length | `11pt` | Size of author names. |
 | <span id="article-affiliation-size"></span>`article.affiliation-size` | length | `8.5pt` | Size of affiliation lines. |
 | <span id="article-abstract-size"></span>`article.abstract-size` | length | `9pt` | Size of abstract text. |
-| <span id="article-title-gap"></span>`article.title-gap` | length | `1em` | Vertical gap after the title and before the abstract. |
-| <span id="article-body-gap"></span>`article.body-gap` | length | `1.5em` | Gap between front matter and article body. |
+| <span id="article-author-gap"></span>`article.author-gap` | length | `0.8em` | Space after the author names. |
+| <span id="article-abstract-inset"></span>`article.abstract-inset` | relative length | `5%` | Horizontal inset on each side of the abstract. |
+| <span id="article-title-gap"></span>`article.title-gap` | length | `1.2em` | Vertical gap after the title and before the abstract. |
+| <span id="article-body-gap"></span>`article.body-gap` | length | `2.2em` | Gap between front matter and article body. |
 
 ## Book-specific settings
 
@@ -216,8 +218,8 @@ arguments described in their source API comments and guides.
 | --- | --- |
 | `custom` | Defaults to the neutral palette and no automatic contents, figure list, or table list (`toc.depth`, `lof.depth`, `lot.depth: 0`); set a depth to `none` to enable it. Other values follow the shared defaults. `kind` defaults to `"report"`; other kinds can change front matter, numbering, headers, and bibliography behavior. `theme` accepts the built-in palettes. |
 | `report` | Defaults to `theme: "neutral"`, `figures.placement: auto`, and `toc.depth`, `lof.depth`, `lot.depth: 0` (no automatic lists); set a depth to `none` to enable that list. Other appearance defaults come from the shared document class. `theme: none` skips a named palette. |
-| `article` | Defaults to `theme: "neutral"`; `page.columns: 2`; `typography.size: 10pt`, `hyphenate: true`; heading numbering `none`, sizes `12pt`, `10.5pt`, `10pt`, `10pt`; `toc.depth`, `lof.depth`, `lot.depth: 0`; white paper. Article layout fields: title `18pt`, author `11pt`, affiliation `8.5pt`, abstract `9pt`, abstract inset `5%`, title gap `1.2em`, body gap `2.2em`. |
-| `journal-entry` / `journal-index` | Default to `theme: "neutral"`; `page.paper: "iso-b5"`; margins `(left: 2cm, right: 2cm, top: 2.5cm, bottom: 2.5cm)`; body `Libertinus Serif 11pt`, `0.65em` leading, no hyphenation, justified; h1 `16pt`, h2 `12pt`, h3/h4 `11pt`; date `10pt`, running header `9pt`, footer `10pt`; list gap `0.65em`; black-on-white palette. Journal block, metadata, list, and running-header settings use `journal.*` above. |
+| `article` | Defaults to `theme: "neutral"`; `page.columns: 2`; `typography.size: 10pt`, `hyphenate: true`; heading numbering `none`, sizes `12pt`, `10.5pt`, `10pt`, `10pt`; `toc.depth`, `lof.depth`, `lot.depth: 0`; white paper. Article layout fields: title `18pt`, author `11pt`, affiliation `8.5pt`, abstract `9pt`, abstract inset `5%`, title gap `1.2em`, author gap `0.8em`, body gap `2.2em`. |
+| `journal-entry` / `journal-index` | Default to `theme: "neutral"`; `page.paper: "iso-b5"`; margins `(left: 2cm, right: 2cm, top: 2.5cm, bottom: 2.5cm)`; body `Libertinus Serif 11pt`, `0.65em` leading, no hyphenation, justified; h1 `16pt`, h2 `12pt`, h3/h4 `11pt`; date `10pt`, running header `9pt`, footer `10pt`; list gap `0.65em`; black-on-white palette. Use `decorative.header-size` for running titles and `typography.list-spacing` for lists. |
 | `letter` | DIN A4, margins `(left: 25mm, right: 20mm, top: 25mm, bottom: 25mm)`, Inter `11pt`, `0.65em` leading, justified, no hyphenation, black text/accent, white paper. Canonical direct options include `font`, `paper`, `margins`, `font-size`, `line-spacing`, and `justify`. Nested config only accepts the documented page, typography, color, and link keys. |
 | `invoice` / `rechnung` | Same DIN page geometry and Inter `11pt`, `0.65em` leading; output remains German. Canonical direct names are `sender`, `recipient`, `date`, `items`, `qr`, `qr-amount`, and `qr-purpose`; German names are aliases. Nested config accepts the same limited appearance keys as letters. |
 | `book` (experimental) | Defaults to `theme: "neutral"`; A4; margins `(left: 27mm, right: 25mm, top: 25mm, bottom: 27mm)`; left binding with `5mm` correction; Libertinus Serif `11pt`; New Computer Modern Math; `0.74em` leading; `14pt` paragraph gap; no page headers; black accent and ink. `theme: "slate"` selects the former blue-gray palette. |
