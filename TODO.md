@@ -19,11 +19,9 @@ The tutorials use published Satz 0.2.0 until Typst Universe accepts 0.2.1. See t
 Collect fixes from [ordinary writing sessions](docs/writing-release.md).
 Release a patch when a concrete problem warrants one.
 
-- [ ] Shorten remaining template hovers. Put common settings and examples
-  first and distinguish settings a template ignores.
-- [ ] **Journal onboarding.** Test the published starter instructions with a
-  fresh journal and check opening pages and running headers in real journals.
-  The starter archive, entry templates, and index instructions are available.
+- [x] Put arguments before shared settings and compile all 46 reference examples.
+- [x] **Journal onboarding.** Offer a downloadable starter, a one-file example
+  and a CLI walkthrough. Verify the starter and a fresh CLI project.
   See the [starter guide](docs/journal-starter.md).
 
 ## Proposed 0.3.0 API changes

@@ -3,15 +3,70 @@ title: "Keep a research journal"
 description: "Start a useful research journal in Typst, write entries you can return to, and build a linked index as it grows."
 ---
 
-A research journal is a record of how your work changes over time. It helps you return to the question you were investigating, remember what you tried, and see why you made a decision. An entry does not need to be polished. It needs enough context that future-you can understand it.
+Use a research notebook to keep meeting notes, record what you tried and remember why you changed course. Satz builds a linked index from dated entries.
 
-If you already have the [journal CLI](https://github.com/kylekahraman/satz/blob/main/docs/journal-starter.md), run `journal init my-journal` once, then `journal new my-journal` for each entry. Preview `my-journal/main.typ`. The CLI bundles Satz and manages the entry list. You can skip the manual setup below.
+## Choose a starting point
+
+| If you want to… | Start here |
+| --- | --- |
+| Write on your computer without installing a helper | [Download the starter ZIP](/satz/journal-starter.zip) |
+| Try a single entry in the Typst web app | [Paste the one-file example](#try-one-entry) |
+| Create dated files from a terminal | [Use the journal CLI](#use-the-journal-cli) |
+| Build your own folder structure | [Follow the manual tutorial](#1-create-the-journal-files) |
+
+## Start with the ZIP
+
+1. [Download the starter](/satz/journal-starter.zip), unzip it and rename the extracted folder for your project. It includes a copy of Satz. Typst may download dependencies the first time you compile.
+2. Open the folder in VS Code with [Tinymist](https://marketplace.visualstudio.com/items?itemName=myriad-dreamin.tinymist). Open `main.typ`, run **Typst: Preview** and then **Typst: Pin Main**. With the Typst CLI, run `typst watch main.typ` from that folder instead.
+3. You should see a cover, an index and a “Getting started” entry. In `config.typ`, change the title and author. The starter uses A4. Change `paper` to `"iso-b5"` for a smaller notebook.
+4. Open the file in `entries/`. Replace the sample title, date and text with your own notes. The sample date comes from the day the ZIP was built. Save and click the new title in the index.
+
+For your next entry, copy the first file to `entries/2026-10-23-follow-up.typ`, change the title and date, and add this line **above** `// --- end entries ---` in `journal-entries.typ`:
+
+```typst
+#include "entries/2026-10-23-follow-up.typ"
+```
+
+Keep `main.typ` as the preview file. If an entry is missing, check its filename and include line. Keep the end marker for the CLI. The starter already shares styles across files, so you can skip the manual setup below.
+
+## Try one entry
+
+Paste this into a blank [Typst project](https://typst.app/). Add another `journal-entry` block for each new note.
+
+```typst
+#import "@preview/satz:0.2.0": journal-index, journal-entry
+
+#journal-index()
+#pagebreak()
+#journal-entry(title: "Pilot session", date: "2026-10-21", keywords: "timing")[
+  == What changed
+  I replaced the trigger cable and repeated the test.
+
+  == Next session
+  - [ ] Check timing over a full recording.
+]
+```
+
+## Use the journal CLI
+
+The optional `journal` command creates a project like the ZIP and manages filenames and includes. It is available from source. If you have Go 1.24 or newer, run `go install github.com/kylekahraman/satz/tools/journal@main` and put Go’s binary directory on your PATH. See the [build instructions](https://github.com/kylekahraman/satz/blob/main/docs/journal-starter.md) for a local checkout.
+
+For a new project, run these commands from the parent folder:
+
+```sh
+journal init my-journal
+cd my-journal
+journal new .
+journal check .
+```
+
+If you already unzipped the starter, open a terminal in its folder and run `journal use .` followed by `journal new .`. Keep your existing files. Choose meeting (`m`), session (`s`) or notes (`n`) and enter optional keywords. The command creates the file and adds its include. Open `main.typ` to see the full notebook. Use `journal entries .` to find the newest file if no editor opens.
+
+Edit the files in `templates/` to change future entries. Existing entries stay as written. The bundled copy in `_satz/` stays fixed when you update the CLI.
 
 ## Start without the CLI
 
-This guide takes you from an empty file to a small, organized journal. It uses published Satz `0.2.0` and ordinary Typst files. You can write entries manually; the optional starter and launcher are described at the end. The journal entry and index functions do not create a cover. Add your own cover or an optional [Satz cover](/satz/getting-started/cover-page/) when assembling the journal.
-
-> **Before customizing the appearance:** this guide keeps each entry in a separate `.typ` file. If you want to change the journal-wide style, create `journal-style.typ` and import it from both `main.typ` and every entry. A config defined only in `main.typ` does not reach the separate entry files. The default setup needs no `journal-style.typ`; the optional style module is explained in [Section 5](#5-optional-shared-appearance-settings).
+The rest of this guide builds a project manually using published Satz 0.2.0. Here you add includes directly to `main.typ`. The ZIP and CLI use `journal-entries.typ` instead. For shared formatting, see [optional appearance settings](#5-optional-shared-appearance-settings).
 
 ## 1. Create the journal files
 
@@ -196,6 +251,4 @@ Keep your journal folder in your normal backup or version-control routine. A com
 
 ## 6. Optional project starter and launcher
 
-The package API above is enough to start and maintain a journal. The repository also has a ready-made project starter with a cover, separate entry files, and a bundled copy of Satz. A small optional `journal` command can create projects and add dated entry files. Neither is required to use the package API. See the [journal starter guide in the repository](https://github.com/kylekahraman/satz/blob/main/docs/journal-starter.md) for setup and current launcher limits.
-
-Use `@preview/satz:0.2.0` for the published package. The [development guide](/satz/guides/development/) covers unreleased features.
+For automatic filenames and includes, [use the journal CLI](#use-the-journal-cli). If you built the manual example above, keep adding includes yourself or copy your notes into a [new starter project](#start-with-the-zip). The CLI expects a shared style module and an entry marker.

@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "postbuild": "go -C tools/journal run . starter-zip ../../site/journal-starter.zip",
     "preview": "astro preview"
   },
   "dependencies": {

@@ -4,7 +4,7 @@ The starter is a normal Typst project: a cover, editable identity and style sett
 
 ## Start a journal
 
-Install [Visual Studio Code](https://code.visualstudio.com/) and the [Tinymist Typst extension](https://marketplace.visualstudio.com/items?itemName=myriad-dreamin.tinymist). Unzip the journal starter, open its folder in VS Code, then open `main.typ` and run **Typst: Preview** from the command palette. The project recommends Tinymist when VS Code opens it.
+Install [Visual Studio Code](https://code.visualstudio.com/) and the [Tinymist Typst extension](https://marketplace.visualstudio.com/items?itemName=myriad-dreamin.tinymist). [Download the starter ZIP](https://kylekahraman.github.io/satz/journal-starter.zip), unzip it, open its folder in VS Code, then open `main.typ` and run **Typst: Preview** from the command palette. The project recommends Tinymist when VS Code opens it.
 
 Edit `config.typ` to change the cover title, subtitle, author, theme, cover layout, and paper size. The default `neutral` theme is black on white; `slate` preserves Satz's former blue-gray palette, and optional palettes include `soft-jade`, `soft-slate`, `warm-editorial`, `plum`, and `soft-rose`. Add entries under `entries/` and include them in `journal-entries.typ` above the end marker. Each journal lives in its own folder; you can make as many independent journals as you need.
 

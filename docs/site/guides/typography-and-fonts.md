@@ -2,6 +2,8 @@
 title: "Typefaces and font stacks"
 ---
 
+The heading font and math scale settings require [Satz 0.2.1 development setup](/satz/guides/development/). Published 0.2.0 supports body, math and code fonts.
+
 Satz uses one family for body text and, by default, the same family for
 headings. Four typography keys cover the rest: `typography.heading-font` for a
 separate heading family, `typography.math-font` for mathematics,

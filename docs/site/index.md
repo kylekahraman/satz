@@ -12,7 +12,7 @@ Satz gives your reports, research journals, letters, and proposals a consistent 
 | --- | --- |
 | Letter | [Write a letter](/satz/getting-started/letter/) |
 | Report, assignment, or research protocol | [Write your first report](/satz/getting-started/report/) |
-| Research diary or meeting notes | [Start a journal](/satz/guides/journals/) |
+| Research notebook or meeting notes | [Start a journal](/satz/guides/journals/) · [Download starter ZIP](/satz/journal-starter.zip) |
 | Thesis or book | [Typeset a thesis or book](/satz/getting-started/thesis-book/) |
 | Invoice | [Create an invoice](/satz/getting-started/invoice/) |
 | Research article | [Write a research article](/satz/getting-started/article/) |

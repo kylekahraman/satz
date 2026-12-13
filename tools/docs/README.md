@@ -2,13 +2,17 @@
 
 Public site: https://kylekahraman.github.io/satz/
 
-The site uses Astro Starlight. With Node.js 24 installed, run:
+The site uses Astro Starlight. With Node.js 24 and Go 1.24 or newer installed, run:
 
 ```sh
 npm ci
 npm run build
 python3 tools/docs/check.py  # Python 3.11 or newer
 ```
+
+The production build includes `site/journal-starter.zip` from the CLI’s embedded starter. Use `npm run preview` to test the download. The Astro dev server only serves the pages.
+
+Run `python3 tools/docs/api_reference.py` after editing function comments or regenerating hovers. Its `--check` mode detects stale example and argument text on the eight API pages. Maintain signatures and section anchors in Markdown.
 
 Run `python3 tools/docs/config_hover.py` after changing shared config descriptions or template defaults, and `python3 tools/docs/config_hover.py --check` to check generated hovers. Shared descriptions live in `defaults.typ`; template-specific defaults are drawn from `docs/configuration-reference.md`, and scope notes are maintained in the generator.
 
