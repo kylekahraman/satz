@@ -4,20 +4,41 @@ The tutorials use published Satz 0.2.0 until Typst Universe accepts 0.2.1. See t
 [0.2.0 release plan](docs/release-0.2.0-plan.md), and
 [roadmap history](docs/archive/roadmap-history.md) for completed work.
 
-## 0.2.1 release checklist
+## 0.2.1 submitted for review
 
-Use the [writing checks and architecture review](docs/writing-release.md) to
-decide what blocks release. Keep new templates and redesigns in the backlog.
+- [x] Preserve both cover shortcuts and classic custom covers.
+- [x] Compile all eight starters with Typst 0.15.0 and 0.15.1, run the
+  release workflow locally and compile an existing research notebook.
+- [x] Push the [GitHub release](https://github.com/kylekahraman/satz/releases/tag/v0.2.1)
+  and open [Typst Universe submission #6686](https://github.com/typst/packages/pull/6686).
+- [ ] Resolve package review and verify the published archive before switching
+  tutorials and the published-package check to 0.2.1.
 
-- [x] Preserve both cover helpers and classic custom covers.
-- [ ] Try the writing checks with ordinary documents and record any workarounds.
+## Proposed 0.2.2 maintenance
 
-- [ ] Compile the eight starters from the exact release commit with the
-  [staged package check](examples/latex-parity/check_staged_package.py) and
-  verify the minimum supported Typst version, 0.15.0.
-- [ ] Push the verified release commit and submit 0.2.1 to Typst Universe.
+Collect fixes from [ordinary writing sessions](docs/writing-release.md).
+Release a patch when a concrete problem warrants one.
 
-## Active work
+- [ ] Shorten remaining template hovers. Put common settings and examples
+  first and distinguish settings a template ignores.
+- [ ] **Journal onboarding.** Test the published starter instructions with a
+  fresh journal and check opening pages and running headers in real journals.
+  The starter archive, entry templates, and index instructions are available.
+  See the [starter guide](docs/journal-starter.md).
+
+## Proposed 0.3.0 API changes
+
+- [ ] Agree on the English input migration before removing German aliases.
+  Keep German document output and test migrated examples.
+- [ ] Make theme and config precedence consistent across templates and
+  document which settings apply to each template.
+- [ ] **Ordinary documents.** Provide a simple unnumbered entry point for
+  notes, lists, and link collections, without a generated contents page.
+- [ ] **Books and educational components.** Refine the experimental book
+  template, exercise blocks, and answer grids. Use the private workbook to
+  review printed binding, page flow, and onboarding.
+  See the [book API](docs/book-api.md) and [workbook comparison](docs/book-workbook-parity.md).
+## Backlog
 
 - [ ] **Report typography and parity.** Extend the KOMA-Script comparison to
   bibliography and automatic pagination. Check numbered and unnumbered
@@ -25,19 +46,6 @@ decide what blocks release. Keep new templates and redesigns in the backlog.
   covers, and floats in representative documents. The verdicts and related
   table groups have been restored in the report specimen.
   See the [report audit](docs/report-parity-audit.md) and [parity plan](docs/latex-parity.md).
-- [ ] **Ordinary documents.** Provide a simple unnumbered entry point for
-  notes, lists, and link collections, without a generated contents page.
-- [ ] **Books and educational components.** Refine the experimental book
-  template, exercise blocks, and answer grids. Use the private workbook to
-  review printed binding, page flow, and onboarding.
-  See the [book API](docs/book-api.md) and [workbook comparison](docs/book-workbook-parity.md).
-- [ ] **Journal onboarding.** Test the published starter instructions with a
-  fresh journal and check opening pages and running headers in real journals.
-  The starter archive, entry templates, and index instructions are available.
-  See the [starter guide](docs/journal-starter.md).
-
-## Backlog
-
 - [ ] **Cover API.** Review the optional slots and the global configuration
   question in the [cover decisions](docs/cover-api-decisions.md).
 - [ ] **Table authoring.** Add common table recipes and compare caption

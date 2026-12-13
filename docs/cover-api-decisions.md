@@ -1,63 +1,21 @@
-# Cover page API — decisions and open questions
+# Cover page API
 
-Status: 0.2.1 development. 0.2.0 is published.
-Written 10 November 2026 after a long design discussion. Read this before
-changing `cover.typ` again.
-
-## Current API
+## Satz 0.2.1
 
 ```typst
-#cover-page(title: ...)                     // generated, research layout (default)
-#cover-page(title: ..., layout: "minimal")  // generated, centered
-#cover-page(body: ...)                      // you draw the whole cover
+#cover-page(title: [Field notes])
+#cover-page(title: [Field notes], layout: "minimal")
+#cover-page(body: [My own cover])
 ```
 
-Exported names: `cover-page` and `cover-themes`. That is all.
+Use `cover-page` for new documents. With `layout: auto`, a title gets the
+left-aligned research layout and a custom body gets the centered classic
+layout. A body takes precedence over generated fields. The classic layout
+requires a body. The minimal layout centers a generated title.
 
-`layout` accepts exactly `"research"` or `"minimal"`. The default is
-`"research"`. Passing `title:` generates the cover; passing `body:` supplies
-your own content and wins over generated fields. Passing neither fails.
-
-Both modes keep the optional slots `logos`, `footer`, and `footer-left`.
-
-## Decisions taken
-
-1. **One public function.** `research-cover` and `minimal-cover` were deleted.
-   They were `.with()` wrappers with no extra capability. They added a third
-   concept and the docs disagreed about which name was primary.
-2. **Names describe purpose, not geometry.** Rejected `layout: "center"` /
-   `"left"`. Users choose an outcome ("give me a cover"), not an alignment.
-3. **The designed cover is the default.** `research` (left-aligned accent rule)
-   is the go-to. `minimal` (centered, spare) is the opt-in. A user who never
-   reads the docs gets the good cover.
-4. **`classic` is gone as a name.** It was a *mode* ("you draw it") sitting in
-   a list of two *styles*. `body:` now expresses that mode. No enum value.
-5. **`layout` stays a string enum of two values.** Not inferred from input,
-   because `research` vs `minimal` is a real visual choice.
-
-## Why the previous API failed
-
-- The enum mixed a mode with two styles, so three values read as three
-  dimensions of confusion.
-- The default was `classic`, inherited from the first implementation. It was
-  never chosen. `cover-page(title: ...)` therefore failed, and `title:` was
-  silently ignored before the panic.
-- The error message described the library's rules, not the caller's mistake:
-  "the generated title-page layouts are research and minimal…" never said
-  "you passed `title:` and classic ignores it".
-- Three names for one function; the reference page described `cover-page` only
-  as "a composable cover page with body and footer slots", which is true and
-  useless.
-
-## Rejected alternatives
-
-| Option | Why rejected |
-|---|---|
-| `layout: "center"` / `"left"` | Geometry names. They describe what the code does, not what the author wants. |
-| Rename to `cover` | No functional gain. `-page` marks "one page you place before a template", not a show rule like `report`. |
-| Keep the old aliases | Compatibility sugar that recreates the third-concept problem. |
-| One shared theme table | Covers keep tinted paper; document pages stay white. `document-themes` derives from `cover-themes` and overrides `bg-paper`. Keep it. |
-| Infer `minimal` from a missing body | Ambiguous, and it would make `body:` and `title:` share one error path. |
+Satz still exports `cover-themes`, `research-cover` and `minimal-cover`.
+The two shortcuts preserve 0.2.0 calls. Both generated and custom covers
+accept `logos`, `footer` and `footer-left`.
 
 ## Open questions
 

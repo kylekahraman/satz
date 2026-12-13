@@ -200,7 +200,7 @@ both are given. Passing neither fails the call.
 `layout` selects the generated title template:
 
 - `"research"` aligns the title block left and adds a vertical accent rule.
-  This is the default.
+  This is the default for generated titles. A custom body defaults to the centered classic layout.
 - `"minimal"` centers a spare title block.
 
 Appearance precedence is cover defaults, then the selected cover `theme`,
