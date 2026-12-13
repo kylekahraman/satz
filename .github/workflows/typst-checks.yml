@@ -18,7 +18,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: typst-community/setup-typst@v5
         with:
-          typst-version: 0.15.0
+          typst-version: 0.15.1
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
