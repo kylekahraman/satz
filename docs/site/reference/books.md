@@ -2,9 +2,9 @@
 title: "Books and exercises"
 ---
 
-[All functions](/satz/reference/api/) · [Configuration](/satz/reference/configuration/) · [Development setup](/satz/guides/development/)
+[All functions](/satz/reference/api/) · [Configuration](/satz/reference/configuration/) · [Setup](/satz/getting-started/setup/)
 
-These signatures describe Satz 0.2.1 in development. The [tutorials](/satz/) use published 0.2.0.
+These signatures describe Satz 0.2.1, the published package. The [tutorials](/satz/) use the same version.
 
 <span id="book"></span>
 ## `book` ([`book/template.typ`](https://github.com/kylekahraman/satz/blob/main/book/template.typ))
@@ -43,7 +43,7 @@ through `config`. Put preliminary pages before `book-contents()`, then place
 numbered chapters inside `book-mainmatter[...]`.
 
 ```typst
-#import "@local/satz:0.2.1": book, book-contents, book-mainmatter
+#import "@preview/satz:0.2.1": book, book-contents, book-mainmatter
 #show: book.with(
   title: [The Maths Behind Your Analysis],
   author: [Your Name],
@@ -201,7 +201,7 @@ Each field is a length and directly controls the indicated gap or type size;
 `book()` config values override these defaults.
 
 ```typst
-#import "@local/satz:0.2.1": *
+#import "@preview/satz:0.2.1": *
 #show: book.with(title: [Field guide])
 #book-contents(title: [Contents], depth: 2)
 #book-mainmatter[
@@ -235,7 +235,7 @@ Place front matter and `book-contents()` before this call; place appendices
 or back matter after the main matter.
 
 ```typst
-#import "@local/satz:0.2.1": *
+#import "@preview/satz:0.2.1": *
 #show: book.with(title: [Field guide])
 #book-contents()
 #book-mainmatter[
@@ -267,7 +267,7 @@ Place appendices after `book-mainmatter`; use `book-backmatter` for any later
 unnumbered sections.
 
 ```typst
-#import "@local/satz:0.2.1": *
+#import "@preview/satz:0.2.1": *
 #show: book.with(title: [Field guide])
 #book-appendix[
   = Supplementary methods
@@ -294,7 +294,7 @@ the contents. Use this wrapper for material such as acknowledgments, notes,
 or a bibliography that should follow the numbered chapters.
 
 ```typst
-#import "@local/satz:0.2.1": *
+#import "@preview/satz:0.2.1": *
 #show: book.with(title: [Field guide])
 #book-backmatter[
   = Acknowledgments
@@ -325,7 +325,7 @@ Use one `book-index` call after the references and supply index entries as
 paragraphs. The page counter continues from the preceding back-matter page.
 
 ```typst
-#import "@local/satz:0.2.1": *
+#import "@preview/satz:0.2.1": *
 #show: book.with(title: [Field guide])
 #book-index(title: [Subject index])[Sampling, 12]
 ```
@@ -352,7 +352,7 @@ numbers restart at each numbered level-one heading. Attach a Typst label
 immediately after the call when a solution needs to link back to it.
 
 ```typst
-#import "@local/satz:0.2.1": *
+#import "@preview/satz:0.2.1": *
 #show: book.with(title: [Field guide])
 #exercise(kind: "Optional challenge")[
   Derive the standard error from the bootstrap distribution.
@@ -384,7 +384,7 @@ Requires the book class. The right inset is fixed at 20pt and the label is
 always "Worked example".
 
 ```typst
-#import "@local/satz:0.2.1": *
+#import "@preview/satz:0.2.1": *
 #show: book.with(title: [Arithmetic])
 #worked-example(inset: 20pt)[The mean of 2 and 4 is $(2 + 4) / 2 = 3$.]
 ```
@@ -414,7 +414,7 @@ config values.
 A short connection from the current topic to the reader's analysis.
 
 ```typst
-#import "@local/satz:0.2.1": *
+#import "@preview/satz:0.2.1": *
 #analysis-note[
   Compare this interval with the bootstrap interval below.
 ]
@@ -439,7 +439,7 @@ shapes. Despite its name, `width` controls the line thickness; there is no
 separate grid-width argument.
 
 ```typst
-#import "@local/satz:0.2.1": *
+#import "@preview/satz:0.2.1": *
 #answer-grid(height: 30mm, cell: 4mm)
 ```
 

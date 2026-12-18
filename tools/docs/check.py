@@ -46,7 +46,7 @@ def main():
     name, version = package['name'], package['version']
     package_prefix = f'#import "@local/{name}:'
     current_import = f'{package_prefix}{version}"'
-    published_import = f'#import "@preview/{name}:0.2.0"'
+    published_import = f'#import "@preview/{name}:0.2.1"'
     count = 0
     with tempfile.TemporaryDirectory(prefix='satz-docs-') as temporary:
         package_path = Path(temporary) / 'packages'

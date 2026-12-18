@@ -27,7 +27,7 @@ Satz gives your reports, research journals, letters, and proposals a consistent 
 Create a file called `main.typ` and paste this in:
 
 ```typst
-#import "@preview/satz:0.2.0": letter
+#import "@preview/satz:0.2.1": letter
 #show: letter.with(
   sender: (name: "Alex Example", street: "One Street", postal-code-city: "12345 Example City"),
   recipient: (name: "Research Office", street: "Sample Road", postal-code-city: "54321 Sample City"),
@@ -52,6 +52,6 @@ The import loads the letter template; the show rule places the sender, recipient
 
 ## Which version am I using?
 
-Use `@preview/satz:0.2.0` for the published package. The [development guide](/satz/guides/development/) covers unreleased features.
+Use `@preview/satz:0.2.1` for the published package. The [development guide](/satz/guides/development/) covers unreleased features.
 
 Have a question or a confusing example? [Open an issue on GitHub](https://github.com/kylekahraman/satz/issues). Describe what you wanted to do and include a small example without private information.

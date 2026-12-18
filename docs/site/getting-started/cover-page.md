@@ -10,7 +10,7 @@ Satz reports, custom documents, articles, and journal entries do not create a co
 Create `main.typ` and paste this complete example. The details are fictional:
 
 ```typst
-#import "@preview/satz:0.2.0": cover-page, report
+#import "@preview/satz:0.2.1": cover-page, report
 
 #cover-page(
   layout: "research",
@@ -28,7 +28,7 @@ Start the report after the cover. The report template styles the pages that
 follow. A contents page is optional.
 ```
 
-In 0.2.0, specify a layout when you pass `title:`. The setting `layout: "research"` aligns the title block left and adds a vertical accent rule. Subtitle, author, date, keywords, and supervisors are optional. Keep the cover call before the report show rule so it appears first and the report styles the document body.
+In 0.2.1, specify a layout when you pass `title:`. The setting `layout: "research"` aligns the title block left and adds a vertical accent rule. Subtitle, author, date, keywords, and supervisors are optional. Keep the cover call before the report show rule so it appears first and the report styles the document body.
 
 Plain strings work too: `title: "Field Notes from a Pilot Study"` produces the same result. Use `[...]` when the title needs markup such as `*bold*`, `_italic_`, or `$math$`.
 
@@ -85,14 +85,14 @@ Pass `body:` to supply the whole cover content. The `logos`, `footer`, and `foot
 A cover can also live in a separate file. Create `cover.typ`:
 
 ```typst
-#import "@preview/satz:0.2.0": cover-page
+#import "@preview/satz:0.2.1": cover-page
 #let my-cover() = cover-page(layout: "research", title: [My document])
 ```
 
 Then use it before the document show rule in `main.typ`:
 
 ```typst
-#import "@preview/satz:0.2.0": custom
+#import "@preview/satz:0.2.1": custom
 #import "cover.typ": my-cover
 ```
 
@@ -113,4 +113,4 @@ contents page; use `config: (toc: (depth: none))` to add one.
 
 Compile with `typst compile main.typ`. Check that the title, author, and other details fit without awkward line breaks and that the first report page follows the cover. You can also write a separate Typst page without using the Satz cover component; the [`cover-page` API entry](/satz/reference/api/#cover-page) documents the available slots and theme names.
 
-Use `@preview/satz:0.2.0` for the published package. The [development guide](/satz/guides/development/) covers unreleased features.
+Use `@preview/satz:0.2.1` for the published package. The [development guide](/satz/guides/development/) covers unreleased features.

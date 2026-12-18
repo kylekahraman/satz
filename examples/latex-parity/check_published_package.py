@@ -1,4 +1,4 @@
-"""Compile stable public starters against the actual published 0.2.0 package."""
+"""Compile stable public starters against the actual published 0.2.1 package."""
 from pathlib import Path
 import subprocess
 import tempfile
@@ -6,7 +6,7 @@ import tempfile
 import pymupdf
 
 
-VERSION = "0.2.0"
+VERSION = "0.2.1"
 
 
 def main():

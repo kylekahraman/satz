@@ -5,7 +5,7 @@ title: "Start writing with Satz"
 Open a blank project in the [Typst web app](https://typst.app/) or create `main.typ` with the [Typst CLI](https://github.com/typst/typst#installation). Paste this into the file:
 
 ```typst
-#import "@preview/satz:0.2.0": report
+#import "@preview/satz:0.2.1": report
 #show: report.with()
 
 = First notes

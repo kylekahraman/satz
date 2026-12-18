@@ -6,11 +6,11 @@ When a document fails, begin with the first error reported by Typst. Later error
 
 ## The package cannot be downloaded
 
-Check the import spelling, including the version: `@preview/satz:0.2.0`. The first download needs internet access. Try the [smallest example](/satz/getting-started/setup/). For an `@local` import, check the [development package path](/satz/guides/development/).
+Check the import spelling, including the version: `@preview/satz:0.2.1`. The first download needs internet access. Try the [smallest example](/satz/getting-started/setup/). For an `@local` import, check the [development package path](/satz/guides/development/).
 
 ## Typst says an argument is unknown
 
-First compare the imported package version with the page's version label. A feature marked **development** may only exist in the 0.2.1 development source. Published imports are fixed to the version in the import line, so installing a newer editor does not add missing package functions.
+First compare the imported package version with the page's version label. A feature may not exist in the version in your import line. Published imports are fixed to that version, so installing a newer editor does not add missing package functions.
 
 Then check spelling and punctuation in the argument name. Use the [API reference](/satz/reference/api/) to confirm the exact name, whether it is required, and its default. For example, `letter` uses English names such as `sender` and `recipient` even for German output.
 
@@ -34,7 +34,7 @@ Place the file in the project folder and use a path relative to the `.typ` file 
 
 ## Text spacing or page layout looks wrong
 
-Line spacing, paragraph spacing, and heading spacing are separate controls. `typography.line-spacing` sets baseline distance as a multiple of font size in the candidate; `typography.leading` sets Typst's line gap directly. Paragraph spacing controls the gap between paragraphs. See each field's type and default in [Configuration](/satz/reference/configuration/#typography-line-spacing).
+Line spacing, paragraph spacing, and heading spacing are separate controls. `typography.line-spacing` sets baseline distance as a multiple of font size; `typography.leading` sets Typst's line gap directly. Paragraph spacing controls the gap between paragraphs. See each field's type and default in [Configuration](/satz/reference/configuration/#typography-line-spacing).
 
 For a layout that looks wrong, inspect the compiled PDF at normal zoom and as a full page. Check whether the problem appears throughout the document or only around one figure, heading, or page break. A local float-placement issue usually calls for adjusting nearby content or image width, while a repeated text-width problem may need a page-margin change.
 

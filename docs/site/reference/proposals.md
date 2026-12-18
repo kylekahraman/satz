@@ -2,9 +2,9 @@
 title: "Research proposals"
 ---
 
-[All functions](/satz/reference/api/) · [Configuration](/satz/reference/configuration/) · [Development setup](/satz/guides/development/)
+[All functions](/satz/reference/api/) · [Configuration](/satz/reference/configuration/) · [Setup](/satz/getting-started/setup/)
 
-These signatures describe Satz 0.2.1 in development. The [tutorials](/satz/) use published 0.2.0.
+These signatures describe Satz 0.2.1, the published package. The [tutorials](/satz/) use the same version.
 
 <span id="research-proposal"></span>
 ## `research-proposal` ([`proposal/template.typ`](https://github.com/kylekahraman/satz/blob/main/proposal/template.typ))
@@ -23,7 +23,7 @@ markup. The running header shows the short title and current/total page
 numbers from page 1.
 
 ```typst
-#import "@local/satz:0.2.1": *
+#import "@preview/satz:0.2.1": *
 #show: research-proposal.with(
   title: [Example proposal],
   applicants: [Alex Example],
@@ -111,7 +111,7 @@ summary. This is the same layout as `research-proposal`, provided under a
 project-oriented name.
 
 ```typst
-#import "@local/satz:0.2.1": *
+#import "@preview/satz:0.2.1": *
 #show: project-proposal.with(title: [Archive survey])
 = Objectives
 Describe the collection.
@@ -175,7 +175,7 @@ Describe the collection.
 Itemized budget with exact totals.
 
 ```typst
-#import "@local/satz:0.2.1": *
+#import "@preview/satz:0.2.1": *
 #proposal-budget((
   (description: [Participant payments], unit-cost: 5000, quantity: 40),
   (description: [Travel], unit-cost: 120000),
@@ -210,7 +210,7 @@ Intervals must not overlap and must stay within `periods`. With
 `start-year`, year headings use plain years instead of `Year 1`, `Year 2`.
 
 ```typst
-#import "@local/satz:0.2.1": *
+#import "@preview/satz:0.2.1": *
 #figure(
   proposal-gantt((
     (label: [Recruitment], spans: ((1, 6),)),
@@ -247,7 +247,7 @@ Intervals must not overlap and must stay within `periods`. With
 A numbered, referenceable work-package summary, independent of section numbers.
 
 ```typst
-#import "@local/satz:0.2.1": *
+#import "@preview/satz:0.2.1": *
 #work-package(
   title: [Data collection],
   objective: [Collect the pilot sample.],
@@ -286,7 +286,7 @@ available, and the BibTeX file is never rewritten.
 The example uses a `references.bib` file containing the key `pilot`.
 
 ```typst
-#import "@local/satz:0.2.1": *
+#import "@preview/satz:0.2.1": *
 #show: proposal-citations.with(read("references.bib"), highlight: ("pilot",))
 See @pilot.
 #proposal-publications()
@@ -318,7 +318,7 @@ Use `citrus.nocite` to include uncited entries with the CSL backend.
 The example uses a `references.bib` file containing the key `pilot`.
 
 ```typst
-#import "@local/satz:0.2.1": *
+#import "@preview/satz:0.2.1": *
 #show: proposal-citations.with(read("references.bib"))
 See @pilot.
 #proposal-publications(size: 10pt, max-highlight: 2)

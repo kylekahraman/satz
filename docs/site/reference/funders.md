@@ -2,9 +2,9 @@
 title: "DFG and NWO forms"
 ---
 
-[All functions](/satz/reference/api/) · [Configuration](/satz/reference/configuration/) · [Development setup](/satz/guides/development/)
+[All functions](/satz/reference/api/) · [Configuration](/satz/reference/configuration/) · [Setup](/satz/getting-started/setup/)
 
-These signatures describe Satz 0.2.1 in development. The [tutorials](/satz/) use published 0.2.0.
+These signatures describe Satz 0.2.1, the published package. The [tutorials](/satz/) use the same version.
 
 <span id="dfg-proposal"></span>
 ## `dfg-proposal` ([`dfg-proposal/dfg.typ`](https://github.com/kylekahraman/satz/blob/main/dfg-proposal/dfg.typ))
@@ -23,7 +23,7 @@ Uses Arial 11pt, four numbered heading levels, and no contents or cover page.
 By default compilation fails when either part exceeds its allowance.
 
 ```typst
-#import "@local/satz:0.2.1": *
+#import "@preview/satz:0.2.1": *
 #show: dfg-proposal.with(
   applicant: [Alex Example, Example University],
   project: [A small example project],
@@ -152,7 +152,7 @@ supplement allowance. The `dfg-proposal` wrapper checks both parts when
 `check-pages` is enabled.
 
 ```typst
-#import "@local/satz:0.2.1": *
+#import "@preview/satz:0.2.1": *
 #show: dfg-proposal.with()
 = Starting point
 = Objectives
@@ -181,7 +181,7 @@ Place it under the ordinary level-one publications heading. With
 The example uses a `references.bib` file containing the key `pilot`.
 
 ```typst
-#import "@local/satz:0.2.1": *
+#import "@preview/satz:0.2.1": *
 = Publications
 #show: proposal-citations.with(read("references.bib"))
 See @pilot.
@@ -210,7 +210,7 @@ counter reset. Pages have a stable current/total header from page 1. This is
 a source-checked authoring aid, not universal submission certification.
 
 ```typst
-#import "@local/satz:0.2.1": *
+#import "@preview/satz:0.2.1": *
 #show: nwo-proposal.with(
   scheme: "veni",
   domain: "science",
@@ -333,7 +333,7 @@ Published 2026 pre-proposals and Vici full proposals are represented.
 Unavailable combinations fail explicitly instead of inventing rules.
 
 ```typst
-#import "@local/satz:0.2.1": *
+#import "@preview/satz:0.2.1": *
 #let profile = nwo-profile(scheme: "vici", stage: "full")
 #profile.domain-name
 ```
@@ -360,7 +360,7 @@ the full official word count, including all counted material, externally.
 Must be called inside `nwo-proposal`.
 
 ```typst
-#import "@local/satz:0.2.1": *
+#import "@preview/satz:0.2.1": *
 #show: nwo-proposal.with(scheme: "veni", stage: "pre")
 #nwo-text("research-idea", "I designed the analysis and wrote the software.")
 ```
@@ -385,7 +385,7 @@ narrative so authors can apply the form's exclusions when counting key-output
 words. Must be used inside `nwo-proposal`; at most ten key outputs per document.
 
 ```typst
-#import "@local/satz:0.2.1": *
+#import "@preview/satz:0.2.1": *
 #nwo-key-output(
   reference: [Example et al. (2026). Example paper.],
   output-type: [Journal article],
@@ -416,7 +416,7 @@ review. Fractional limits (e.g. Vici impact 2.5 pages) use the configured
 text height. Must be called inside `nwo-proposal`.
 
 ```typst
-#import "@local/satz:0.2.1": *
+#import "@preview/satz:0.2.1": *
 #show: nwo-proposal.with()
 #nwo-page-budget("summary", max-pages: 1)[
   = Summary

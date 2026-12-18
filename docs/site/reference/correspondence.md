@@ -2,9 +2,9 @@
 title: "Letters and invoices"
 ---
 
-[All functions](/satz/reference/api/) · [Configuration](/satz/reference/configuration/) · [Development setup](/satz/guides/development/)
+[All functions](/satz/reference/api/) · [Configuration](/satz/reference/configuration/) · [Setup](/satz/getting-started/setup/)
 
-These signatures describe Satz 0.2.1 in development. The [tutorials](/satz/) use published 0.2.0.
+These signatures describe Satz 0.2.1, the published package. The [tutorials](/satz/) use the same version.
 
 <a id="letter"></a>
 ## `letter` ([`lib.typ`](https://github.com/kylekahraman/satz/blob/main/lib.typ))
@@ -54,7 +54,7 @@ for a screen-only PDF, combine `digital-sender`, `address-window: false`, and
 `fold-marks: false`.
 
 ```typst
-#import "@local/satz:0.2.1": *
+#import "@preview/satz:0.2.1": *
 #show: letter.with(
   sender: (name: "Alex Example", street: "Example Street 1", postal-code-city: "12345 Example City"),
   recipient: (name: "Research Office", street: "Sample Road 2", postal-code-city: "54321 Sample City"),
@@ -171,7 +171,7 @@ reference from that code. The letter's postal address components and
 reference-line layout are reused.
 
 ```typst
-#import "@local/satz:0.2.1": *
+#import "@preview/satz:0.2.1": *
 #show: invoice.with(
   sender: (
     name: "Example Studio",

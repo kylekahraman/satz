@@ -2,9 +2,9 @@
 title: "Research journals"
 ---
 
-[All functions](/satz/reference/api/) · [Configuration](/satz/reference/configuration/) · [Development setup](/satz/guides/development/)
+[All functions](/satz/reference/api/) · [Configuration](/satz/reference/configuration/) · [Setup](/satz/getting-started/setup/)
 
-These signatures describe Satz 0.2.1 in development. The [tutorials](/satz/) use published 0.2.0.
+These signatures describe Satz 0.2.1, the published package. The [tutorials](/satz/) use the same version.
 
 <a id="journal-entry"></a>
 ## `journal-entry` ([`journal/template.typ`](https://github.com/kylekahraman/satz/blob/main/journal/template.typ))
@@ -27,7 +27,7 @@ showing the title and date on later pages. Checklists work with
 `- [ ] todo` and `- [x] done`. Journal entries use ISO B5 paper by default.
 
 ```typst
-#import "@local/satz:0.2.1": *
+#import "@preview/satz:0.2.1": *
 #journal-index()
 #journal-entry(
   title: "Pilot run",
@@ -163,7 +163,7 @@ English "Index"; undated entries appear under "Undated"; month headings gain
 a year only when the journal spans multiple years.
 
 ```typst
-#import "@local/satz:0.2.1": *
+#import "@preview/satz:0.2.1": *
 #journal-index(config: (page: (paper: "a4")))
 #journal-entry(title: "Pilot run", date: "2026-10-27")[Notes]
 ```
@@ -194,7 +194,7 @@ A blue box for things you want to keep in mind.
 The label and colors are fixed for now, so the box is not theme-aware.
 
 ```typst
-#import "@local/satz:0.2.1": *
+#import "@preview/satz:0.2.1": *
 #remember[ICA needs raw, non-interpolated data.]
 ```
 
@@ -213,7 +213,7 @@ The label and colors are fixed for now, so the box is not theme-aware. Use it
 to keep unresolved questions visible during review.
 
 ```typst
-#import "@local/satz:0.2.1": *
+#import "@preview/satz:0.2.1": *
 #question[Why did the EOG check flag component 3?]
 ```
 

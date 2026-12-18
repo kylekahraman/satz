@@ -3,7 +3,7 @@ title: "From a blank file to a finished document"
 description: "A beginner's step-by-step course for planning, writing, formatting, compiling, and finishing a Satz document."
 ---
 
-This is the full report-writing path. It uses the same Satz 0.2.0 API as the focused tutorials and assumes the [setup guide](/satz/getting-started/setup/). You will choose a document type, create a project, write and organize real content, add a table and references, adjust the design, compile a PDF, and check the result. The example builds a short research report; the final section shows how the same steps lead into a letter, journal, invoice, or proposal.
+This is the full report-writing path. It uses the same Satz 0.2.1 API as the focused tutorials and assumes the [setup guide](/satz/getting-started/setup/). You will choose a document type, create a project, write and organize real content, add a table and references, adjust the design, compile a PDF, and check the result. The example builds a short research report; the final section shows how the same steps lead into a letter, journal, invoice, or proposal.
 
 ## What you need
 
@@ -15,7 +15,7 @@ Create a new folder or blank Typst project named `field-notes`. Keep the main fi
 
 Before picking a template, write down the document's purpose, audience, required sections, and output format. For this example, the purpose is to communicate a small study to a colleague. The audience needs to understand the question, method, result, and a limitation. The finished artifact will be a PDF plus the editable source files.
 
-Choose a full document template when you want Satz to set page layout and document-wide styles. Choose a component such as `callout` or `satz-figure` only when adding that component inside another document. The [template index](/satz/reference/templates/) explains which features are published and which require the development source.
+Choose a full document template when you want Satz to set page layout and document-wide styles. Choose a component such as `callout` or `satz-figure` only when adding that component inside another document. The [template index](/satz/reference/templates/) lists the available templates and marks experimental ones.
 
 | If you are making… | Start with… | Follow this focused guide |
 | --- | --- | --- |
@@ -31,7 +31,7 @@ Choose a full document template when you want Satz to set page layout and docume
 Put this in `main.typ`. This is a complete report that compiles as-is:
 
 ```typst
-#import "@preview/satz:0.2.0": report
+#import "@preview/satz:0.2.1": report
 #show: report.with()
 
 = Purpose
@@ -134,9 +134,9 @@ Start with a small override. Replace the show rule at the top with:
 ))
 ```
 
-Each setting is inside the group it belongs to. `leading: 0.65em` is a length and controls the gap between lines. The shared configuration is deep-merged, so this override leaves other defaults in place. The selected font must exist in the environment that compiles the PDF. Look up each field's type and effect in the [configuration reference](/satz/reference/configuration/); check the exact function signature in the [API reference](/satz/reference/api/#report). The development version also supports `line-spacing: 1.25`, which requests a baseline distance 1.25 times the font size; it is a different option from `leading` and is documented separately in the reference.
+Each setting is inside the group it belongs to. `leading: 0.65em` is a length and controls the gap between lines. The shared configuration is deep-merged, so this override leaves other defaults in place. The selected font must exist in the environment that compiles the PDF. Look up each field's type and effect in the [configuration reference](/satz/reference/configuration/); check the exact function signature in the [API reference](/satz/reference/api/#report). Satz also supports `line-spacing: 1.25`, which requests a baseline distance 1.25 times the font size; it is a different option from `leading` and is documented separately in the reference.
 
-When a value does not change the output, check whether the chosen template supports it. A setting listed for one template may not apply to another. The configuration reference lists the settings accepted by the development version.
+When a value does not change the output, check whether the chosen template supports it. A setting listed for one template may not apply to another. The configuration reference lists the settings available for each template.
 
 ## 7. Finish and check the PDF
 
@@ -157,6 +157,6 @@ You now know the common cycle: choose a structure, write content, add the elemen
 
 - [Letters](/satz/getting-started/letter/) and [invoices](/satz/getting-started/invoice/) collect structured sender/recipient fields before the body.
 - [Journals](/satz/guides/journals/) organize dated entries and can generate an index.
-- [Proposals](/satz/guides/proposals/) depend on the exact funder scheme and call revision; verify coverage before drafting in a candidate template.
+- [Proposals](/satz/guides/proposals/) depend on the exact funder scheme and call revision; verify coverage before drafting in a proposal template.
 - [All templates](/satz/reference/templates/) and their exact [inputs and outputs](/satz/reference/api/) explain the remaining document types and reusable components.
 - If you hit an error, follow [Troubleshooting](/satz/guides/troubleshooting/).

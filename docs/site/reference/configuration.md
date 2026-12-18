@@ -170,7 +170,7 @@ function inputs such as authors, affiliations, and date.
 
 ## Book-specific settings
 
-The experimental `book` template accepts common shared settings through `config` and adds the `book` group below. These keys are used by the book components; defaults are for the candidate implementation.
+The experimental `book` template accepts common shared settings through `config` and adds the `book` group below. These keys are used by the book components; defaults are for the current implementation.
 
 | Field | Type | Default | Effect |
 | --- | --- | --- | --- |

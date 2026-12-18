@@ -20,7 +20,7 @@ Satz aims to make common document decisions coherent across templates while leav
 - Some functions take content directly; others use `#show: function.with(...)` to style following document content.
 - Template readiness varies. The book and article APIs are still developing, and DFG proposal remains work in progress.
 
-Do not perform a broad rename in a patch release. For 0.2.0, review signatures as a group, identify breaking changes explicitly, and preserve compatibility aliases or provide migration examples where practical.
+Do not perform a broad rename in a patch release. For a minor release, review signatures as a group, identify breaking changes explicitly, and preserve compatibility aliases or provide migration examples where practical.
 
 ## When a control belongs in the API
 

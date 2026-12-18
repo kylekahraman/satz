@@ -1,17 +1,17 @@
 # Satz roadmap
 
-The tutorials use published Satz 0.2.0 until Typst Universe accepts 0.2.1. See the [changelog](CHANGELOG.md),
+The tutorials use published Satz 0.2.1. See the [changelog](CHANGELOG.md),
 [0.2.0 release plan](docs/release-0.2.0-plan.md), and
 [roadmap history](docs/archive/roadmap-history.md) for completed work.
 
-## 0.2.1 submitted for review
+## 0.2.1 published
 
 - [x] Preserve both cover shortcuts and classic custom covers.
 - [x] Compile all eight starters with Typst 0.15.0 and 0.15.1, run the
   release workflow locally and compile an existing research notebook.
 - [x] Push the [GitHub release](https://github.com/kylekahraman/satz/releases/tag/v0.2.1)
   and open [Typst Universe submission #6686](https://github.com/typst/packages/pull/6686).
-- [ ] Resolve package review and verify the published archive before switching
+- [x] Resolve package review and verify the published archive before switching
   tutorials and the published-package check to 0.2.1.
 
 ## Proposed 0.2.2 maintenance

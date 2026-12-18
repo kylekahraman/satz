@@ -1,6 +1,6 @@
 ---
 title: "Typeset a thesis or book"
-description: "Choose a thesis-style report or a book structure, then build the contents and chapters with Satz 0.2.0."
+description: "Choose a thesis-style report or a book structure, then build the contents and chapters with Satz 0.2.1."
 ---
 
 After trying a letter, report, and research journal, use this guide for a longer work. A thesis and a book both need deliberate front matter, contents, page numbering, and chapters, but they start from different Satz entry points. These examples use the published Satz package.
@@ -10,14 +10,14 @@ After trying a letter, report, and research journal, use this guide for a longer
 - Use `custom(kind: "thesis")` when you want your own thesis structure with Satz's shared page setup, heading rules, contents, and bibliography behavior.
 - Use `book()` when you want the experimental book layout with a title page, contents, front matter, main matter, appendices, and back matter.
 
-The book API is experimental in 0.2.0. Compile a short sample and inspect its page breaks before moving a complete manuscript into it.
+The book API is experimental in 0.2.1. Compile a short sample and inspect its page breaks before moving a complete manuscript into it.
 
 ## Option A: start a thesis with your own structure
 
 Create `thesis.typ` and start with this compact structure:
 
 ```typst
-#import "@preview/satz:0.2.0": custom
+#import "@preview/satz:0.2.1": custom
 #show: custom.with(
   kind: "thesis",
   config: (
@@ -62,7 +62,7 @@ Move each chapter into its own file when the source becomes difficult to navigat
 Create `book.typ`. This smaller example gives you a title page, contents, numbered main matter, and an appendix:
 
 ```typst
-#import "@preview/satz:0.2.0": book, book-contents, book-mainmatter, book-appendix, book-backmatter, book-index
+#import "@preview/satz:0.2.1": book, book-contents, book-mainmatter, book-appendix, book-backmatter, book-index
 
 #show: book.with(
   title: [A Short Guide to Field Notes],
@@ -127,4 +127,4 @@ typst compile thesis.typ
 
 Use `book.typ` instead when compiling the book example. Read the PDF from front to back. Check that contents entries point to the right pages, chapter starts and page numbers follow your institution's requirements, long headings fit, and figures and tables stay near their discussion. The [configuration reference](/satz/reference/configuration/) describes every shared setting if you need to adjust a specific value; the examples above compile without opening that reference first.
 
-Use `@preview/satz:0.2.0` for the published package. The [development guide](/satz/guides/development/) covers unreleased features.
+Use `@preview/satz:0.2.1` for the published package. The [development guide](/satz/guides/development/) covers unreleased features.

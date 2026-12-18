@@ -21,8 +21,8 @@ def render(match):
     body = re.sub(r"^/// ?", "", doc[1], flags=re.M).strip()
     if "```" not in body:
         raise ValueError(f"Missing example for {name}")
-    body = body.replace("```example", "```typst").replace("@preview/satz:0.2.1", "@local/satz:0.2.1")
-    body = re.sub(r'```typst\n(?!#import "@local/satz:)', '```typst\n#import "@local/satz:0.2.1": *\n', body)
+    body = body.replace("```example", "```typst")
+    body = re.sub(r'```typst\n(?!#import "@(?:local|preview)/satz:)', '```typst\n#import "@preview/satz:0.2.1": *\n', body)
     # Keep the detailed settings available without burying the next function.
     brief, sep, fields = body.partition("**Shared fields**")
     if sep:

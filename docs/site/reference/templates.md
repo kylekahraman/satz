@@ -42,9 +42,9 @@ output language; guest-contract and complaint output remains German. Read the
 [API reference](/satz/reference/api/) for exact signatures and the
 [configuration reference](/satz/reference/configuration/) for settings and defaults.
 
-## Development and experimental templates
+## Additional templates and components
 
-These examples use the 0.2.1 development checkout. Follow [Development versions](/satz/guides/development/) to compile them.
+These templates and components are included in Satz 0.2.1. Follow [setup](/satz/getting-started/setup/) to start a project.
 
 | Document or component | Entry points | Status and notes |
 | --- | --- | --- |
@@ -57,7 +57,7 @@ These examples use the 0.2.1 development checkout. Follow [Development versions]
 | Citations and publications | [`proposal-citations`](/satz/reference/api/#proposal-citations), [`proposal-publications`](/satz/reference/api/#proposal-publications) | Proposal-specific bibliography helpers. |
 | Layout helpers | [`callout`](/satz/reference/api/#callout), [`satz-figure`](/satz/reference/api/#satz-figure), [`scientific-table`](/satz/reference/api/#scientific-table), [`placeholder`](/satz/reference/api/#placeholder) | Components used within documents rather than as full document templates. |
 
-Candidate support for a funding scheme is not a guarantee that the document meets every call requirement. Check the current funder instructions and the limitations in [Proposal templates and coverage](/satz/guides/proposals/).
+Support for a funding scheme is not a guarantee that the document meets every call requirement. Check the current funder instructions and the limitations in [Proposal templates and coverage](/satz/guides/proposals/).
 
 ## How to read the API and configuration reference
 

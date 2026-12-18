@@ -16,8 +16,8 @@ Run `python3 tools/docs/api_reference.py` after editing function comments or reg
 
 Run `python3 tools/docs/config_hover.py` after changing shared config descriptions or template defaults, and `python3 tools/docs/config_hover.py --check` to check generated hovers. Shared descriptions live in `defaults.typ`; template-specific defaults are drawn from `docs/configuration-reference.md`, and scope notes are maintained in the generator.
 
-The check compiles complete `@preview/satz:0.2.0` examples from the published
-package and `@local` examples from this checkout in a temporary package directory.
+The check compiles complete `@preview/satz:0.2.1` examples from the published
+package and any `@local` examples from this checkout in a temporary package directory.
 It requires the Typst CLI and access to uncached packages. It checks internal
 links, anchors, document language and top-level headings in the built site.
 When promoting a release, update the published import in the checker and

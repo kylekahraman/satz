@@ -6,7 +6,7 @@ Start by matching the template to the call you are preparing. Satz supplies layo
 
 ## Choose a template
 
-| Use this when | Entry point | What the candidate covers |
+| Use this when | Entry point | What the template covers |
 | --- | --- | --- |
 | You are preparing a DFG research grant | [`dfg-proposal`](/satz/reference/api/#dfg-proposal) | Form 53.01, revision 09/26, with English and German starters and separate page-budget checks for description and supplementary material. |
 | You are preparing an NWO Talent Programme application | [`nwo-proposal`](/satz/reference/api/#nwo-proposal) | Source-checked 2026 profiles only. Supported scheme, domain, and stage combinations vary. |
@@ -19,7 +19,7 @@ The [template index](/satz/reference/templates/) describes the current scope of 
 Create `proposal.typ` and use `research-proposal` when you need a flexible structure rather than a funder-specific form:
 
 ```typst
-#import "@preview/satz:0.2.0": research-proposal
+#import "@preview/satz:0.2.1": research-proposal
 #show: research-proposal.with(
   title: [Example Project],
   applicants: [Alex Example, Sample University],
@@ -48,7 +48,7 @@ This layout does not enforce a particular funder's headings or page limits. Add 
 The DFG template targets form 53.01, revision 09/26. Replace this short draft with the exact sections required by your call; `check-pages: false` below is useful while drafting but should not be used as a final page-limit check:
 
 ```typst
-#import "@preview/satz:0.2.0": dfg-proposal
+#import "@preview/satz:0.2.1": dfg-proposal
 #show: dfg-proposal.with(
   applicant: [Alex Example, Sample University],
   project: [Example Project],
@@ -76,7 +76,7 @@ When the proposal includes sections 4 and 5, place `dfg-supplement()` at the bou
 The NWO layout requires an explicitly supported scheme, domain, stage, and year. This example uses a source-checked 2026 Veni Science pre-proposal profile:
 
 ```typst
-#import "@preview/satz:0.2.0": nwo-proposal
+#import "@preview/satz:0.2.1": nwo-proposal
 #show: nwo-proposal.with(
   scheme: "veni",
   domain: "science",
@@ -100,8 +100,8 @@ If the selected combination is not in the checked profiles, Satz reports an erro
 ## Before you write
 
 1. Read the funder's current call text and identify the exact scheme, stage, year, language, and page limit.
-2. Check that the selected candidate profile matches all of those values. For NWO, do not infer support from a similar scheme name: the combination must be present in the documented coverage.
-3. Create a source-based project using [Development versions](/satz/guides/development/), then copy the matching starter from the repository documentation.
+2. Check that the selected profile matches all of those values. For NWO, do not infer support from a similar scheme name: the combination must be present in the documented coverage.
+3. Start a project with the matching starter from this guide or the repository documentation.
 4. Keep scientific content in the document body and use the helpers only for structure, formatting, and planning data.
 5. Compile and inspect the complete PDF, including page counts, headings, tables, and references.
 
@@ -117,4 +117,4 @@ Proposal-specific citation helpers are documented as [`proposal-citations`](/sat
 - [NWO profile combinations and source references](https://github.com/kylekahraman/satz/blob/main/docs/nwo-proposals.md)
 - [Planning components](https://github.com/kylekahraman/satz/blob/main/docs/proposal-planning.md)
 
-The NWO candidate does not cover every NWO form. The source-checked profiles cover Veni/Vidi pre-proposals across four domains, Vici pre-proposals in Science, SSH, and AES, and full Vici across four domains. Full Veni/Vidi and the unavailable ZonMw Vici pre-proposal are not represented. The DFG implementation targets form 53.01 (09/26); it is not a universal DFG form generator. Confirm your exact call's rules before submission and manually review the output against those rules.
+The NWO template does not cover every NWO form. The source-checked profiles cover Veni/Vidi pre-proposals across four domains, Vici pre-proposals in Science, SSH, and AES, and full Vici across four domains. Full Veni/Vidi and the unavailable ZonMw Vici pre-proposal are not represented. The DFG implementation targets form 53.01 (09/26); it is not a universal DFG form generator. Confirm your exact call's rules before submission and manually review the output against those rules.

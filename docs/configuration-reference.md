@@ -135,9 +135,9 @@ These wrappers intentionally do not share identical layouts. Their appearance
 inputs follow the documented per-template contract; omitted values use the
 template-specific defaults in this table.
 
-## Candidate examples
+## Custom document example
 
-This compiles with the candidate `custom` API and illustrates a minimal
+This compiles with the published `custom` API and illustrates a minimal
 override for a custom document structure. Usually start with a named template
 such as `report`, `article`, `journal-entry`, or `book`; call `custom`
 directly when you want to supply your own structure:
@@ -153,11 +153,10 @@ directly when you want to supply your own structure:
 Body text.
 ```
 
-`@local/satz:0.2.1` refers to the current development tree. For ordinary use,
-import the published package version, 0.2.0. Published 0.2.0 has the older
-cover API.
+`@preview/satz:0.2.1` is the current published package. It requires Typst
+0.15.0 or newer.
 
-The versioned reference covers exported entry points and their Satz-specific input contracts. The isolated candidate and published-package checks compile examples against the versions they declare. The candidate requires Typst 0.15.0, so local checks must run in that environment.
+The versioned reference covers exported entry points and their Satz-specific input contracts. The isolated staged-package check compiles examples against the source tree, and the published-package check compiles stable starters against 0.2.1.
 
 Journal entry dates have a separate value contract: empty strings are allowed
 for drafts; otherwise use ISO `YYYY-MM-DD`, `DD/MM/YY`, or `DD/MM/YYYY`, with an
@@ -218,7 +217,7 @@ The following public entry points are re-exported by lib.typ. Content means ordi
 
 Known shared configuration groups (page, typography, headings, journal, decorative, page-footer, line-numbers, links, tables, figures, callouts, captions, toc/lof/lot, bibliography, and colors) validate their direct keys and require dictionary values. Page margins also accept inside/outside/x/y. DFG adds page.header-ascent and decorative.list-indent/list-body-indent/list-spacing/list-block-spacing; book adds headings.h1-number-size. Unknown top-level groups remain open for template-specific settings and caller extensions. This catches common misspellings such as typography.leadng without rejecting custom extension groups. Postal templates additionally validate their closed appearance groups. Satz-specific enums and record shapes are checked at public entry points, while forwarded native Typst options use Typst validation.
 
-The staged check compiles the quick-start and representative template examples against 0.2.1 source. The published-package check separately compiles legacy examples against 0.1.1. The contracts above were compared with exported signatures and implementation checks.
+The staged check compiles the quick-start and representative template examples against the current source tree. The published-package check separately compiles stable starters against 0.2.1. The contracts above were compared with exported signatures and implementation checks.
 
 ## Exact signatures
 These signatures are taken from the current source; they show every optional argument and default. Aliases share the signature of their target: `invoice` / `rechnung`, `complaint` / `klageschrift`, and `guest-contract` / `gastspielvertrag`. `project-proposal` is `research-proposal`. `defaults`, `cover-themes`, and `document-themes` are exported dictionaries; `merge(base, overrides)` recursively merges dictionaries and otherwise replaces values.

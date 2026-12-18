@@ -98,7 +98,7 @@
 ///
 /// - `"research"` aligns the title block left and adds a vertical accent rule.
 ///   This is the default for generated titles. A custom body defaults to the
-///   centered `"classic"` layout used by Satz 0.2.0.
+///   centered `"classic"` layout.
 /// - `"minimal"` centers a spare title block.
 ///
 /// Appearance precedence is cover defaults, then the selected cover `theme`,

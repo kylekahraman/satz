@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.1
+## 0.2.1 — published
 
 - Add `typography.heading-font` for a heading family that differs from the body
   font, and `typography.math-scale` for matching a math font with a smaller

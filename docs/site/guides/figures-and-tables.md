@@ -57,7 +57,7 @@ Table cells default to left-aligned, unjustified text for readable columns. Set 
 For long captions, `satz-figure` lets the page show the full caption while a short version appears in the List of Figures:
 
 ```typst
-#import "@preview/satz:0.2.0": report, satz-figure
+#import "@preview/satz:0.2.1": report, satz-figure
 #show: report.with()
 
 = Results
@@ -78,7 +78,7 @@ Use this helper when the detailed caption would make the list hard to scan. Stan
 Here is a complete report section with a native table:
 
 ```typst
-#import "@preview/satz:0.2.0": report
+#import "@preview/satz:0.2.1": report
 #show: report.with()
 
 = Results
@@ -98,9 +98,9 @@ See @summary-table for the measured values.
 
 The column tuple gives the first column flexible width and lets the second fit its contents. `table.header` marks the header row. Wrapping the table in `figure` gives it a caption, figure numbering, a label, and an entry in the List of Figures. For a List of Tables, use Typst's table element directly with the appropriate figure kind; see the [Typst figure documentation](https://typst.app/docs/reference/model/figure/) and [table documentation](https://typst.app/docs/reference/model/table/).
 
-## Add a captioned table with the development helper
+## Add a captioned table with Satz's scientific-table helper
 
-`scientific-table` and the `scientific-tables` show rule provide extra scientific-table conventions in Satz 0.2.0. See the [API reference](/satz/reference/api/#scientific-table) for their arguments and the source [scientific tables guide](https://github.com/kylekahraman/satz/blob/main/docs/scientific-tables.md) for complete examples.
+`scientific-table` and the `scientific-tables` show rule provide extra scientific-table conventions in Satz 0.2.1. See the [API reference](/satz/reference/api/#scientific-table) for their arguments and the source [scientific tables guide](https://github.com/kylekahraman/satz/blob/main/docs/scientific-tables.md) for complete examples.
 
 ## Troubleshoot figure placement
 
