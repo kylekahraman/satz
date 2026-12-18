@@ -4,7 +4,7 @@ title: "Complaints and contracts"
 
 [All functions](/satz/reference/api/) · [Configuration](/satz/reference/configuration/) · [Setup](/satz/getting-started/setup/)
 
-These signatures describe Satz 0.2.1, the published package. The [tutorials](/satz/) use the same version.
+These signatures describe Satz {{version}}, the published package. The [tutorials](/satz/) use the same version.
 
 <span id="complaint"></span>
 <span id="klageschrift"></span>
@@ -53,7 +53,7 @@ block, and the exhibit list. The layout uses a wider right margin for the
 court file.
 
 ```typst
-#import "@preview/satz:0.2.1": *
+#import "@preview/satz:{{version}}": *
 #show: complaint.with(
   court: "Amtsgericht Musterstadt",
   court-address: "Gerichtsstraße 1, 12345 Musterstadt",
@@ -189,7 +189,7 @@ Empty fields render as underlines for handwriting or a PDF editor. The
 default artist details are placeholders and should always be replaced.
 
 ```typst
-#import "@preview/satz:0.2.1": *
+#import "@preview/satz:{{version}}": *
 #show: gastspielvertrag.with(
   document-type: "vertrag",
   artist: "Alex Example",

@@ -46,7 +46,7 @@ def main():
     name, version = package['name'], package['version']
     package_prefix = f'#import "@local/{name}:'
     current_import = f'{package_prefix}{version}"'
-    published_import = f'#import "@preview/{name}:0.2.1"'
+    published_import = f'#import "@preview/{name}:{version}"'
     count = 0
     with tempfile.TemporaryDirectory(prefix='satz-docs-') as temporary:
         package_path = Path(temporary) / 'packages'
@@ -57,7 +57,8 @@ def main():
             "@article{pilot, author={Example, Alex}, title={Pilot study}, journal={Methods}, year={2026}}"
         )
         for source in sorted((ROOT / 'docs/site').rglob('*.md')):
-            for number, code in enumerate(re.findall(r'```typst\n(.*?)```', source.read_text(), re.S)):
+            text = source.read_text().replace('{{version}}', version)
+            for number, code in enumerate(re.findall(r'```typst\n(.*?)```', text, re.S)):
                 if package_prefix not in code and f'#import "@preview/{name}:' not in code:
                     continue
                 assert current_import in code or published_import in code, f'{source}: unexpected Satz version'
@@ -103,6 +104,7 @@ def main():
     pages = {path.resolve(): Page(path) for path in site.rglob('*.html')}
     assert pages, 'Build the documentation site first.'
     for path, page in pages.items():
+        assert '{{version' not in path.read_text(), f'Unresolved documentation token: {path}'
         if path.name != '404.html':
             assert page.lang == 'en', f'Missing document language: {path}'
             assert page.headings == 1, f'Expected one page heading: {path}'

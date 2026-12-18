@@ -2,21 +2,21 @@
 title: "Development versions and updates"
 ---
 
-Use `@preview/satz:0.2.1` for the published tutorials. Follow these steps only to test local edits to the Satz source. Changes in a linked checkout affect every document that uses it.
+Use `@preview/satz:{{version}}` for the published tutorials. Follow these steps only to test local edits to the Satz source. Changes in a linked checkout affect every document that uses it.
 
 ## Make the local package available
 
-1. Install the [Typst CLI](https://github.com/typst/typst#installation) and clone or locate the Satz repository. The checkout's `typst.toml` identifies it as version `0.2.1`.
+1. Install the [Typst CLI](https://github.com/typst/typst#installation) and clone or locate the Satz repository. The checkout's `typst.toml` identifies it as version `{{version}}`.
 2. Create a document project folder and a local package directory inside it:
 
    ```sh
    mkdir -p packages/local/satz
-   ln -s /absolute/path/to/satz packages/local/satz/0.2.1
+   ln -s /absolute/path/to/satz packages/local/satz/{{version}}
    ```
 
    Replace `/absolute/path/to/satz` with the path to the repository checkout. On Windows, create a directory symlink to the checkout with the equivalent command for your shell.
 
-3. Create `main.typ` in the project folder. Local examples import the package as `@local/satz:0.2.1`.
+3. Create `main.typ` in the project folder. Local examples import the package as `@local/satz:{{version}}`.
 4. Compile from the project folder and pass the package directory:
 
    ```sh

@@ -1,11 +1,16 @@
 import { defineConfig } from 'astro/config';
+import { satteri } from '@astrojs/markdown-satteri';
 import starlight from '@astrojs/starlight';
+import { satzDocs } from './tools/docs/satteri-plugin.mjs';
 
 export default defineConfig({
   site: 'https://kylekahraman.github.io',
   base: '/satz',
   outDir: './site',
   trailingSlash: 'always',
+  markdown: {
+    processor: satteri({ mdastPlugins: [satzDocs] }),
+  },
   integrations: [starlight({
     title: 'satz',
     customCss: ['./src/styles/custom.css'],
@@ -28,10 +33,12 @@ export default defineConfig({
         { slug: 'getting-started/complete-document' },
       ] },
       { label: 'Guides', items: [
+        { slug: 'guides/how-satz-works' },
         { slug: 'guides/figures-and-tables' },
         { slug: 'guides/layouts' },
         { slug: 'guides/typography-and-fonts' },
         { slug: 'guides/troubleshooting' },
+        { slug: 'guides/migrating-to-0-2-1' },
         { slug: 'guides/development' },
       ] },
       { label: 'Reference', items: [
@@ -48,6 +55,7 @@ export default defineConfig({
           { slug: 'reference/legal' },
         ] },
         { slug: 'reference/configuration' },
+        { slug: 'changelog' },
       ] },
       { label: 'Contributing', items: [
         { slug: 'maintainers/architecture' },

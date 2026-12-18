@@ -22,7 +22,8 @@ def render(match):
     if "```" not in body:
         raise ValueError(f"Missing example for {name}")
     body = body.replace("```example", "```typst")
-    body = re.sub(r'```typst\n(?!#import "@(?:local|preview)/satz:)', '```typst\n#import "@preview/satz:0.2.1": *\n', body)
+    body = re.sub(r'@preview/satz:\d+\.\d+\.\d+', '@preview/satz:{{version}}', body)
+    body = re.sub(r'```typst\n(?!#import "@(?:local|preview)/satz:)', '```typst\n#import "@preview/satz:{{version}}": *\n', body)
     # Keep the detailed settings available without burying the next function.
     brief, sep, fields = body.partition("**Shared fields**")
     if sep:

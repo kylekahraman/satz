@@ -5,7 +5,7 @@ title: "Start writing with Satz"
 Open a blank project in the [Typst web app](https://typst.app/) or create `main.typ` with the [Typst CLI](https://github.com/typst/typst#installation). Paste this into the file:
 
 ```typst
-#import "@preview/satz:0.2.1": report
+#import "@preview/satz:{{version}}": report
 #show: report.with()
 
 = First notes
@@ -14,6 +14,8 @@ Write your first paragraph here.
 ```
 
 Typst downloads the published package on first use. The web app shows the PDF automatically. You can keep writing in this file. To try unreleased features, follow [development setup](/satz/guides/development/).
+
+New to the API? [How Satz functions fit together](/satz/guides/how-satz-works/) explains the difference between document templates, content components, and setting overrides.
 
 ## What to learn first
 

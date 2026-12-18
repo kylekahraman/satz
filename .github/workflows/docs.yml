@@ -56,6 +56,8 @@ jobs:
         with:
           go-version-file: tools/journal/go.mod
           cache-dependency-path: tools/journal/go.sum
+      - name: Check generated changelog page
+        run: python3 tools/docs/changelog.py --check
       - name: Check API reference against source
         run: python3 tools/docs/api_reference.py --check
       - name: Check generated config hover documentation

@@ -3,7 +3,7 @@ title: "From a blank file to a finished document"
 description: "A beginner's step-by-step course for planning, writing, formatting, compiling, and finishing a Satz document."
 ---
 
-This is the full report-writing path. It uses the same Satz 0.2.1 API as the focused tutorials and assumes the [setup guide](/satz/getting-started/setup/). You will choose a document type, create a project, write and organize real content, add a table and references, adjust the design, compile a PDF, and check the result. The example builds a short research report; the final section shows how the same steps lead into a letter, journal, invoice, or proposal.
+This is the full report-writing path. It uses the same Satz {{version}} API as the focused tutorials and assumes the [setup guide](/satz/getting-started/setup/). You will choose a document type, create a project, write and organize real content, add a table and references, adjust the design, compile a PDF, and check the result. The example builds a short research report; the final section shows how the same steps lead into a letter, journal, invoice, or proposal.
 
 ## What you need
 
@@ -31,7 +31,7 @@ Choose a full document template when you want Satz to set page layout and docume
 Put this in `main.typ`. This is a complete report that compiles as-is:
 
 ```typst
-#import "@preview/satz:0.2.1": report
+#import "@preview/satz:{{version}}": report
 #show: report.with()
 
 = Purpose

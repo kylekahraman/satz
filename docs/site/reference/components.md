@@ -4,7 +4,7 @@ title: "Figures, tables and text"
 
 [All functions](/satz/reference/api/) · [Configuration](/satz/reference/configuration/) · [Setup](/satz/getting-started/setup/)
 
-These signatures describe Satz 0.2.1, the published package. The [tutorials](/satz/) use the same version.
+These signatures describe Satz {{version}}, the published package. The [tutorials](/satz/) use the same version.
 
 <span id="satz-figure"></span>
 ## `satz-figure` ([`class.typ`](https://github.com/kylekahraman/satz/blob/main/class.typ))
@@ -28,7 +28,7 @@ normal `figure`.
   `kind: table` when the body is a table so it enters the List of Tables.
 
 ```typst
-#import "@preview/satz:0.2.1": *
+#import "@preview/satz:{{version}}": *
 #satz-figure(
   rect(width: 8cm, height: 4cm, fill: luma(230)),
   caption: [Full description spanning several lines.],
@@ -46,7 +46,7 @@ normal `figure`.
 Scientific table with repeated column headings and booktabs-style rules.
 
 ```typst
-#import "@preview/satz:0.2.1": *
+#import "@preview/satz:{{version}}": *
 #scientific-table(
   columns: 2,
   header: ([Method], [Score]),
@@ -79,7 +79,7 @@ Apply scientific table-figure layout with a document-level show rule.
 Native figures and their labels retain numbering, references, and outlines.
 
 ```typst
-#import "@preview/satz:0.2.1": *
+#import "@preview/satz:{{version}}": *
 #show: scientific-tables.with(breakable: true)
 #figure(table(columns: 2, [Method], [Score], [A], [0.8]), caption: [Long table]) <tab:long>
 ```
@@ -118,7 +118,7 @@ The box itself does not create a figure or a List of Figures entry.
   not affect the placeholder. The inner inset is fixed at 8pt.
 
 ```typst
-#import "@preview/satz:0.2.1": *
+#import "@preview/satz:{{version}}": *
 #figure(
   placeholder(width: 80%, height: 4cm, label: [Planned result plot]),
   caption: [Results will be inserted here.],
@@ -135,7 +135,7 @@ The box itself does not create a figure or a List of Figures entry.
 Breakable explanatory box that retains the surrounding body line rhythm.
 
 ```typst
-#import "@preview/satz:0.2.1": *
+#import "@preview/satz:{{version}}": *
 #callout(title: [Note])[
   This paragraph keeps the document's baseline rhythm.
 ]
@@ -168,7 +168,7 @@ parts, optionally preceded by custom content. A `bibliography()` must exist in
 the document for the citation to resolve. Add a `pilot` record to `references.bib` for this example.
 
 ```typst
-#import "@preview/satz:0.2.1": *
+#import "@preview/satz:{{version}}": *
 #citepre(<pilot>, pre: [see ])
 #bibliography("references.bib")
 ```
@@ -192,7 +192,7 @@ the visible heading counter, so pass the chapter number yourself. Heading
 numbering and chapter page breaks remain the document class's responsibility.
 
 ```typst
-#import "@preview/satz:0.2.1": *
+#import "@preview/satz:{{version}}": *
 #chapter-numbering(chapter: 1)[
   = Methods
   #figure(rect(), caption: [First figure]) <fig:methods>
@@ -224,7 +224,7 @@ The heading remains in the outline by default, so it appears in the table
 of contents. Pass `outlined: false` to keep it out of the outline.
 
 ```typst
-#import "@preview/satz:0.2.1": *
+#import "@preview/satz:{{version}}": *
 #unnumbered-heading(level: 1)[Acknowledgements]
 ```
 
@@ -245,7 +245,7 @@ This returns a document palette, not a cover palette. A cover keeps its own
 tinted paper unless its `config` explicitly overrides `colors.bg-paper`.
 
 ```typst
-#import "@preview/satz:0.2.1": *
+#import "@preview/satz:{{version}}": *
 #let config = theme-config("soft-jade", config: (typography: (size: 11pt)))
 ```
 

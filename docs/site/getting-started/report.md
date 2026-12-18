@@ -9,7 +9,7 @@ This walkthrough starts with one file and ends with a compiled report. It assume
 Create `main.typ` in a new folder, then paste this complete example:
 
 ```typst
-#import "@preview/satz:0.2.1": report
+#import "@preview/satz:{{version}}": report
 #show: report.with()
 
 = Introduction
@@ -72,7 +72,9 @@ Use a positive `toc.depth` to limit heading levels. Figure and table lists appea
 
 ## 4. Add a figure or table
 
-Put image files beside `main.typ` (or in a subfolder) and refer to them by a relative path. Native Typst figures get captions, numbering, labels, and references:
+Put images beside `main.typ` (or in a subfolder) and refer to them by a relative path. Native Typst figures get captions, numbering, labels, and references.
+
+**Needs a file:** Put `results.png` beside `main.typ` before compiling this snippet.
 
 ```typst
 #figure(
@@ -89,12 +91,14 @@ Continue with the [figures and tables tutorial](/satz/guides/figures-and-tables/
 
 Once the document becomes hard to navigate, move a section into another `.typ` file and include it:
 
+**Needs files:** Create `sections/introduction.typ` and `sections/method.typ` in the project folder before compiling this snippet.
+
 ```typst
 #include "sections/introduction.typ"
 #include "sections/method.typ"
 ```
 
-Create those files inside the project folder. `#include` inserts their content at that point in the document, so the report show rule still styles their headings. Keep the imports and show rule in `main.typ` so the entry file controls the whole document.
+Those files contain ordinary Typst content. `#include` inserts their content at that point in the document, so the report show rule still styles their headings. Keep the imports and show rule in `main.typ` so the entry file controls the whole document.
 
 ## Where to go next
 

@@ -1,12 +1,14 @@
-"""Compile stable public starters against the actual published 0.2.1 package."""
+"""Compile stable public starters against the actual published package."""
 from pathlib import Path
 import subprocess
 import tempfile
+import tomllib
 
 import pymupdf
 
 
-VERSION = "0.2.1"
+ROOT = Path(__file__).resolve().parents[2]
+VERSION = tomllib.loads((ROOT / "typst.toml").read_text())["package"]["version"]
 
 
 def main():

@@ -4,7 +4,7 @@ title: "API reference"
 
 Choose a function to see its signature, defaults and source. For your first document, start with the [tutorials](/satz/).
 
-**Version status:** this reference describes Satz 0.2.1, the published package. See [setup](/satz/getting-started/setup/) before copying an example.
+**Version status:** this reference describes Satz {{version}}, the published package. See [setup](/satz/getting-started/setup/) before copying an example.
 
 ## Find a function
 

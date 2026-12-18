@@ -10,7 +10,7 @@ Use `article()` when you need a compact research-paper structure with author inf
 Create `article.typ` and paste this complete starter:
 
 ```typst
-#import "@preview/satz:0.2.1": article
+#import "@preview/satz:{{version}}": article
 #show: article.with(
   title: "A Small Example Study",
   authors: (name: "Alex Example", affiliations: (1,)),
@@ -87,4 +87,4 @@ typst compile article.typ
 
 Check that the title, superscript affiliation markers, abstract, and section order are correct. In two columns, review figures and tables for width and placement. A figure intended to span both columns needs a suitable placement and scope; see [Figures and tables](/satz/guides/figures-and-tables/).
 
-Use `@preview/satz:0.2.1` for the published package. The [development guide](/satz/guides/development/) covers unreleased features.
+{{version-footer}}

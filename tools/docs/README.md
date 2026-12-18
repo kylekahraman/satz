@@ -14,9 +14,13 @@ The production build includes `site/journal-starter.zip` from the CLI’s embedd
 
 Run `python3 tools/docs/api_reference.py` after editing function comments or regenerating hovers. Its `--check` mode detects stale example and argument text on the eight API pages. Maintain signatures and section anchors in Markdown.
 
+Run `python3 tools/docs/changelog.py` after editing the repository `CHANGELOG.md`. It regenerates `docs/site/changelog.md`; `--check` detects a stale site page.
+
 Run `python3 tools/docs/config_hover.py` after changing shared config descriptions or template defaults, and `python3 tools/docs/config_hover.py --check` to check generated hovers. Shared descriptions live in `defaults.typ`; template-specific defaults are drawn from `docs/configuration-reference.md`, and scope notes are maintained in the generator.
 
-The check compiles complete `@preview/satz:0.2.1` examples from the published
+Package version strings in `docs/site` come from `typst.toml`: use `{{version}}` in Markdown and `{{version-footer}}` for the repeated published-package note. The Sätteri plugin in `tools/docs/satteri-plugin.mjs` expands both during the Astro build, and `check.py` expands `{{version}}` before compiling examples. Generated API pages use the same tokens, so a version bump in `typst.toml` updates the site on the next build.
+
+The check compiles complete `@preview/satz:{version}` examples from the published
 package and any `@local` examples from this checkout in a temporary package directory.
 It requires the Typst CLI and access to uncached packages. It checks internal
 links, anchors, document language and top-level headings in the built site.

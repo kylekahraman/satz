@@ -10,7 +10,7 @@ This is the first tutorial to try when you need a letter. You will fill in the s
 Create a blank Typst file named `main.typ`. Copy the complete example below. The names and addresses are fictional; replace them with your own.
 
 ```typst
-#import "@preview/satz:0.2.1": letter
+#import "@preview/satz:{{version}}": letter
 #show: letter.with(
   sender: (
     name: "Alex Example",
@@ -89,6 +89,6 @@ Copy only these three settings into the existing `letter.with(...)` call; do not
 
 `language: "de"` selects German template labels and `language: "en"` selects English labels. This setting does not translate the message you write. Use English option and address field names for either output language.
 
-Use `@preview/satz:0.2.1` for the published package. The [development guide](/satz/guides/development/) covers unreleased features.
+{{version-footer}}
 
 You can write this letter without opening the [configuration reference](/satz/reference/configuration/). For an assignment or research report, continue with [Write your first report](/satz/getting-started/report/). For a dated research diary, follow [Keep a research journal](/satz/guides/journals/). For a longer thesis or book, see [Typeset a thesis or book](/satz/getting-started/thesis-book/).

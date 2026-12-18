@@ -28,7 +28,7 @@ lib.typ ── exports the package's public functions
                     Typst compiler → PDF
 ```
 
-`lib.typ` is the supported import surface. It re-exports names from focused source files and template folders, so a user can write `#import "@preview/satz:0.2.1": report` without importing an internal path. Internal imports use relative paths. A public name is not available to users until `lib.typ` exports it.
+`lib.typ` is the supported import surface. It re-exports names from focused source files and template folders, so a user can write `#import "@preview/satz:{{version}}": report` without importing an internal path. Internal imports use relative paths. A public name is not available to users until `lib.typ` exports it.
 
 ## Source map
 
@@ -67,7 +67,7 @@ These rules make compile checks essential. A source-level change may be valid Ty
 
 ## Design choices and tradeoffs
 
-The shared class is intentionally the central place for document-wide styles; changing it has a wide effect, so keep a representative report or journal compile in the check set. Template folders own their document-specific choices instead of forcing every form into one identical wrapper. Version 0.2.1 exports `custom()` for author-defined structures and does not carry forward the old `personal()` name.
+The shared class is intentionally the central place for document-wide styles; changing it has a wide effect, so keep a representative report or journal compile in the check set. Template folders own their document-specific choices instead of forcing every form into one identical wrapper. Version {{version}} exports `custom()` for author-defined structures and does not carry forward the old `personal()` name.
 
 The public surface grew while the package added different kinds of documents. Some functions take body content directly, some are show rules, and some expose German source-compatible argument names alongside English aliases. Those differences are documented and may be reviewed for a major/minor API transition, but a broad rename would break existing documents. The package has no promise of full KOMA-Script compatibility.
 

@@ -4,7 +4,7 @@ title: "Reports, articles and covers"
 
 [All functions](/satz/reference/api/) · [Configuration](/satz/reference/configuration/) · [Setup](/satz/getting-started/setup/)
 
-These signatures describe Satz 0.2.1, the published package. The [tutorials](/satz/) use the same version.
+These signatures describe Satz {{version}}, the published package. The [tutorials](/satz/) use the same version.
 
 <span id="report"></span>
 ## `report` ([`report/template.typ`](https://github.com/kylekahraman/satz/blob/main/report/template.typ))
@@ -19,7 +19,7 @@ Start with `#show: report.with()`. Add settings only as you need them.
 This example adds a contents page and changes the body size:
 
 ```typst
-#import "@preview/satz:0.2.1": *
+#import "@preview/satz:{{version}}": *
 #show: report.with(config: (
   toc: (depth: 2),
   typography: (size: 12pt),
@@ -156,7 +156,7 @@ matter. Set `config: (page: (columns: 1))` for a one-column assignment or
 article. Figures can span both columns with `scope: "parent", placement: top`.
 
 ```typst
-#import "@preview/satz:0.2.1": *
+#import "@preview/satz:{{version}}": *
 #show: article.with(
   title: [A short article],
   authors: ((name: "Alex Example", affiliations: (1,)),),
@@ -296,7 +296,7 @@ to write the structure yourself while reusing Satz's page, typography,
 heading, link, and outline settings.
 
 ```typst
-#import "@preview/satz:0.2.1": *
+#import "@preview/satz:{{version}}": *
 #show: custom.with(
   kind: "thesis",
   config: (
@@ -475,7 +475,7 @@ cover consumes only `page.paper`, `page.margin`, `typography.font`,
 ignored. Known config groups are validated for misspelled keys.
 
 ```typst
-#import "@preview/satz:0.2.1": *
+#import "@preview/satz:{{version}}": *
 #let theme = "soft-jade"
 #let shared = (typography: (font: "EB Garamond"),)
 #cover-page(title: [Field notes], layout: "research", theme: theme, config: shared)

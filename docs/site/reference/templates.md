@@ -21,7 +21,7 @@ Report headings stay on the current page by default. Set
 `config: (headings: (h1-pagebreak: true))` to start each top-level heading on a
 new page. Articles default to two columns; set
 `config: (page: (columns: 1))` for one column, or choose another column count.
-The book API is experimental in 0.2.1.
+The book API is experimental in {{version}}.
 
 ## Document templates
 
@@ -44,7 +44,7 @@ output language; guest-contract and complaint output remains German. Read the
 
 ## Additional templates and components
 
-These templates and components are included in Satz 0.2.1. Follow [setup](/satz/getting-started/setup/) to start a project.
+These templates and components are included in Satz {{version}}. Follow [setup](/satz/getting-started/setup/) to start a project.
 
 | Document or component | Entry points | Status and notes |
 | --- | --- | --- |

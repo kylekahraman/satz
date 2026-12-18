@@ -54,6 +54,8 @@ npm run build
 python3 tools/docs/check.py
 ```
 
+Package version strings in `docs/site` use `{{version}}` tokens filled from `typst.toml` by the site plugin and by `tools/docs/check.py`. Keep the version in one place. After editing `CHANGELOG.md`, run `python3 tools/docs/changelog.py` to refresh the site changelog page; its `--check` mode catches a stale copy.
+
 The documentation check compiles beginner examples against the package version they declare and checks internal links and page structure. The release workflow also runs focused PDF checks, including:
 
 ```sh

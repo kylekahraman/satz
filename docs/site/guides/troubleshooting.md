@@ -6,7 +6,7 @@ When a document fails, begin with the first error reported by Typst. Later error
 
 ## The package cannot be downloaded
 
-Check the import spelling, including the version: `@preview/satz:0.2.1`. The first download needs internet access. Try the [smallest example](/satz/getting-started/setup/). For an `@local` import, check the [development package path](/satz/guides/development/).
+Check the import spelling, including the version: `@preview/satz:{{version}}`. The first download needs internet access. Try the [smallest example](/satz/getting-started/setup/). For an `@local` import, check the [development package path](/satz/guides/development/).
 
 ## Typst says an argument is unknown
 

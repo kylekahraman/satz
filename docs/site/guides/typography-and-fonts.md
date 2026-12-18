@@ -2,7 +2,7 @@
 title: "Typefaces and font stacks"
 ---
 
-The heading font and math scale settings are available in Satz 0.2.1, along with body, math and code fonts.
+The heading font and math scale settings are available in Satz {{version}}, along with body, math and code fonts.
 
 Satz uses one family for body text and, by default, the same family for
 headings. Four typography keys cover the rest: `typography.heading-font` for a
@@ -61,7 +61,7 @@ Best for papers, theses, and math-heavy notes. STIX supplies body text and
 math, Source Sans 3 supplies headings, and IBM Plex Mono supplies code.
 
 ```typst
-#import "@preview/satz:0.2.1": report
+#import "@preview/satz:{{version}}": report
 
 // STIX x-height 473, Source Sans 3 x-height 486.
 #let k = 0.973
@@ -95,7 +95,7 @@ Best for engineering reports and handouts. IBM Plex covers body, headings, and
 code; STIX Two Math is scaled up to the Plex x-height.
 
 ```typst
-#import "@preview/satz:0.2.1": report
+#import "@preview/satz:{{version}}": report
 
 #show: report.with(config: (
   typography: (

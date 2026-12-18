@@ -34,7 +34,7 @@ Keep `main.typ` as the preview file. If an entry is missing, check its filename 
 Paste this into a blank [Typst project](https://typst.app/). Add another `journal-entry` block for each new note.
 
 ```typst
-#import "@preview/satz:0.2.1": journal-index, journal-entry
+#import "@preview/satz:{{version}}": journal-index, journal-entry
 
 #journal-index()
 #pagebreak()
@@ -76,7 +76,7 @@ Edit the files in `templates/` to change future entries. Existing entries stay a
 
 ## Start without the CLI
 
-The rest of this guide builds a project manually using published Satz 0.2.1. Here you add includes directly to `main.typ`. The ZIP and CLI use `journal-entries.typ` instead. For shared formatting, see [optional appearance settings](#5-optional-shared-appearance-settings).
+The rest of this guide builds a project manually using published Satz {{version}}. Here you add includes directly to `main.typ`. The ZIP and CLI use `journal-entries.typ` instead. For shared formatting, see [optional appearance settings](#5-optional-shared-appearance-settings).
 
 ## 1. Create the journal files
 
@@ -92,7 +92,7 @@ my-journal/
 Write the entry in `entries/2026-10-21-equipment-check.typ`:
 
 ```typst
-#import "@preview/satz:0.2.1": journal-entry, remember, question
+#import "@preview/satz:{{version}}": journal-entry, remember, question
 
 #show: journal-entry.with(
   title: "Pilot recording: first equipment check",
@@ -140,10 +140,10 @@ The default `0.5` adds half a line of space between items. Set it to `0` for no
 extra gap. Other templates that use the shared document class read the same
 setting.
 
-Now make `main.typ` the file you preview and compile:
+Now make `main.typ` the file you preview and compile. **Needs the entry file:** Create `entries/2026-10-21-equipment-check.typ` from step 1 before compiling this snippet.
 
 ```typst
-#import "@preview/satz:0.2.1": journal-index
+#import "@preview/satz:{{version}}": journal-index
 
 #journal-index()
 #include "entries/2026-10-21-equipment-check.typ"
@@ -172,7 +172,7 @@ Use one date convention throughout a journal so entries are easy to scan. The da
 Create another file under `entries/`, import `journal-entry` there, and include it from `main.typ`:
 
 ```typst
-#import "@preview/satz:0.2.1": journal-entry
+#import "@preview/satz:{{version}}": journal-entry
 
 #show: journal-entry.with(
   title: "Pilot recording: timing follow-up",
@@ -219,7 +219,7 @@ You can start without a style file: `journal-entry` and `journal-index` use Satz
 Create `journal-style.typ` with the settings you want to override and bind the Satz functions once:
 
 ```typst
-#import "@preview/satz:0.2.1": journal-entry as base-entry, journal-index as base-index
+#import "@preview/satz:{{version}}": journal-entry as base-entry, journal-index as base-index
 
 #let journal-config = (
   page: (paper: "iso-b5"),
