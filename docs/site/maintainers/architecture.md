@@ -35,6 +35,7 @@ lib.typ ── exports the package's public functions
 | File or folder | Responsibility |
 | --- | --- |
 | `lib.typ` | Public exports and English aliases. |
+| `template/` | Report starter project copied by `typst init` when Satz is used as a template. |
 | `defaults.typ` | Shared config defaults, recursive `merge()`, and validation of known shared settings. |
 | `class.typ` | The internal `document-class()` applies page geometry, fonts, paragraph rhythm, heading rules, links, outlines, lists, tables, captions, and optional running headers. Public `custom()` exposes that shared behavior to authors supplying their own structure. |
 | `heading-layout.typ` | Shared KOMA-inspired heading spacing calculations used by document classes. |

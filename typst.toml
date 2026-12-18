@@ -12,6 +12,11 @@ categories = ["components", "layout", "text"]
 disciplines = ["communication", "education"]
 exclude = [".DS_Store", ".edist", "testing", "examples/**", "dfg-proposal/example.typ", "dfg-proposal/example-de.typ", "proposal/example.typ", "nwo-proposal/veni.typ", "nwo-proposal/vidi.typ", "nwo-proposal/vici.typ", "nwo-proposal/vici-full.typ", "tools/**", "workbook-conversion/**", "AGENTS.md", "TODO.md", "letter/heading-test.typ", "*.pdf", "letter/example.typ", "journal/example.typ", "report/example.typ", "docs/site/**", "docs/archive/**", "astro.config.mjs", "package.json", "package-lock.json", "tsconfig.json", "src/**", "node_modules/**", ".astro/**", "site/**", ".github/**"]
 
+[template]
+path = "template"
+entrypoint = "main.typ"
+thumbnail = "thumbnail.png"
+
 # Keep legacy named arguments callable in existing German documents.
 [tool.package-check.lints]
 "src/kebab-case" = { allow.matches = [

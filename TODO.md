@@ -23,6 +23,9 @@ Release a patch when a concrete problem warrants one.
 - [x] **Journal onboarding.** Offer a downloadable starter, a one-file example
   and a CLI walkthrough. Verify the starter and a fresh CLI project.
   See the [starter guide](docs/journal-starter.md).
+- [x] **Template starter.** Add a `[template]` entry and report starter with
+  `config.typ` for `typst init`. Verify the thumbnail and instantiate the
+  starter with the staged package check; publish with the next Satz release.
 
 ## Proposed 0.3.0 API changes
 

@@ -80,3 +80,5 @@ all checks pass, including for documentation-only changes.
 Update the API or configuration reference in the same change as the implementation. Mark candidate-only features clearly so readers do not copy them into documents using a published version that lacks them. If a change breaks existing source, document the migration and compatibility decision; do not quietly rename a public argument.
 
 Before release, reconcile the roadmap and changelog, compile examples against the candidate and the published baseline where relevant, inspect representative PDFs, and verify that the documentation deployment completed. See [API design and maintenance](/satz/maintainers/api-design/) for the package's conventions.
+
+The `template/` starter imports the published package version. When the manifest version changes, update the template import too. The staged package check instantiates the template with `typst init`, verifies the thumbnail, and compiles the new project against the staged source.

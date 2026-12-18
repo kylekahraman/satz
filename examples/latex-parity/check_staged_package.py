@@ -2,6 +2,7 @@
 from pathlib import Path, PurePosixPath
 import re
 import shutil
+import struct
 import subprocess
 import tempfile
 import tomllib
@@ -128,7 +129,50 @@ Proposal body.
         )
         assert result.returncode != 0, f"personal unexpectedly remains in the {version} public API"
 
-    print(f"Passed: staged {len(files)} files as isolated Satz {version}; report, article, journal, letter, invoice, cover, proposal, and configuration starters compile.")
+        template = manifest.get("template")
+        if template:
+            template_dir = package_dir / template["path"]
+            assert template_dir.is_dir(), "Missing template path in staged package"
+            entrypoint = template_dir / template["entrypoint"]
+            assert entrypoint.is_file(), "Missing template entrypoint"
+            thumbnail = ROOT / template["thumbnail"]
+            assert thumbnail.is_file(), "Missing template thumbnail"
+            data = thumbnail.read_bytes()
+            assert data.startswith(b"\x89PNG\r\n\x1a\n"), "Template thumbnail must be a PNG"
+            width, height = struct.unpack(">II", data[16:24])
+            assert max(width, height) >= 1080, "Template thumbnail longer edge must be at least 1080 px"
+            assert len(data) <= 3 * 1024 * 1024, "Template thumbnail must not exceed 3 MiB"
+            published_import = f'@preview/{manifest["name"]}:{version}'
+            template_sources = list(template_dir.rglob("*.typ"))
+            assert any(published_import in source.read_text() for source in template_sources), (
+                f"Template must import {published_import}"
+            )
+            starter = stage / "template-starter"
+            result = subprocess.run(
+                [
+                    "typst", "init", "--package-path", str(packages),
+                    f'@local/{manifest["name"]}:{version}', str(starter),
+                ],
+                text=True,
+                capture_output=True,
+            )
+            assert result.returncode == 0, f"typst init failed for template:\n{result.stderr}"
+            for source in starter.rglob("*.typ"):
+                text = source.read_text()
+                assert "@local/" not in text, "Template must not use local package imports"
+                source.write_text(text.replace(published_import, f'@local/{manifest["name"]}:{version}'))
+            result = subprocess.run(
+                [
+                    "typst", "compile", "--package-path", str(packages),
+                    "--root", str(starter),
+                    str(starter / template["entrypoint"]), str(stage / "template.pdf"),
+                ],
+                text=True,
+                capture_output=True,
+            )
+            assert result.returncode == 0, f"Template starter failed:\n{result.stderr}"
+
+    print(f"Passed: staged {len(files)} files as isolated Satz {version}; report, article, journal, letter, invoice, cover, proposal, configuration, and template starters compile.")
 
 
 if __name__ == "__main__":
